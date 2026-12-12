@@ -9,8 +9,7 @@ venv/
 .coverage
 .coveragerc
 
-# Test
-tests/
+# Test caches (tests/ itself is committed — see tests/)
 
 # Logs
 *.log
@@ -21,3 +20,4 @@ Thumbs.db
 
 # Local output
 out/
+review-context/

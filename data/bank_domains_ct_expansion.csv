@@ -27,31 +27,31 @@ acqssl.indusind.bank.in,False,,False,False,,,,
 acquirerportal.axis.bank.in,False,,False,False,,,,
 acs.bankofindia.bank.in,True,210.210.24.140,True,False,200,,https://acs.bankofindia.bank.in/,
 acs.jkb.bank.in,True,210.210.24.141,True,False,200,,https://acs.jkb.bank.in/,
-acsauth.bankofindia.bank.in,True,1.6.48.178,False,False,0,,,URLError: <urlopen error [Errno 101] Network is unreachable>
-acsauth.jkb.bank.in,True,1.6.48.176,False,False,0,,,URLError: <urlopen error [Errno 111] Connection refused>
+acsauth.bankofindia.bank.in,True,1.6.48.178,False,False,,,,URLError: <urlopen error [Errno 101] Network is unreachable>
+acsauth.jkb.bank.in,True,1.6.48.176,False,False,,,,URLError: <urlopen error [Errno 111] Connection refused>
 acscreq.bankofindia.bank.in,True,1.6.48.179,True,False,404,,https://acscreq.bankofindia.bank.in/,
 acscreq.jkb.bank.in,True,1.6.48.177,True,False,404,,https://acscreq.jkb.bank.in/,
 adfs3.dcb.bank.in,False,,False,False,,,,
 admin-currentaccount.federal.bank.in,True,4.187.180.130,True,False,200,GO Admin,https://admin-currentaccount.federal.bank.in/,
 admin.fedwealth.federal.bank.in,True,65.0.218.131,True,False,403,,https://admin.fedwealth.federal.bank.in/,
 admincurrentaccount.federal.bank.in,False,,False,False,,,,
-adya.indianbankuat.bank.in,True,43.239.79.59,False,False,0,,,URLError: <urlopen error timed out>
+adya.indianbankuat.bank.in,True,43.239.79.59,False,False,,,,URLError: <urlopen error timed out>
 aeps.yes.bank.in,False,,False,False,,,,
 aepsapplbuat.hdfcuat.bank.in,True,159.60.128.212,True,False,403,,https://aepsapplbuat.hdfcuat.bank.in/,
 afapps.hdfcuat.bank.in,True,159.60.128.212,True,False,403,,https://afapps.hdfcuat.bank.in/,
-agbupi.bankofindia.bank.in,True,103.109.134.82,False,False,0,,,URLError: <urlopen error timed out>
+agbupi.bankofindia.bank.in,True,103.109.134.82,False,False,,,,URLError: <urlopen error timed out>
 agent-v2.vkyc.hdfcuat.bank.in,True,13.232.155.26,True,False,403,,https://agent-v2.vkyc.hdfcuat.bank.in/,
 agriswayam.sbi.bank.in,True,103.209.97.81,True,False,500,,https://agriswayam.sbi.bank.in/,
 alerts.bankofindia.bank.in,True,103.109.135.73,True,False,200,Request Rejected,https://alerts.bankofindia.bank.in/,
-alerts.sbi.bank.in,True,103.68.221.177,False,False,0,,,URLError: <urlopen error timed out>
-alertsuat.bankofindia.bank.in,True,103.109.135.131,False,False,0,,,URLError: <urlopen error timed out>
+alerts.sbi.bank.in,True,103.68.221.177,False,False,,,,URLError: <urlopen error timed out>
+alertsuat.bankofindia.bank.in,True,103.109.135.131,False,False,,,,URLError: <urlopen error timed out>
 alumni.bankofindia.bank.in,False,,False,False,,,,
 alumnidb.bankofindia.bank.in,False,,False,False,,,,
 aml.ypassist.yes.bank.in,False,,False,False,,,,
 aml.ypassist.yesuat.bank.in,False,,False,False,,,,
 amlvpn.ypassist.yes.bank.in,False,,False,False,,,,
-amrutkerala.indianbank.bank.in,True,103.183.72.56,False,False,0,,,URLError: <urlopen error timed out>
-amrutkerala.indianbankuat.bank.in,True,103.183.73.219,False,False,0,,,URLError: <urlopen error timed out>
+amrutkerala.indianbank.bank.in,True,103.183.72.56,False,False,,,,URLError: <urlopen error timed out>
+amrutkerala.indianbankuat.bank.in,True,103.183.73.219,False,False,,,,URLError: <urlopen error timed out>
 amsdev.idfcfirst.bank.in,False,,False,False,,,,
 analytics.pnb.bank.in,False,,False,False,,,,
 apgb.bank.apgb.bank.in,False,,False,False,,,,
@@ -109,10 +109,10 @@ apisit1yono2.sbiuat.bank.in,False,,False,False,,,,
 apisit2yono2.sbiuat.bank.in,False,,False,False,,,,
 apistp.ybmobile.sbi.bank.in,False,,False,False,,,,
 apitrk.pnb.bank.in,False,,False,False,,,,
-apiuat1yono2.sbiuat.bank.in,True,103.209.97.122,False,False,0,,,URLError: <urlopen error timed out>
+apiuat1yono2.sbiuat.bank.in,True,103.209.97.122,False,False,,,,URLError: <urlopen error timed out>
 apiuat3yono2.sbiuat.bank.in,False,,False,False,,,,
 apiyl.sbiuat.bank.in,False,,False,False,,,,
-apm.southindianbank.bank.in,True,103.212.28.118,False,False,0,,,URLError: <urlopen error timed out>
+apm.southindianbank.bank.in,True,103.212.28.118,False,False,,,,URLError: <urlopen error timed out>
 apn.rbl.bank.in,False,,False,False,,,,
 apollo-content.axis.bank.in,False,,False,False,,,,
 apollo.api.axis.bank.in,False,,False,False,,,,
@@ -133,22 +133,22 @@ app.uat-gallop.idfcfirst.bank.in,True,23.212.252.56,True,False,403,,https://app.
 app.uat-ntb.idfcfirst.bank.in,False,,False,False,,,,
 app.uat-opt.idfcfirst.bank.in,True,23.55.244.130,True,False,200,404 Not Found,https://app.uat-opt.idfcfirst.bank.in/,
 app.yes.bank.in,True,3.109.25.218,True,False,200,Oracle WebLogic Server Administration Console,https://app.yes.bank.in/,
-appaccess.hdfc.bank.in,True,103.120.106.90,False,False,0,,,TimeoutError: The read operation timed out
+appaccess.hdfc.bank.in,True,103.120.106.90,False,False,,,,TimeoutError: The read operation timed out
 appaccess.hdfcuat.bank.in,True,103.120.106.251,True,False,200,HDFC Bank Workspace,https://appaccess.hdfcuat.bank.in/,
 apperupee.sbi.bank.in,True,103.209.97.71,True,False,404,,https://apperupee.sbi.bank.in/,
 appicenp.unionbankofindia.bank.in,False,,False,False,,,,
 apply.kotak.bank.in,False,,False,False,,,,
 apply.rbl.bank.in,False,,False,False,,,,
 applycreditcard.api.axis.bank.in,True,15.197.70.138,True,False,404,,https://applycreditcard.api.axis.bank.in/,
-applyonlinedev.hdfcuat.bank.in,True,3.6.233.139,False,False,0,,,URLError: <urlopen error timed out>
-applyonlinedev01.hdfcuat.bank.in,True,65.1.44.230,False,False,0,,,URLError: <urlopen error timed out>
-applyonlinedev02.hdfcuat.bank.in,True,13.234.179.8,False,False,0,,,URLError: <urlopen error timed out>
+applyonlinedev.hdfcuat.bank.in,True,3.6.233.139,False,False,,,,URLError: <urlopen error timed out>
+applyonlinedev01.hdfcuat.bank.in,True,65.1.44.230,False,False,,,,URLError: <urlopen error timed out>
+applyonlinedev02.hdfcuat.bank.in,True,13.234.179.8,False,False,,,,URLError: <urlopen error timed out>
 applyonlinedev03.hdfcuat.bank.in,True,13.201.204.61,True,False,404,,https://applyonlinedev03.hdfcuat.bank.in/,
 applyonlinenew.hdfcuat.bank.in,True,99.84.234.42,True,False,403,,https://applyonlinenew.hdfcuat.bank.in/,
 applyonlineqa.hdfcuat.bank.in,True,13.226.238.91,True,False,401,,https://applyonlineqa.hdfcuat.bank.in/,
-applyonlineqa01.hdfcuat.bank.in,True,3.6.137.167,False,False,0,,,URLError: <urlopen error timed out>
+applyonlineqa01.hdfcuat.bank.in,True,3.6.137.167,False,False,,,,URLError: <urlopen error timed out>
 applyonlineqa02.hdfcuat.bank.in,False,,False,False,,,,
-applyonlineqa03.hdfcuat.bank.in,True,3.7.3.33,False,False,0,,,URLError: <urlopen error timed out>
+applyonlineqa03.hdfcuat.bank.in,True,3.7.3.33,False,False,,,,URLError: <urlopen error timed out>
 applyonlinestage.hdfcuat.bank.in,True,18.161.21.59,True,False,403,,https://applyonlinestage.hdfcuat.bank.in/,
 applyonlineuat01.hdfcuat.bank.in,True,15.207.150.85,True,False,200,HDFC Bank,https://applyonlineuat01.hdfcuat.bank.in/,
 applyonlineuat02.hdfcuat.bank.in,False,,False,False,,,,
@@ -160,10 +160,10 @@ apptrk.pnb.bank.in,False,,False,False,,,,
 ardplusuat.axis.bank.in,False,,False,False,,,,
 argouat.axis.bank.in,False,,False,False,,,,
 argouat.axisuat.bank.in,False,,False,False,,,,
-asbaonnet.csb.bank.in,True,103.204.50.182,False,False,0,,,URLError: <urlopen error [Errno 111] Connection refused>
-asbaonnet.csbuat.bank.in,True,103.204.51.161,False,False,0,,,URLError: <urlopen error [Errno 111] Connection refused>
+asbaonnet.csb.bank.in,True,103.204.50.182,False,False,,,,URLError: <urlopen error [Errno 111] Connection refused>
+asbaonnet.csbuat.bank.in,True,103.204.51.161,False,False,,,,URLError: <urlopen error [Errno 111] Connection refused>
 asset.hdfc.bank.in,False,,False,False,,,,
-assetexpo.indianbank.bank.in,True,103.183.72.86,False,False,0,,,URLError: <urlopen error timed out>
+assetexpo.indianbank.bank.in,True,103.183.72.86,False,False,,,,URLError: <urlopen error timed out>
 assist.unionbankofindia.bank.in,False,,False,False,,,,
 atm.indianbank.bank.in,False,,False,False,,,,
 atmmon.sbi.bank.in,False,,False,False,,,,
@@ -209,7 +209,7 @@ autodiscover.yes.bank.in,False,,False,False,,,,
 automationtest-opt.idfcfirst.bank.in,False,,False,False,,,,
 axbupi.axis.bank.in,False,,False,False,,,,
 axcugupi.axis.bank.in,False,,False,False,,,,
-axdel.au.bank.in,True,203.112.147.101,False,False,0,,,URLError: <urlopen error timed out>
+axdel.au.bank.in,True,203.112.147.101,False,False,,,,URLError: <urlopen error timed out>
 axemaildel.au.bank.in,False,,False,False,,,,
 axisahablcug.axis.bank.in,False,,False,False,,,,
 axisahabluat.axis.bank.in,False,,False,False,,,,
@@ -232,33 +232,33 @@ axmbupi.axis.bank.in,False,,False,False,,,,
 axmobile.axis.bank.in,True,103.208.249.32,True,False,403,,https://axmobile.axis.bank.in/,
 axmobileadmin.axis.bank.in,False,,False,False,,,,
 axmobileloadtest.axis.bank.in,False,,False,False,,,,
-axmobileuat.axis.bank.in,True,36.255.29.117,False,False,0,,,URLError: <urlopen error timed out>
+axmobileuat.axis.bank.in,True,36.255.29.117,False,False,,,,URLError: <urlopen error timed out>
 axshp.axis.bank.in,True,36.255.28.239,True,False,200,Something went wrong,https://axshp.axis.bank.in/,
-axsitupi.axis.bank.in,True,103.208.248.215,False,False,0,,,URLError: <urlopen error timed out>
-axuatupi.axis.bank.in,True,121.243.50.186,False,False,0,,,URLError: <urlopen error timed out>
+axsitupi.axis.bank.in,True,103.208.248.215,False,False,,,,URLError: <urlopen error timed out>
+axuatupi.axis.bank.in,True,121.243.50.186,False,False,,,,URLError: <urlopen error timed out>
 backops-currentaccount.federal.bank.in,True,4.187.180.130,True,False,403,,https://backops-currentaccount.federal.bank.in/,
 backopscurrentaccount.federal.bank.in,False,,False,False,,,,
 bajajnpci.upiswitch.axis.bank.in,False,,False,False,,,,
 banksmart.bnpparibas.bank.in,True,23.53.35.132,True,False,200,BankSmart,https://banksmart.bnpparibas.bank.in/BankSmart/,
 banksmart.bnpparibasuat.bank.in,True,23.212.249.212,True,False,200,BankSmart,https://banksmart.bnpparibasuat.bank.in/BankSmart/,
-bbps.au.bank.in,True,202.65.135.122,False,False,0,,,URLError: <urlopen error timed out>
-bbps.pnb.bank.in,True,103.26.98.137,False,False,0,,,URLError: <urlopen error timed out>
-bbps.pnbuat.bank.in,True,45.249.110.212,False,False,0,,,URLError: <urlopen error timed out>
-bbpsuat.auuat.bank.in,True,45.114.78.157,False,False,0,,,URLError: <urlopen error timed out>
-bc01.ujjivansfb.bank.in,True,103.112.230.20,False,False,0,,,URLError: <urlopen error timed out>
+bbps.au.bank.in,True,202.65.135.122,False,False,,,,URLError: <urlopen error timed out>
+bbps.pnb.bank.in,True,103.26.98.137,False,False,,,,URLError: <urlopen error timed out>
+bbps.pnbuat.bank.in,True,45.249.110.212,False,False,,,,URLError: <urlopen error timed out>
+bbpsuat.auuat.bank.in,True,45.114.78.157,False,False,,,,URLError: <urlopen error timed out>
+bc01.ujjivansfb.bank.in,True,103.112.230.20,False,False,,,,URLError: <urlopen error timed out>
 bcmapiuat.indusind.bank.in,True,159.60.131.186,True,False,200,,https://bcmapiuat.indusind.bank.in/,
-bcportal.pnbfikiosk.pnb.bank.in,True,103.109.224.233,False,False,0,,,URLError: <urlopen error timed out>
+bcportal.pnbfikiosk.pnb.bank.in,True,103.109.224.233,False,False,,,,URLError: <urlopen error timed out>
 bcportaluat.pnbfikiosk.pnb.bank.in,False,,False,False,,,,
 bcportaluat.pnbfikiosk.pnbuat.bank.in,False,,False,False,,,,
-beta.apidev1yono2.sbiuat.bank.in,True,103.209.97.115,False,False,0,,,URLError: <urlopen error timed out>
-beta.apisit1yono2.sbiuat.bank.in,True,103.209.97.120,False,False,0,,,URLError: <urlopen error timed out>
-beta.apisit2yono2.sbiuat.bank.in,True,103.209.97.121,False,False,0,,,URLError: <urlopen error timed out>
-beta.apiuat1yono2.sbiuat.bank.in,True,103.209.97.122,False,False,0,,,URLError: <urlopen error timed out>
+beta.apidev1yono2.sbiuat.bank.in,True,103.209.97.115,False,False,,,,URLError: <urlopen error timed out>
+beta.apisit1yono2.sbiuat.bank.in,True,103.209.97.120,False,False,,,,URLError: <urlopen error timed out>
+beta.apisit2yono2.sbiuat.bank.in,True,103.209.97.121,False,False,,,,URLError: <urlopen error timed out>
+beta.apiuat1yono2.sbiuat.bank.in,True,103.209.97.122,False,False,,,,URLError: <urlopen error timed out>
 beta.equitasuat.bank.in,False,,False,False,,,,
-beta.yono2webdev1.sbiuat.bank.in,True,103.209.97.115,False,False,0,,,URLError: <urlopen error timed out>
-beta.yono2websit1.sbiuat.bank.in,True,103.209.97.120,False,False,0,,,URLError: <urlopen error timed out>
-beta.yono2websit2.sbiuat.bank.in,True,103.209.97.121,False,False,0,,,URLError: <urlopen error timed out>
-beta.yono2webuat1.sbiuat.bank.in,True,103.209.97.122,False,False,0,,,URLError: <urlopen error timed out>
+beta.yono2webdev1.sbiuat.bank.in,True,103.209.97.115,False,False,,,,URLError: <urlopen error timed out>
+beta.yono2websit1.sbiuat.bank.in,True,103.209.97.120,False,False,,,,URLError: <urlopen error timed out>
+beta.yono2websit2.sbiuat.bank.in,True,103.209.97.121,False,False,,,,URLError: <urlopen error timed out>
+beta.yono2webuat1.sbiuat.bank.in,True,103.209.97.122,False,False,,,,URLError: <urlopen error timed out>
 bimastudio.au.bank.in,True,104.18.6.127,True,False,403,,https://bimastudio.au.bank.in/,
 birrprod.axis.bank.in,False,,False,False,,,,
 birrprodapi.axis.bank.in,False,,False,False,,,,
@@ -275,8 +275,8 @@ bobscf.bankofbaroda.bank.in,False,,False,False,,,,
 boiiccw.bankofindia.bank.in,False,,False,False,,,,
 boiincometaxval.bankofindia.bank.in,False,,False,False,,,,
 boimft-uat.bankofindia.bank.in,False,,False,False,,,,
-boimpprod.bankofindia.bank.in,True,103.109.135.171,False,False,0,,,URLError: <urlopen error timed out>
-boipfmssna.bankofindia.bank.in,True,103.109.135.99,False,False,0,,,URLError: <urlopen error timed out>
+boimpprod.bankofindia.bank.in,True,103.109.135.171,False,False,,,,URLError: <urlopen error timed out>
+boipfmssna.bankofindia.bank.in,True,103.109.135.99,False,False,,,,URLError: <urlopen error timed out>
 boitradeasy.bankofindia.bank.in,False,,False,False,,,,
 bu.sbiunipay.sbi.bank.in,False,,False,False,,,,
 buddy.indie.indusind.bank.in,False,,False,False,,,,
@@ -312,7 +312,7 @@ cbdcr.pnb.bank.in,False,,False,False,,,,
 cbdcr.pnbuat.bank.in,False,,False,False,,,,
 cbdctest.hdfcuat.bank.in,False,,False,False,,,,
 cbdcuat.axis.bank.in,False,,False,False,,,,
-cbdcuat.bankofindia.bank.in,True,103.109.134.113,False,False,0,,,URLError: <urlopen error timed out>
+cbdcuat.bankofindia.bank.in,True,103.109.134.113,False,False,,,,URLError: <urlopen error timed out>
 cbdcuat.sbiuat.bank.in,False,,False,False,,,,
 cbdcuat2.sbiuat.bank.in,False,,False,False,,,,
 cbdcuat3.sbiuat.bank.in,False,,False,False,,,,
@@ -339,7 +339,7 @@ cdncontentpreprodyono2.sbiuat.bank.in,True,3.168.102.103,True,False,403,,https:/
 cdnyono2webpreprod.sbiuat.bank.in,True,13.32.241.57,True,False,403,,https://cdnyono2webpreprod.sbiuat.bank.in/,
 centwebmail.centralbank.bank.in,False,,False,False,,,,
 cexapi-dbp.unionbankofindia.bank.in,True,23.53.35.140,True,False,404,,https://cexapi-dbp.unionbankofindia.bank.in/,
-cexcdn-dbp.unionbankofindia.bank.in,True,23.53.35.137,False,False,0,,,TimeoutError: The read operation timed out
+cexcdn-dbp.unionbankofindia.bank.in,True,23.53.35.137,False,False,,,,TimeoutError: The read operation timed out
 cexdbp.unionbankofindia.bank.in,True,23.53.35.137,True,False,200,Sign In | Sentry,https://cexdbp.unionbankofindia.bank.in/auth/login/appice/,
 cf.southindianbank.bank.in,True,18.160.18.112,True,False,200,403 Forbidden,https://cf.southindianbank.bank.in/,
 cfdapps.indusind.bank.in,False,,False,False,,,,
@@ -357,7 +357,7 @@ cfdservbotapi.indusind.bank.in,False,,False,False,,,,
 cfdservice.indusind.bank.in,False,,False,False,,,,
 cfdstatementanalyzer.indusind.bank.in,False,,False,False,,,,
 cfdtpp.indusind.bank.in,False,,False,False,,,,
-cfs.sbi.bank.in,True,103.68.221.127,False,False,0,,,URLError: <urlopen error timed out>
+cfs.sbi.bank.in,True,103.68.221.127,False,False,,,,URLError: <urlopen error timed out>
 cgps.pnb.bank.in,False,,False,False,,,,
 chatbot-admin.indusind.bank.in,False,,False,False,,,,
 chatbot.indusind.bank.in,False,,False,False,,,,
@@ -397,7 +397,7 @@ cmppreprod.sbiuat.bank.in,False,,False,False,,,,
 cms.onlineyono.sbi.bank.in,False,,False,False,,,,
 cmsdbp.unionbankofindia.bank.in,False,,False,False,,,,
 cmsnp.unionbankofindia.bank.in,False,,False,False,,,,
-cmspreprod1yono2.sbiuat.bank.in,True,103.209.97.134,False,False,0,,,URLError: <urlopen error timed out>
+cmspreprod1yono2.sbiuat.bank.in,True,103.209.97.134,False,False,,,,URLError: <urlopen error timed out>
 cmspro.indusind.bank.in,False,,False,False,,,,
 cmspt.indianbankuat.bank.in,False,,False,False,,,,
 cmsptyono2.sbiuat.bank.in,False,,False,False,,,,
@@ -435,8 +435,8 @@ corporatenetbankingcug.icici.bank.in,False,,False,False,,,,
 corporateservices.hdfc.bank.in,False,,False,False,,,,
 corporateservices.hdfcuat.bank.in,False,,False,False,,,,
 corpprepaid.sbi.bank.in,True,103.209.97.138,True,False,200,SBI,https://corpprepaid.sbi.bank.in/,
-corpprepaid.sbiuat.bank.in,True,45.121.44.65,False,False,0,,,URLError: <urlopen error timed out>
-corpprepaidpp.sbiuat.bank.in,True,45.121.44.66,False,False,0,,,URLError: <urlopen error timed out>
+corpprepaid.sbiuat.bank.in,True,45.121.44.65,False,False,,,,URLError: <urlopen error timed out>
+corpprepaidpp.sbiuat.bank.in,True,45.121.44.66,False,False,,,,URLError: <urlopen error timed out>
 cpanel.coastal.bank.in,False,,False,False,,,,
 cpanel.kbsbank.bank.in,True,77.79.239.194,True,False,200,cPanel Login,https://cpanel.kbsbank.bank.in/,
 cpanel.meghalayaruralbank.bank.in,False,,False,False,,,,
@@ -501,7 +501,7 @@ csbonecard.csb.bank.in,False,,False,False,,,,
 cspvisit.sbi.bank.in,False,,False,False,,,,
 csrngo.axis.bank.in,False,,False,False,,,,
 ctcp.sbi.bank.in,True,103.209.97.32,True,False,404,,https://ctcp.sbi.bank.in/,
-cubdev.cubuat.bank.in,True,59.160.50.108,False,False,0,,,URLError: <urlopen error timed out>
+cubdev.cubuat.bank.in,True,59.160.50.108,False,False,,,,URLError: <urlopen error timed out>
 cube.dcb.bank.in,False,,False,False,,,,
 cug-indusnet.indusind.bank.in,False,,False,False,,,,
 cug.au.bank.in,False,,False,False,,,,
@@ -512,16 +512,16 @@ cuginvestments.axis.bank.in,False,,False,False,,,,
 cugmf.axis.bank.in,False,,False,False,,,,
 currentaccount.federal.bank.in,False,,False,False,,,,
 custcare.jkb.bank.in,True,103.188.91.37,True,False,200,,https://custcare.jkb.bank.in/,
-customer.sbiunipay.sbiuat.bank.in,True,103.68.221.118,False,False,0,,,URLError: <urlopen error timed out>
+customer.sbiunipay.sbiuat.bank.in,True,103.68.221.118,False,False,,,,URLError: <urlopen error timed out>
 customer.uatsbiunipay.sbiuat.bank.in,False,,False,False,,,,
 dapuat1.hdfcuat.bank.in,True,159.60.128.212,True,False,403,,https://dapuat1.hdfcuat.bank.in/,
 dashboard.smartgateway.hdfcuat.bank.in,True,172.65.90.8,True,False,200,,https://dashboard.smartgateway.hdfcuat.bank.in/,
 dashboard.vkyc.hdfcuat.bank.in,False,,False,False,,,,
 dashboardunified.rbl.bank.in,True,23.53.11.164,True,False,200,,https://dashboardunified.rbl.bank.in/,
-data-agg.pnb.bank.in,True,103.109.224.106,False,False,0,,,URLError: <urlopen error timed out>
-data-agg.pnbuat.bank.in,True,103.109.227.101,False,False,0,,,URLError: <urlopen error timed out>
-datpy.indianbank.bank.in,True,103.183.72.206,False,False,0,,,URLError: <urlopen error timed out>
-datpy.indianbankuat.bank.in,True,103.183.72.207,False,False,0,,,URLError: <urlopen error timed out>
+data-agg.pnb.bank.in,True,103.109.224.106,False,False,,,,URLError: <urlopen error timed out>
+data-agg.pnbuat.bank.in,True,103.109.227.101,False,False,,,,URLError: <urlopen error timed out>
+datpy.indianbank.bank.in,True,103.183.72.206,False,False,,,,URLError: <urlopen error timed out>
+datpy.indianbankuat.bank.in,True,103.183.72.207,False,False,,,,URLError: <urlopen error timed out>
 dbone.deutsche.bank.in,True,23.53.11.166,True,False,503,,https://dbone.deutsche.bank.in/,
 dbonline.deutsche.bank.in,True,23.53.11.178,True,False,200,Deutsche Bank,https://dbonline.deutsche.bank.in/,
 dbpnp.unionbankofindia.bank.in,True,23.53.35.141,True,False,500,,https://dbpnp.unionbankofindia.bank.in/,
@@ -550,7 +550,7 @@ democorptag.hdfcuat.bank.in,False,,False,False,,,,
 demofastag.hdfcuat.bank.in,False,,False,False,,,,
 depository.pnb.bank.in,False,,False,False,,,,
 depository.pnbuat.bank.in,False,,False,False,,,,
-dev.apiyl.sbiuat.bank.in,True,103.209.97.144,False,False,0,,,URLError: <urlopen error timed out>
+dev.apiyl.sbiuat.bank.in,True,103.209.97.144,False,False,,,,URLError: <urlopen error timed out>
 dev.mfyl.sbiuat.bank.in,False,,False,False,,,,
 dev.sso.indusind.bank.in,False,,False,False,,,,
 dev1.aib.hdfcuat.bank.in,False,,False,False,,,,
@@ -563,19 +563,19 @@ devicereguat.bankofindia.bank.in,False,,False,False,,,,
 devneo.axis.bank.in,False,,False,False,,,,
 devneopay.axis.bank.in,False,,False,False,,,,
 di2uat.bankofbaroda.bank.in,False,,False,False,,,,
-digi2wl.pnbuat.bank.in,True,103.109.224.83,False,False,0,,,URLError: <urlopen error [Errno 101] Network is unreachable>
+digi2wl.pnbuat.bank.in,True,103.109.224.83,False,False,,,,URLError: <urlopen error [Errno 101] Network is unreachable>
 digibillpay.axis.bank.in,True,192.157.72.166,True,False,404,,https://digibillpay.axis.bank.in/,
 digica.indusind.bank.in,False,,False,False,,,,
 digicauat.indusind.bank.in,False,,False,False,,,,
-digicc.yes.bank.in,True,23.200.88.66,False,False,0,,,TimeoutError: The read operation timed out
-digidairykcc.pnbuat.bank.in,True,103.109.224.121,False,False,0,,,URLError: <urlopen error [Errno 101] Network is unreachable>
-digiel.pnbuat.bank.in,True,103.109.224.82,False,False,0,,,URLError: <urlopen error [Errno 101] Network is unreachable>
+digicc.yes.bank.in,True,23.200.88.66,False,False,,,,TimeoutError: The read operation timed out
+digidairykcc.pnbuat.bank.in,True,103.109.224.121,False,False,,,,URLError: <urlopen error [Errno 101] Network is unreachable>
+digiel.pnbuat.bank.in,True,103.109.224.82,False,False,,,,URLError: <urlopen error [Errno 101] Network is unreachable>
 digiforexuat.indusind.bank.in,False,,False,False,,,,
 digigodam.pnb.bank.in,True,103.109.224.237,True,False,200,PNB EGODAM - Digital Loan against eNWR,https://digigodam.pnb.bank.in/,
-digigodam.pnbuat.bank.in,True,103.109.224.121,False,False,0,,,URLError: <urlopen error [Errno 101] Network is unreachable>
-digigold.pnbuat.bank.in,True,103.109.224.210,False,False,0,,,URLError: <urlopen error timed out>
-digihome.pnbuat.bank.in,True,103.109.224.234,False,False,0,,,URLError: <urlopen error [Errno 101] Network is unreachable>
-digikccreview.pnbuat.bank.in,True,103.109.224.121,False,False,0,,,URLError: <urlopen error [Errno 101] Network is unreachable>
+digigodam.pnbuat.bank.in,True,103.109.224.121,False,False,,,,URLError: <urlopen error [Errno 101] Network is unreachable>
+digigold.pnbuat.bank.in,True,103.109.224.210,False,False,,,,URLError: <urlopen error timed out>
+digihome.pnbuat.bank.in,True,103.109.224.234,False,False,,,,URLError: <urlopen error [Errno 101] Network is unreachable>
+digikccreview.pnbuat.bank.in,True,103.109.224.121,False,False,,,,URLError: <urlopen error [Errno 101] Network is unreachable>
 digilocker.pnb.bank.in,False,,False,False,,,,
 digimsme.pnbuat.bank.in,False,,False,False,,,,
 diginri.pnb.bank.in,False,,False,False,,,,
@@ -619,10 +619,10 @@ discfuat.axis.bank.in,False,,False,False,,,,
 dlppreprod-agri.indianbankuat.bank.in,False,,False,False,,,,
 dlppreprod-lendcommon.indianbankuat.bank.in,False,,False,False,,,,
 dlppreprod-msme.indianbankuat.bank.in,False,,False,False,,,,
-dlppreprod-retail.indianbankuat.bank.in,True,43.239.76.51,False,False,0,,,URLError: <urlopen error timed out>
-dlppreprod.indianbankuat.bank.in,True,43.239.76.51,False,False,0,,,URLError: <urlopen error timed out>
-dlpsit-agri.indianbankuat.bank.in,True,43.239.76.53,False,False,0,,,URLError: <urlopen error timed out>
-dlpsit-lendcommon.indianbankuat.bank.in,True,43.239.76.53,False,False,0,,,URLError: <urlopen error timed out>
+dlppreprod-retail.indianbankuat.bank.in,True,43.239.76.51,False,False,,,,URLError: <urlopen error timed out>
+dlppreprod.indianbankuat.bank.in,True,43.239.76.51,False,False,,,,URLError: <urlopen error timed out>
+dlpsit-agri.indianbankuat.bank.in,True,43.239.76.53,False,False,,,,URLError: <urlopen error timed out>
+dlpsit-lendcommon.indianbankuat.bank.in,True,43.239.76.53,False,False,,,,URLError: <urlopen error timed out>
 dlpsit-msme.indianbankuat.bank.in,False,,False,False,,,,
 dlpsit-retail.indianbankuat.bank.in,False,,False,False,,,,
 dlpsit.indianbankuat.bank.in,False,,False,False,,,,
@@ -638,7 +638,7 @@ dpip.pnb.bank.in,False,,False,False,,,,
 drm.pnb.bank.in,False,,False,False,,,,
 drms.pnb.bank.in,False,,False,False,,,,
 drprimaryexpe.bankofindia.bank.in,False,,False,False,,,,
-drsecondaryexpe.bankofindia.bank.in,True,103.109.134.159,False,False,0,,,URLError: <urlopen error timed out>
+drsecondaryexpe.bankofindia.bank.in,True,103.109.134.159,False,False,,,,URLError: <urlopen error timed out>
 dss.axis.bank.in,False,,False,False,,,,
 dss2.axis.bank.in,False,,False,False,,,,
 dvmerchant.sbi.bank.in,True,103.209.97.98,True,False,200,State Bank of India,https://dvmerchant.sbi.bank.in/,
@@ -646,9 +646,9 @@ e-ots.bankofindia.bank.in,True,103.109.135.97,True,False,200,Request Rejected,ht
 eagreement.indusind.bank.in,False,,False,False,,,,
 easycc.indusind.bank.in,False,,False,False,,,,
 easypl.indusind.bank.in,False,,False,False,,,,
-eaudit.indianbank.bank.in,True,103.183.72.23,False,False,0,,,URLError: <urlopen error timed out>
+eaudit.indianbank.bank.in,True,103.183.72.23,False,False,,,,URLError: <urlopen error timed out>
 ebankingmb.jana.bank.in,True,176.100.185.202,True,False,200,Redirecting...,https://ebankingmb.jana.bank.in/,
-ebankinguat.dcbuat.bank.in,True,14.142.147.98,False,False,0,,,URLError: <urlopen error timed out>
+ebankinguat.dcbuat.bank.in,True,14.142.147.98,False,False,,,,URLError: <urlopen error timed out>
 eboard.pnb.bank.in,False,,False,False,,,,
 eboard.pnbuat.bank.in,False,,False,False,,,,
 ecbf.hdfc.bank.in,True,159.60.128.212,True,False,404,,https://ecbf.hdfc.bank.in/,
@@ -663,19 +663,19 @@ edge.pnb.bank.in,False,,False,False,,,,
 edgerewardsapi.axis.bank.in,False,,False,False,,,,
 edgeuat.axis.bank.in,False,,False,False,,,,
 edvweb.dcbuat.bank.in,False,,False,False,,,,
-efiling.kadi.bank.in,True,103.50.153.11,False,False,0,,,URLError: <urlopen error timed out>
+efiling.kadi.bank.in,True,103.50.153.11,False,False,,,,URLError: <urlopen error timed out>
 eforex.sbi.bank.in,True,103.209.96.117,True,False,200,SBI EFOREX:Sign in,https://eforex.sbi.bank.in/,
-efrm.ypassist.yes.bank.in,True,3.108.123.50,False,False,0,,,URLError: <urlopen error timed out>
-efrmvpn.ypassist.yes.bank.in,True,13.200.191.4,False,False,0,,,URLError: <urlopen error timed out>
-egov-uat.dbs.bank.in,True,121.240.36.237,False,False,0,,,URLError: <urlopen error timed out>
+efrm.ypassist.yes.bank.in,True,3.108.123.50,False,False,,,,URLError: <urlopen error timed out>
+efrmvpn.ypassist.yes.bank.in,True,13.200.191.4,False,False,,,,URLError: <urlopen error timed out>
+egov-uat.dbs.bank.in,True,121.240.36.237,False,False,,,,URLError: <urlopen error timed out>
 egov.dbs.bank.in,False,,False,False,,,,
 egov.indusind.bank.in,True,159.60.131.186,True,False,200,HUDA,https://egov.indusind.bank.in/,
-egstxp.pnbuat.bank.in,True,103.109.224.234,False,False,0,,,URLError: <urlopen error [Errno 101] Network is unreachable>
+egstxp.pnbuat.bank.in,True,103.109.224.234,False,False,,,,URLError: <urlopen error [Errno 101] Network is unreachable>
 egyanshala.sbi.bank.in,False,,False,False,,,,
-eissiwebuat.sbi.bank.in,True,45.121.44.161,False,False,0,,,URLError: <urlopen error timed out>
+eissiwebuat.sbi.bank.in,True,45.121.44.161,False,False,,,,URLError: <urlopen error timed out>
 ekyc.csb.bank.in,True,115.114.109.249,True,False,200,Online KYC Web Server,https://ekyc.csb.bank.in/,
 ekyc.csbuat.bank.in,True,103.204.51.112,True,False,200,Online KYC Web Server,https://ekyc.csbuat.bank.in/,
-ekyc.dcbuat.bank.in,True,115.112.213.154,False,False,0,,,URLError: <urlopen error timed out>
+ekyc.dcbuat.bank.in,True,115.112.213.154,False,False,,,,URLError: <urlopen error timed out>
 ekyc.hdfc.bank.in,True,159.60.128.212,True,False,403,,https://ekyc.hdfc.bank.in/,
 elearninguat.southindianbank.bank.in,False,,False,False,,,,
 elink.connect.kvb.bank.in,False,,False,False,,,,
@@ -703,23 +703,23 @@ enach.jana.bank.in,False,,False,False,,,,
 enach.ujjivansfb.bank.in,False,,False,False,,,,
 enachdestuat.axis.bank.in,False,,False,False,,,,
 enachlive.axis.bank.in,False,,False,False,,,,
-enachuat.axis.bank.in,True,121.243.50.84,False,False,0,,,URLError: <urlopen error timed out>
-enachuat.jana.bank.in,True,103.229.51.28,False,False,0,,,URLError: <urlopen error timed out>
+enachuat.axis.bank.in,True,121.243.50.84,False,False,,,,URLError: <urlopen error timed out>
+enachuat.jana.bank.in,True,103.229.51.28,False,False,,,,URLError: <urlopen error timed out>
 enetuat27.corporate.hdfcuat.bank.in,True,175.100.160.27,True,False,404,,https://enetuat27.corporate.hdfcuat.bank.in/,
 engageprouat.axis.bank.in,False,,False,False,,,,
 entrust.api.axis.bank.in,True,166.117.212.69,True,False,404,,https://entrust.api.axis.bank.in/,
 entrust.axis.bank.in,True,3.167.69.74,True,False,200,,https://entrust.axis.bank.in/,
 ents-pt.api.idfcfirst.bank.in,True,23.200.88.69,True,False,403,,https://ents-pt.api.idfcfirst.bank.in/,
 eots.pnb.bank.in,False,,False,False,,,,
-epay.sbiuat.bank.in,True,192.12.109.221,False,False,0,,,"BadStatusLine: Access Denied, Please contact Administrator."
+epay.sbiuat.bank.in,True,192.12.109.221,False,False,,,,"BadStatusLine: Access Denied, Please contact Administrator."
 epaycorp.axis.bank.in,False,,False,False,,,,
 epayment.pnbuat.bank.in,False,,False,False,,,,
 epfms.jkb.bank.in,False,,False,False,,,,
 epi-uat-nextgen.hdfcuat.bank.in,False,,False,False,,,,
-epicuat.dcbuat.bank.in,True,121.244.107.107,False,False,0,,,URLError: <urlopen error timed out>
-epl-staraks.beta.bankofindia.bank.in,True,103.109.134.239,False,False,0,,,URLError: <urlopen error timed out>
-epl-staraksapi.beta.bankofindia.bank.in,True,103.109.134.239,False,False,0,,,URLError: <urlopen error timed out>
-eproposal.sbi.bank.in,True,103.209.96.247,False,False,0,,,URLError: <urlopen error [Errno 111] Connection refused>
+epicuat.dcbuat.bank.in,True,121.244.107.107,False,False,,,,URLError: <urlopen error timed out>
+epl-staraks.beta.bankofindia.bank.in,True,103.109.134.239,False,False,,,,URLError: <urlopen error timed out>
+epl-staraksapi.beta.bankofindia.bank.in,True,103.109.134.239,False,False,,,,URLError: <urlopen error timed out>
+eproposal.sbi.bank.in,True,103.209.96.247,False,False,,,,URLError: <urlopen error [Errno 111] Connection refused>
 eproposal.sbiuat.bank.in,False,,False,False,,,,
 eprotectortsg.hdfcuat.bank.in,False,,False,False,,,,
 eqftt.equitasuat.bank.in,False,,False,False,,,,
@@ -747,13 +747,13 @@ fastag-app.sbi.bank.in,False,,False,False,,,,
 fastag-app.sbiuat.bank.in,False,,False,False,,,,
 fastag-branch.pnb.bank.in,False,,False,False,,,,
 fastag.hdfcuat.bank.in,False,,False,False,,,,
-fastag.sbiuat.bank.in,True,103.209.96.97,False,False,0,,,URLError: <urlopen error [Errno 101] Network is unreachable>
-fastag.southindianbank.bank.in,True,45.249.110.213,False,False,0,,,URLError: <urlopen error timed out>
-fastagihs.sbiuat.bank.in,True,45.121.44.42,False,False,0,,,URLError: <urlopen error [Errno 101] Network is unreachable>
+fastag.sbiuat.bank.in,True,103.209.96.97,False,False,,,,URLError: <urlopen error [Errno 101] Network is unreachable>
+fastag.southindianbank.bank.in,True,45.249.110.213,False,False,,,,URLError: <urlopen error timed out>
+fastagihs.sbiuat.bank.in,True,45.121.44.42,False,False,,,,URLError: <urlopen error [Errno 101] Network is unreachable>
 fastagihsapp.sbiuat.bank.in,False,,False,False,,,,
 fastagissuancedev.axis.bank.in,False,,False,False,,,,
 fastagissuanceqa.axis.bank.in,False,,False,False,,,,
-fastaguat.indusind.bank.in,True,203.199.202.109,False,False,0,,,URLError: <urlopen error timed out>
+fastaguat.indusind.bank.in,True,203.199.202.109,False,False,,,,URLError: <urlopen error timed out>
 febauat.axis.bank.in,False,,False,False,,,,
 fedcorpuat.federaluat.bank.in,False,,False,False,,,,
 fedehrmmobileapi.federal.bank.in,False,,False,False,,,,
@@ -764,18 +764,18 @@ fednetuat.federal.bank.in,False,,False,False,,,,
 fedoneuat.federal.bank.in,False,,False,False,,,,
 fedwealth.federal.bank.in,False,,False,False,,,,
 fedwealthuat.federal.bank.in,False,,False,False,,,,
-fi.bankofindia.bank.in,True,103.109.135.154,False,False,0,,,URLError: <urlopen error timed out>
+fi.bankofindia.bank.in,True,103.109.135.154,False,False,,,,URLError: <urlopen error timed out>
 fi.sbi.bank.in,True,45.121.44.120,True,False,200,Request Rejected,https://fi.sbi.bank.in/,
 ficer.dbs.bank.in,True,104.18.32.209,True,False,403,,https://ficer.dbs.bank.in/,
-fidashboard.bankofindia.bank.in,True,103.109.134.61,False,False,0,,,URLError: <urlopen error timed out>
+fidashboard.bankofindia.bank.in,True,103.109.134.61,False,False,,,,URLError: <urlopen error timed out>
 fig.au.bank.in,True,104.18.6.127,True,False,403,,https://fig.au.bank.in/,
-fig.karnatakagb.bank.in,True,103.149.166.22,False,False,0,,,URLError: <urlopen error [Errno 111] Connection refused>
+fig.karnatakagb.bank.in,True,103.149.166.22,False,False,,,,URLError: <urlopen error [Errno 111] Connection refused>
 filesecure.kotak.bank.in,False,,False,False,,,,
 finagg.hdfc.bank.in,True,34.117.210.112,True,False,200,Checking your browser - reCAPTCHA,https://finagg.hdfc.bank.in/,
 finagg.hdfcuat.bank.in,False,,False,False,,,,
 finaggpreprod.hdfcuat.bank.in,False,,False,False,,,,
-finopay.fino.bank.in,True,202.58.125.41,False,False,0,,,URLError: <urlopen error timed out>
-finpower.ujjivansfb.bank.in,True,103.112.230.19,False,False,0,,,URLError: <urlopen error timed out>
+finopay.fino.bank.in,True,202.58.125.41,False,False,,,,URLError: <urlopen error timed out>
+finpower.ujjivansfb.bank.in,True,103.112.230.19,False,False,,,,URLError: <urlopen error timed out>
 finscl.indusind.bank.in,False,,False,False,,,,
 fip-admin.pnb.bank.in,False,,False,False,,,,
 fip.indusind.bank.in,True,159.60.131.186,True,False,403,,https://fip.indusind.bank.in/,
@@ -789,7 +789,7 @@ fiu-admin.pnb.bank.in,False,,False,False,,,,
 fiu.indusind.bank.in,False,,False,False,,,,
 fiu.shgbuat.bank.in,False,,False,False,,,,
 fiu.tgbuat.bank.in,False,,False,False,,,,
-fiuprod.bankofindia.bank.in,True,103.109.135.63,False,False,0,,,URLError: <urlopen error timed out>
+fiuprod.bankofindia.bank.in,True,103.109.135.63,False,False,,,,URLError: <urlopen error timed out>
 fiuuat.axis.bank.in,False,,False,False,,,,
 fiuuat.bankofindia.bank.in,False,,False,False,,,,
 fiuwebuat.axis.bank.in,False,,False,False,,,,
@@ -825,7 +825,7 @@ gem-uat.dbs.bank.in,True,104.18.43.93,True,False,403,,https://gem-uat.dbs.bank.i
 gem.dbs.bank.in,False,,False,False,,,,
 geniemobile.yes.bank.in,False,,False,False,,,,
 getprepaidcard.hdfc.bank.in,True,172.65.90.8,True,False,200,,https://getprepaidcard.hdfc.bank.in/,
-getprepaidcard.hdfcuat.bank.in,True,175.100.163.183,False,False,0,,,URLError: <urlopen error timed out>
+getprepaidcard.hdfcuat.bank.in,True,175.100.163.183,False,False,,,,URLError: <urlopen error timed out>
 giftcity.icici.bank.in,False,,False,False,,,,
 giftcity.indianbankuat.bank.in,False,,False,False,,,,
 giftretail.pnbuat.bank.in,False,,False,False,,,,
@@ -843,8 +843,8 @@ gstsahay.pnb.bank.in,False,,False,False,,,,
 gstsahay.pnbuat.bank.in,False,,False,False,,,,
 gtb.axis.bank.in,False,,False,False,,,,
 h2h.axis.bank.in,False,,False,False,,,,
-h2h.sbi.bank.in,True,103.68.221.156,False,False,0,,,BadStatusLine:  
-h2h.sbiuat.bank.in,True,103.209.97.22,False,False,0,,,URLError: <urlopen error timed out>
+h2h.sbi.bank.in,True,103.68.221.156,False,False,,,,BadStatusLine:  
+h2h.sbiuat.bank.in,True,103.209.97.22,False,False,,,,URLError: <urlopen error timed out>
 hbenetinterap.hdfcuat.bank.in,False,,False,False,,,,
 hbhvdchuacc01.hdfcuat.bank.in,False,,False,False,,,,
 hbl-cobrowse.hdfc.bank.in,False,,False,False,,,,
@@ -868,7 +868,7 @@ hbl-webhooks.hdfcuat.bank.in,False,,False,False,,,,
 hbvp.hdfc.bank.in,False,,False,False,,,,
 hbvrmsprdapp10.hdfc.bank.in,True,159.60.128.212,True,False,200,COI Login,https://hbvrmsprdapp10.hdfc.bank.in/,
 hcl-du-damdx.dwhmartg.sbiuat.bank.in,True,45.121.44.250,True,False,200,,https://hcl-du-damdx.dwhmartg.sbiuat.bank.in/,
-hcl-du-dcna2001.dwhmartg.sbiuat.bank.in,True,45.121.44.236,False,False,0,,,URLError: <urlopen error timed out>
+hcl-du-dcna2001.dwhmartg.sbiuat.bank.in,True,45.121.44.236,False,False,,,,URLError: <urlopen error timed out>
 hcm.hdfc.bank.in,True,159.60.128.212,True,False,200,,https://hcm.hdfc.bank.in/,
 hcm.hdfcuat.bank.in,True,159.60.128.212,True,False,403,,https://hcm.hdfcuat.bank.in/,
 hcmapp.hdfc.bank.in,True,159.60.128.212,True,False,200,Download HDFC HCM Hybrid Application,https://hcmapp.hdfc.bank.in/,
@@ -878,8 +878,8 @@ hdfcbankpaymentspreprod1.hdfcuat.bank.in,True,159.60.128.212,True,False,403,,htt
 hdfcbankprepaiduat.hdfcuat.bank.in,True,175.100.163.178,True,False,404,,https://hdfcbankprepaiduat.hdfcuat.bank.in/,
 hdfcbl.hdfcuat.bank.in,False,,False,False,,,,
 helio.yes.bank.in,True,23.212.249.208,True,False,404,,https://helio.yes.bank.in/,
-hhd.ujjivansfb.bank.in,True,103.112.230.21,False,False,0,,,URLError: <urlopen error timed out>
-homeloans.sbiuat.bank.in,True,103.209.96.107,False,False,0,,,URLError: <urlopen error timed out>
+hhd.ujjivansfb.bank.in,True,103.112.230.21,False,False,,,,URLError: <urlopen error timed out>
+homeloans.sbiuat.bank.in,True,103.209.96.107,False,False,,,,URLError: <urlopen error timed out>
 hr22.tjsb.bank.in,True,3.6.17.214,True,False,503,,https://hr22.tjsb.bank.in/,
 hrconnectkibana.indianbank.bank.in,False,,False,False,,,,
 hrms-api.sbi.bank.in,False,,False,False,,,,
@@ -887,10 +887,10 @@ hrms-mservice.sbi.bank.in,False,,False,False,,,,
 hrms-mservice.sbiuat.bank.in,False,,False,False,,,,
 hrms-next.sbi.bank.in,False,,False,False,,,,
 hrms-next.sbiuat.bank.in,False,,False,False,,,,
-hrms.jkb.bank.in,True,103.188.91.29,False,False,0,,,URLError: <urlopen error timed out>
+hrms.jkb.bank.in,True,103.188.91.29,False,False,,,,URLError: <urlopen error timed out>
 hrms.pgb.bank.in,False,,False,False,,,,
 hrms.pnbuat.bank.in,False,,False,False,,,,
-hrms.sbiuat.bank.in,True,4.213.65.238,False,False,0,,,URLError: <urlopen error [Errno 111] Connection refused>
+hrms.sbiuat.bank.in,True,4.213.65.238,False,False,,,,URLError: <urlopen error [Errno 111] Connection refused>
 hrmspreprod-mservices.sbiuat.bank.in,False,,False,False,,,,
 hrmspreprod-next.sbiuat.bank.in,False,,False,False,,,,
 hrmspreprod.sbiuat.bank.in,False,,False,False,,,,
@@ -905,19 +905,19 @@ ibanking.pgb.bank.in,False,,False,False,,,,
 ibanking.pnbuat.bank.in,False,,False,False,,,,
 ibdip.indianbankuat.bank.in,False,,False,False,,,,
 ibekyc.indianbank.bank.in,False,,False,False,,,,
-ibfi.indianbankuat.bank.in,True,43.239.76.36,False,False,0,,,URLError: <urlopen error timed out>
+ibfi.indianbankuat.bank.in,True,43.239.76.36,False,False,,,,URLError: <urlopen error timed out>
 ibfiagg.indianbank.bank.in,False,,False,False,,,,
 ibfig.indianbank.bank.in,False,,False,False,,,,
-ibfikiosk.indianbank.bank.in,True,103.183.72.22,False,False,0,,,URLError: <urlopen error timed out>
+ibfikiosk.indianbank.bank.in,True,103.183.72.22,False,False,,,,URLError: <urlopen error timed out>
 ibfimis.indianbank.bank.in,False,,False,False,,,,
-ibfiocp.indianbank.bank.in,True,103.183.72.124,False,False,0,,,URLError: <urlopen error timed out>
-ibgstsahay.indianbankuat.bank.in,True,103.183.73.218,False,False,0,,,URLError: <urlopen error timed out>
-ibhimpay.indianbank.bank.in,True,103.183.72.36,False,False,0,,,URLError: <urlopen error timed out>
+ibfiocp.indianbank.bank.in,True,103.183.72.124,False,False,,,,URLError: <urlopen error timed out>
+ibgstsahay.indianbankuat.bank.in,True,103.183.73.218,False,False,,,,URLError: <urlopen error timed out>
+ibhimpay.indianbank.bank.in,True,103.183.72.36,False,False,,,,URLError: <urlopen error timed out>
 iblmail.indusind.bank.in,False,,False,False,,,,
 iblnic.indusind.bank.in,True,159.60.131.186,True,False,200,IIS Windows Server,https://iblnic.indusind.bank.in/,
 iblpace.indusind.bank.in,False,,False,False,,,,
-ibrm.indianbankuat.bank.in,True,43.239.76.40,False,False,0,,,URLError: <urlopen error timed out>
-ibrmsit.indianbankuat.bank.in,True,43.239.76.39,False,False,0,,,URLError: <urlopen error timed out>
+ibrm.indianbankuat.bank.in,True,43.239.76.40,False,False,,,,URLError: <urlopen error timed out>
+ibrmsit.indianbankuat.bank.in,True,43.239.76.39,False,False,,,,URLError: <urlopen error timed out>
 ibuat.unionbankonline.bank.in,False,,False,False,,,,
 iconnect.indusind.bank.in,True,103.67.35.20,True,False,200,NetScaler AAA,https://iconnect.indusind.bank.in/logon/LogonPoint/tmindex.html,
 icorpplus.pnbuat.bank.in,False,,False,False,,,,
@@ -928,7 +928,7 @@ idprod.indusind.bank.in,True,159.60.131.186,True,False,200,Index of /,https://id
 idptst.axis.bank.in,False,,False,False,,,,
 iduat.indusind.bank.in,True,159.60.131.186,True,False,404,,https://iduat.indusind.bank.in/,
 ifxadminuat.indusind.bank.in,False,,False,False,,,,
-ihapps.jkb.bank.in,True,103.188.91.101,False,False,0,,,URLError: <urlopen error timed out>
+ihapps.jkb.bank.in,True,103.188.91.101,False,False,,,,URLError: <urlopen error timed out>
 ilearn.southindianbank.bank.in,False,,False,False,,,,
 ilos.ujjivansfb.bank.in,False,,False,False,,,,
 images.pnb.bank.in,False,,False,False,,,,
@@ -947,7 +947,7 @@ india-qa.icici.bank.in,False,,False,False,,,,
 india-uat.icici.bank.in,False,,False,False,,,,
 indiebizcug.indusind.bank.in,True,159.60.131.186,True,False,200,INDIE For Business,https://indiebizcug.indusind.bank.in/,
 indiemsme-nonprod.indusind.bank.in,False,,False,False,,,,
-indmsmedigi.indianbankuat.bank.in,True,43.239.76.33,False,False,0,,,URLError: <urlopen error timed out>
+indmsmedigi.indianbankuat.bank.in,True,43.239.76.33,False,False,,,,URLError: <urlopen error timed out>
 indusapi.indusind.bank.in,True,159.60.131.186,True,False,404,,https://indusapi.indusind.bank.in/,
 indusapiuat.indusind.bank.in,True,159.60.131.186,True,False,404,,https://indusapiuat.indusind.bank.in/,
 indusboard.indusind.bank.in,False,,False,False,,,,
@@ -971,17 +971,17 @@ insidertrading.indusind.bank.in,False,,False,False,,,,
 inspec.api.axis.bank.in,True,192.157.73.71,True,False,404,,https://inspec.api.axis.bank.in/,
 inspec.axis.bank.in,True,3.170.3.40,True,False,200,Inspec,https://inspec.axis.bank.in/,
 insta.csb.bank.in,True,103.204.50.149,True,False,200,CSB Bank: Video KYC,https://insta.csb.bank.in/,
-instaflex.csbuat.bank.in,True,103.204.51.78,False,False,0,,,TimeoutError: The read operation timed out
+instaflex.csbuat.bank.in,True,103.204.51.78,False,False,,,,TimeoutError: The read operation timed out
 instaforex.indusind.bank.in,True,159.60.131.186,True,False,403,,https://instaforex.indusind.bank.in/,
 instaloans.hdfcuat.bank.in,True,103.120.106.202,True,False,200,HDFC - LeadInsta - Auto Loan,https://instaloans.hdfcuat.bank.in/,
-instaloans.pnbuat.bank.in,True,103.109.224.94,False,False,0,,,URLError: <urlopen error timed out>
+instaloans.pnbuat.bank.in,True,103.109.224.94,False,False,,,,URLError: <urlopen error timed out>
 instantkyc.kotak.bank.in,True,104.18.16.8,True,False,403,,https://instantkyc.kotak.bank.in/,
 instaremit.csbuat.bank.in,True,103.204.51.73,True,False,403,,https://instaremit.csbuat.bank.in/,
 insurance.pnb.bank.in,True,103.109.224.21,True,False,200,Index - E-Insurance Portal,https://insurance.pnb.bank.in/Login?returnUrl=%2F,
-insurancepro.yes.bank.in,True,23.212.249.210,False,False,0,,,TimeoutError: The read operation timed out
-insurancepro.yesuat.bank.in,True,23.212.249.206,False,False,0,,,TimeoutError: The read operation timed out
+insurancepro.yes.bank.in,True,23.212.249.210,False,False,,,,TimeoutError: The read operation timed out
+insurancepro.yesuat.bank.in,True,23.212.249.206,False,False,,,,TimeoutError: The read operation timed out
 insuranceuat.equitasuat.bank.in,True,159.60.128.94,True,False,200,Equitas Sales,https://insuranceuat.equitasuat.bank.in/,
-insurenest.ujjivansfb.bank.in,True,103.112.231.140,False,False,0,,,URLError: <urlopen error timed out>
+insurenest.ujjivansfb.bank.in,True,103.112.231.140,False,False,,,,URLError: <urlopen error timed out>
 integration.sbiepay.sbiuat.bank.in,True,103.209.97.156,True,False,403,,https://integration.sbiepay.sbiuat.bank.in/,
 integrator-supernova.api.axis.bank.in,False,,False,False,,,,
 interactstmt.kotak.bank.in,False,,False,False,,,,
@@ -1009,29 +1009,29 @@ ipv6.server1.tamilnadugrama.bank.in,False,,False,False,,,,
 ipv6.server1.tgb.bank.in,False,,False,False,,,,
 ipv6.server1.ukgb.bank.in,False,,False,False,,,,
 ipv6.server5.kgb.bank.in,False,,False,False,,,,
-irisdev.yesuat.bank.in,True,23.53.35.135,False,False,0,,,TimeoutError: The read operation timed out
+irisdev.yesuat.bank.in,True,23.53.35.135,False,False,,,,TimeoutError: The read operation timed out
 irisforbusiness.yes.bank.in,False,,False,False,,,,
-irispreprod.yesuat.bank.in,True,23.212.249.201,False,False,0,,,TimeoutError: The read operation timed out
-irisuat.yesuat.bank.in,True,23.53.35.135,False,False,0,,,TimeoutError: The read operation timed out
-isbbcportal.yes.bank.in,True,23.53.35.138,False,False,0,,,TimeoutError: The read operation timed out
-isbglow.yes.bank.in,True,23.53.35.144,False,False,0,,,TimeoutError: The read operation timed out
-isbtrackod.yes.bank.in,True,23.53.35.142,False,False,0,,,TimeoutError: The read operation timed out
-isbtrucell.yes.bank.in,True,23.53.35.142,False,False,0,,,TimeoutError: The read operation timed out
+irispreprod.yesuat.bank.in,True,23.212.249.201,False,False,,,,TimeoutError: The read operation timed out
+irisuat.yesuat.bank.in,True,23.53.35.135,False,False,,,,TimeoutError: The read operation timed out
+isbbcportal.yes.bank.in,True,23.53.35.138,False,False,,,,TimeoutError: The read operation timed out
+isbglow.yes.bank.in,True,23.53.35.144,False,False,,,,TimeoutError: The read operation timed out
+isbtrackod.yes.bank.in,True,23.53.35.142,False,False,,,,TimeoutError: The read operation timed out
+isbtrucell.yes.bank.in,True,23.53.35.142,False,False,,,,TimeoutError: The read operation timed out
 iscf.axis.bank.in,True,192.157.73.93,True,False,200,Login,https://iscf.axis.bank.in/,
-iscfpreprod.axis.bank.in,True,192.157.72.46,False,False,0,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
-iscfuat.axis.bank.in,True,13.248.234.164,False,False,0,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
+iscfpreprod.axis.bank.in,True,192.157.72.46,False,False,,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
+iscfuat.axis.bank.in,True,13.248.234.164,False,False,,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
 isp.sbi.bank.in,True,103.209.97.82,True,False,200,Interest Subvention Portal,https://isp.sbi.bank.in/Account/MobileLogin,
-isstatement.ujjivansfb.bank.in,True,103.112.231.95,False,False,0,,,URLError: <urlopen error timed out>
+isstatement.ujjivansfb.bank.in,True,103.112.231.95,False,False,,,,URLError: <urlopen error timed out>
 janackyccrypto.jana.bank.in,False,,False,False,,,,
 jansuraksha.au.bank.in,True,104.18.6.127,True,False,403,,https://jansuraksha.au.bank.in/,
 jocata-api-np.indusind.bank.in,False,,False,False,,,,
 jocata-api.indusind.bank.in,False,,False,False,,,,
 join.pnb.bank.in,False,,False,False,,,,
-jpmorganaccessprf1.jpmorgan.bank.in,True,146.143.140.151,False,False,0,,,URLError: <urlopen error timed out>
-jpmorganaccessprf2.jpmorgan.bank.in,True,146.143.140.160,False,False,0,,,URLError: <urlopen error timed out>
-jsstpbridge.bankofindia.bank.in,True,103.109.135.78,False,False,0,,,URLError: <urlopen error timed out>
+jpmorganaccessprf1.jpmorgan.bank.in,True,146.143.140.151,False,False,,,,URLError: <urlopen error timed out>
+jpmorganaccessprf2.jpmorgan.bank.in,True,146.143.140.160,False,False,,,,URLError: <urlopen error timed out>
+jsstpbridge.bankofindia.bank.in,True,103.109.135.78,False,False,,,,URLError: <urlopen error timed out>
 juno-content.axis.bank.in,False,,False,False,,,,
-juno.api.axis.bank.in,True,192.157.73.80,False,False,0,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
+juno.api.axis.bank.in,True,192.157.73.80,False,False,,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
 kappsuat.kotakuat.bank.in,True,104.18.20.233,True,False,503,,https://kappsuat.kotakuat.bank.in/,
 kc.pnb.bank.in,True,103.109.224.154,True,False,200,PNB Knowledge Centre (KC) — Punjab National Bank,https://kc.pnb.bank.in/,
 keralagbank.kgb.bank.in,False,,False,False,,,,
@@ -1048,34 +1048,34 @@ lastmilewebuat.hdfcuat.bank.in,True,103.120.106.160,True,False,404,,https://last
 lasuat.kotak.bank.in,False,,False,False,,,,
 lasuat.kotakuat.bank.in,True,104.18.20.233,True,False,403,,https://lasuat.kotakuat.bank.in/,
 leadinstaut.hdfcuat.bank.in,True,159.60.128.212,True,False,403,,https://leadinstaut.hdfcuat.bank.in/,
-leads.hdfcuat.bank.in,True,159.60.128.212,False,False,0,,,URLError: <urlopen error [Errno 104] Connection reset by peer>
+leads.hdfcuat.bank.in,True,159.60.128.212,False,False,,,,URLError: <urlopen error [Errno 104] Connection reset by peer>
 leap-content.axis.bank.in,False,,False,False,,,,
 leap.api.axis.bank.in,True,192.157.73.73,True,False,404,,https://leap.api.axis.bank.in/,
-lendingplatform.axis.bank.in,True,192.157.73.118,False,False,0,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
-lendingplatformuat.axis.bank.in,True,76.223.55.65,False,False,0,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
+lendingplatform.axis.bank.in,True,192.157.73.118,False,False,,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
+lendingplatformuat.axis.bank.in,True,76.223.55.65,False,False,,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
 lendingprod-content.axis.bank.in,True,3.170.3.125,True,False,200,,https://lendingprod-content.axis.bank.in/,
 lens.pnb.bank.in,True,103.109.224.160,True,False,200,,https://lens.pnb.bank.in/,
-llmsclp.sbi.bank.in,True,192.12.109.166,False,False,0,,,URLError: <urlopen error [Errno 111] Connection refused>
+llmsclp.sbi.bank.in,True,192.12.109.166,False,False,,,,URLError: <urlopen error [Errno 111] Connection refused>
 llmsclp.sbiuat.bank.in,False,,False,False,,,,
 llmsuat.indianbankuat.bank.in,False,,False,False,,,,
 lms.indusind.bank.in,False,,False,False,,,,
 lmsdashboard.axis.bank.in,False,,False,False,,,,
 lmsnhai.axis.bank.in,True,36.255.29.13,True,False,404,,https://lmsnhai.axis.bank.in/AxisNhai/%23/login,
-lmsuat.axis.bank.in,True,36.255.29.85,False,False,0,,,URLError: <urlopen error timed out>
-lmsuat.bankofbaroda.bank.in,True,103.85.40.121,False,False,0,,,URLError: <urlopen error timed out>
-loanapp.hdfc.bank.in,True,175.100.163.88,False,False,0,,,RemoteDisconnected: Remote end closed connection without response
+lmsuat.axis.bank.in,True,36.255.29.85,False,False,,,,URLError: <urlopen error timed out>
+lmsuat.bankofbaroda.bank.in,True,103.85.40.121,False,False,,,,URLError: <urlopen error timed out>
+loanapp.hdfc.bank.in,True,175.100.163.88,False,False,,,,RemoteDisconnected: Remote end closed connection without response
 loanapp.hdfcuat.bank.in,True,159.60.128.212,True,False,403,,https://loanapp.hdfcuat.bank.in/,
 loans.sbi.bank.in,False,,False,False,,,,
 locate.pnbuat.bank.in,False,,False,False,,,,
 login-corp.canarabank.bank.in,True,103.122.53.241,True,False,200,Canara Bank Corporate Login,https://login-corp.canarabank.bank.in/,
-login-corp.canarauat.bank.in,True,103.122.53.232,False,False,0,,,URLError: <urlopen error timed out>
+login-corp.canarauat.bank.in,True,103.122.53.232,False,False,,,,URLError: <urlopen error timed out>
 loginunified.rbl.bank.in,True,23.53.11.164,True,False,200,,https://loginunified.rbl.bank.in/,
 logs.automationtest-opt.idfcfirst.bank.in,True,23.212.252.64,True,False,403,,https://logs.automationtest-opt.idfcfirst.bank.in/,
 logs.pt-opt.idfcfirst.bank.in,True,23.55.244.120,True,False,404,,https://logs.pt-opt.idfcfirst.bank.in/,
 logs.qa-opt.idfcfirst.bank.in,True,23.212.0.247,True,False,403,,https://logs.qa-opt.idfcfirst.bank.in/,
 logs.uat-opt.idfcfirst.bank.in,True,23.212.252.121,True,False,404,,https://logs.uat-opt.idfcfirst.bank.in/,
 logs.ypassist.yesuat.bank.in,True,13.205.21.224,True,False,503,,https://logs.ypassist.yesuat.bank.in/,
-los.appaccess.hdfc.bank.in,True,103.120.106.90,False,False,0,,,TimeoutError: The read operation timed out
+los.appaccess.hdfc.bank.in,True,103.120.106.90,False,False,,,,TimeoutError: The read operation timed out
 losapi.deutsche.bank.in,False,,False,False,,,,
 losfinnone.southindianbank.bank.in,False,,False,False,,,,
 loylty.pnbuat.bank.in,True,182.18.141.62,True,False,200,PNB Rewardz Credit Card,https://loylty.pnbuat.bank.in/,
@@ -1084,10 +1084,10 @@ m.custalerts.yes.bank.in,True,52.74.227.206,True,False,302,,https://m.custalerts
 m.custcom.yes.bank.in,True,52.220.81.11,True,False,404,,https://m.custcom.yes.bank.in/,
 m.enet.hdfc.bank.in,True,175.100.162.167,True,False,404,,https://m.enet.hdfc.bank.in/,
 m2.collection.indusind.bank.in,True,159.60.131.186,True,False,403,,https://m2.collection.indusind.bank.in/,
-mail.ajmerccb.bank.in,True,43.254.29.45,False,False,0,,,URLError: <urlopen error [Errno 104] Connection reset by peer>
+mail.ajmerccb.bank.in,True,43.254.29.45,False,False,,,,URLError: <urlopen error [Errno 104] Connection reset by peer>
 mail.balangirdccb.bank.in,True,195.250.30.135,True,False,200,Welcome to Balangir District Central Co-Operative Bank Ltd.,https://balangirdccb.bank.in/,
 mail.coastal.bank.in,False,,False,False,,,,
-mail.csb.bank.in,True,115.114.71.45,False,False,0,,,URLError: <urlopen error timed out>
+mail.csb.bank.in,True,115.114.71.45,False,False,,,,URLError: <urlopen error timed out>
 mail.inb.mrb.bank.in,True,103.14.121.178,True,False,200,,https://mail.inb.mrb.bank.in/,
 mail.kbsbank.bank.in,True,77.79.239.194,True,False,200,KBS Bank,https://mail.kbsbank.bank.in/,
 mail.meghalayaruralbank.bank.in,True,13.127.114.250,True,False,200,Meghalaya Rural Bank — Your Trusted Financial Partner,https://mail.meghalayaruralbank.bank.in/,
@@ -1105,10 +1105,10 @@ mail.server1.ukgb.bank.in,False,,False,False,,,,
 mail.server5.kgb.bank.in,False,,False,False,,,,
 mail.sevenhills.bank.in,True,68.66.226.93,True,False,200,Seven Hills Co-Operative Urban Bank,https://mail.sevenhills.bank.in/,
 mail.tbsbl.bank.in,True,114.31.230.16,True,False,200,Rediffmail,https://webmail.rediffmailpro.com/action/login/tbsbl.bank.in,
-mail.tripuragramin.bank.in,True,1.6.46.77,False,False,0,,,URLError: <urlopen error timed out>
+mail.tripuragramin.bank.in,True,1.6.46.77,False,False,,,,URLError: <urlopen error timed out>
 mail.vdcuat.bank.in,False,,False,False,,,,
 mail.yes.bank.in,False,,False,False,,,,
-mapp.mobilityquick1.sbi.bank.in,True,103.68.221.48,False,False,0,,,URLError: <urlopen error [Errno 101] Network is unreachable>
+mapp.mobilityquick1.sbi.bank.in,True,103.68.221.48,False,False,,,,URLError: <urlopen error [Errno 101] Network is unreachable>
 marketplace.axis.bank.in,False,,False,False,,,,
 markets-beta.jpmorgan.bank.in,False,,False,False,,,,
 markets-uat-beta.jpmorgan.bank.in,False,,False,False,,,,
@@ -1117,10 +1117,10 @@ markets.jpmorgan.bank.in,False,,False,False,,,,
 markets.s2b.sc.bank.in,False,,False,False,,,,
 markets.sc.bank.in,True,107.154.79.224,True,False,200,Straight2bank Login,https://s2b.sc.bank.in/unifiedlogin/login/index.html#/login?source=markets,
 maxuat.axis.bank.in,False,,False,False,,,,
-mb.dcb.bank.in,True,202.56.244.111,False,False,0,,,URLError: <urlopen error timed out>
+mb.dcb.bank.in,True,202.56.244.111,False,False,,,,URLError: <urlopen error timed out>
 mb.kotak.bank.in,True,115.112.212.118,True,False,403,,https://mb.kotak.bank.in/,
 mbimps.bankofindia.bank.in,False,,False,False,,,,
-mbl.dcbuat.bank.in,True,14.143.22.34,False,False,0,,,URLError: <urlopen error timed out>
+mbl.dcbuat.bank.in,True,14.143.22.34,False,False,,,,URLError: <urlopen error timed out>
 mbpushuat.axis.bank.in,False,,False,False,,,,
 mbs.bgb.bank.in,False,,False,False,,,,
 mbs.hpgb.bank.in,False,,False,False,,,,
@@ -1151,7 +1151,7 @@ mercury.staging.axis.bank.in,False,,False,False,,,,
 mf.axis.bank.in,False,,False,False,,,,
 mfiapn.rbl.bank.in,True,23.53.11.164,True,False,200,,https://mfiapn.rbl.bank.in/,
 mfyl.sbiuat.bank.in,False,,False,False,,,,
-mhrms.southindianbank.bank.in,True,103.212.29.115,False,False,0,,,RemoteDisconnected: Remote end closed connection without response
+mhrms.southindianbank.bank.in,True,103.212.29.115,False,False,,,,RemoteDisconnected: Remote end closed connection without response
 mhrmsuat.southindianbank.bank.in,False,,False,False,,,,
 midas-integ.api.axis.bank.in,False,,False,False,,,,
 midas-integ.api.staging.axis.bank.in,False,,False,False,,,,
@@ -1163,51 +1163,51 @@ mobapps.pnb.bank.in,False,,False,False,,,,
 mobapps.pnbuat.bank.in,False,,False,False,,,,
 mobile-banking-pilot.dbs.bank.in,False,,False,False,,,,
 mobile-banking.dbs.bank.in,True,23.200.88.50,True,False,200,,https://mobile-banking.dbs.bank.in/,
-mobile-starsamparktest.bankofindia.bank.in,True,103.109.134.18,False,False,0,,,URLError: <urlopen error [Errno 111] Connection refused>
+mobile-starsamparktest.bankofindia.bank.in,True,103.109.134.18,False,False,,,,URLError: <urlopen error [Errno 111] Connection refused>
 mobile.p.yphub.yesuat.bank.in,True,15.207.52.60,True,False,204,,https://mobile.p.yphub.yesuat.bank.in/,
 mobile.yphub.yes.bank.in,True,166.117.33.247,True,False,451,,https://mobile.yphub.yes.bank.in/,
 mobile.yphub.yesuat.bank.in,True,52.223.61.48,True,False,204,,https://mobile.yphub.yesuat.bank.in/,
 mobilebanking.csb.bank.in,True,103.204.50.83,True,False,200,,https://mobilebanking.csb.bank.in/,
 mobilebanking.ujjivansfb.bank.in,False,,False,False,,,,
-mobilecorpbanking.federal.bank.in,True,121.243.127.83,False,False,0,,,URLError: <urlopen error timed out>
-mobilecug.axis.bank.in,True,36.255.29.58,False,False,0,,,URLError: <urlopen error [Errno 101] Network is unreachable>
+mobilecorpbanking.federal.bank.in,True,121.243.127.83,False,False,,,,URLError: <urlopen error timed out>
+mobilecug.axis.bank.in,True,36.255.29.58,False,False,,,,URLError: <urlopen error [Errno 101] Network is unreachable>
 mobilenewcug.axis.bank.in,True,121.243.50.204,True,False,403,,https://mobilenewcug.axis.bank.in/,
-mobiletp.axis.bank.in,True,115.112.85.210,False,False,0,,,URLError: <urlopen error timed out>
+mobiletp.axis.bank.in,True,115.112.85.210,False,False,,,,URLError: <urlopen error timed out>
 mobilityquick1.sbi.bank.in,False,,False,False,,,,
 mobilityquick2.sbi.bank.in,False,,False,False,,,,
 moffy.hdfc.bank.in,True,159.60.128.212,True,False,403,,https://moffy.hdfc.bank.in/,
 mortgagestuatapp.dcbuat.bank.in,False,,False,False,,,,
 mortgagestuatweb.dcbuat.bank.in,False,,False,False,,,,
 mosmtp.pnb.bank.in,False,,False,False,,,,
-moveit.kotak.bank.in,True,121.241.26.47,False,False,0,,,URLError: <urlopen error timed out>
+moveit.kotak.bank.in,True,121.241.26.47,False,False,,,,URLError: <urlopen error timed out>
 mplads.sbi.bank.in,False,,False,False,,,,
 mpulse.indusind.bank.in,True,159.60.131.186,True,False,403,,https://mpulse.indusind.bank.in/,
 mpulseuat.indusind.bank.in,True,159.60.131.186,True,False,503,,https://mpulseuat.indusind.bank.in/,
-mrsec.southindianbank.bank.in,True,103.212.29.100,False,False,0,,,URLError: <urlopen error timed out>
+mrsec.southindianbank.bank.in,True,103.212.29.100,False,False,,,,URLError: <urlopen error timed out>
 ms.vkyc.hdfcuat.bank.in,True,13.232.155.26,True,False,200,Request Rejected,https://ms.vkyc.hdfcuat.bank.in/,
 msintune.sbi.bank.in,True,223.31.160.16,True,False,200,,https://msintune.sbi.bank.in/,
 msintune.sbiuat.bank.in,True,45.121.44.24,True,False,200,,https://msintune.sbiuat.bank.in/,
-mta-sts.ccb.bank.in,True,139.167.64.3,False,False,0,,,RemoteDisconnected: Remote end closed connection without response
-mtdapimbs.pnb.bank.in,True,103.109.224.63,False,False,0,,,URLError: <urlopen error timed out>
-mtdapimbs.pnbuat.bank.in,True,103.109.224.155,False,False,0,,,URLError: <urlopen error timed out>
+mta-sts.ccb.bank.in,True,139.167.64.3,False,False,,,,RemoteDisconnected: Remote end closed connection without response
+mtdapimbs.pnb.bank.in,True,103.109.224.63,False,False,,,,URLError: <urlopen error timed out>
+mtdapimbs.pnbuat.bank.in,True,103.109.224.155,False,False,,,,URLError: <urlopen error timed out>
 mtdappmbs.pnb.bank.in,False,,False,False,,,,
-mtdrelmbs.pnb.bank.in,True,103.109.224.62,False,False,0,,,URLError: <urlopen error timed out>
-mtdrelmbs.pnbuat.bank.in,True,103.109.224.20,False,False,0,,,URLError: <urlopen error timed out>
-mtdstmbs.pnb.bank.in,True,103.109.224.70,False,False,0,,,URLError: <urlopen error timed out>
-mtdstmbs.pnbuat.bank.in,True,103.109.224.116,False,False,0,,,URLError: <urlopen error timed out>
+mtdrelmbs.pnb.bank.in,True,103.109.224.62,False,False,,,,URLError: <urlopen error timed out>
+mtdrelmbs.pnbuat.bank.in,True,103.109.224.20,False,False,,,,URLError: <urlopen error timed out>
+mtdstmbs.pnb.bank.in,True,103.109.224.70,False,False,,,,URLError: <urlopen error timed out>
+mtdstmbs.pnbuat.bank.in,True,103.109.224.116,False,False,,,,URLError: <urlopen error timed out>
 muleuat.kotakuat.bank.in,False,,False,False,,,,
 mvc.pnbuat.bank.in,False,,False,False,,,,
 mvcapi.pnbuat.bank.in,False,,False,False,,,,
-mwcustodyuat.axis.bank.in,True,36.255.29.103,False,False,0,,,URLError: <urlopen error timed out>
+mwcustodyuat.axis.bank.in,True,36.255.29.103,False,False,,,,URLError: <urlopen error timed out>
 mxapp.indusind.bank.in,False,,False,False,,,,
 myaccountuat.indusind.bank.in,True,159.60.131.186,True,False,200,,https://myaccountuat.indusind.bank.in/,
 mybankindia.deutsche.bank.in,True,23.212.251.7,True,False,200,Default page,https://mybankindia.deutsche.bank.in/,
 mybusiness.uatdigital.hdfcuat.bank.in,True,3.109.61.33,True,False,503,,https://mybusiness.uatdigital.hdfcuat.bank.in/,
 mycapn.rbl.bank.in,True,23.212.251.5,True,False,200,,https://mycapn.rbl.bank.in/,
-mylang.unionbankonline.bank.in,True,59.160.35.104,False,False,0,,,TimeoutError: The read operation timed out
+mylang.unionbankonline.bank.in,True,59.160.35.104,False,False,,,,TimeoutError: The read operation timed out
 myrtlepatmobile.axis.bank.in,False,,False,False,,,,
 nach.axis.bank.in,True,103.208.248.207,True,False,200,,https://nach.axis.bank.in/,
-nachuat.axis.bank.in,True,36.255.29.178,False,False,0,,,URLError: <urlopen error timed out>
+nachuat.axis.bank.in,True,36.255.29.178,False,False,,,,URLError: <urlopen error timed out>
 nb-nextgen-uat.hdfcuat.bank.in,True,172.65.90.8,True,False,403,,https://nb-nextgen-uat.hdfcuat.bank.in/,
 nb-nextgen-uat2.hdfcuat.bank.in,True,172.65.90.8,True,False,403,,https://nb-nextgen-uat2.hdfcuat.bank.in/,
 nbbl.axis.bank.in,False,,False,False,,,,
@@ -1225,7 +1225,7 @@ netbanking-preprod.uat-paytm.bank.in,False,,False,False,,,,
 netbanking.capital.bank.in,False,,False,False,,,,
 netbanking.cug.au.bank.in,False,,False,False,,,,
 netbanking.giftcity.indusind.bank.in,False,,False,False,,,,
-netbanking.indianbankuat.bank.in,True,103.183.72.215,False,False,0,,,URLError: <urlopen error timed out>
+netbanking.indianbankuat.bank.in,True,103.183.72.215,False,False,,,,URLError: <urlopen error timed out>
 netbanking.indie.indusind.bank.in,False,,False,False,,,,
 netbanking.tjsb.bank.in,False,,False,False,,,,
 netbankingcug.giftcity.indusind.bank.in,False,,False,False,,,,
@@ -1266,46 +1266,46 @@ nim.sbiuat.bank.in,False,,False,False,,,,
 nimbus.cardshub.indusind.bank.in,True,52.66.43.214,True,False,401,,https://nimbus.cardshub.indusind.bank.in/,
 nivesh-digigold.api.staging.axis.bank.in,False,,False,False,,,,
 nivesh-digigold.staging.axis.bank.in,False,,False,False,,,,
-nivesh-mf.api.staging.axis.bank.in,True,192.157.72.151,False,False,0,,,URLError: <urlopen error timed out>
-nivesh-mf.staging.axis.bank.in,True,192.157.72.151,False,False,0,,,URLError: <urlopen error timed out>
+nivesh-mf.api.staging.axis.bank.in,True,192.157.72.151,False,False,,,,URLError: <urlopen error timed out>
+nivesh-mf.staging.axis.bank.in,True,192.157.72.151,False,False,,,,URLError: <urlopen error timed out>
 nivesh-ppf.api.axis.bank.in,True,15.197.138.172,True,False,404,,https://nivesh-ppf.api.axis.bank.in/,
-nivesh-ppf.api.staging.axis.bank.in,True,192.157.72.151,False,False,0,,,URLError: <urlopen error timed out>
+nivesh-ppf.api.staging.axis.bank.in,True,192.157.72.151,False,False,,,,URLError: <urlopen error timed out>
 nivesh-ppf.axis.bank.in,True,13.226.209.118,True,False,200,Public Provident Fund,https://nivesh-ppf.axis.bank.in/,
-nivesh-ppf.staging.axis.bank.in,True,192.157.73.44,False,False,0,,,URLError: <urlopen error timed out>
-niveshuat.axis.bank.in,True,192.157.72.151,False,False,0,,,URLError: <urlopen error timed out>
+nivesh-ppf.staging.axis.bank.in,True,192.157.73.44,False,False,,,,URLError: <urlopen error timed out>
+niveshuat.axis.bank.in,True,192.157.72.151,False,False,,,,URLError: <urlopen error timed out>
 nlzuat-content.axis.bank.in,True,3.171.85.38,True,False,403,,https://nlzuat-content.axis.bank.in/,
 nmbapp2.dcbuat.bank.in,True,121.244.107.40,True,False,200,Gateway custom page,https://nmbapp2.dcbuat.bank.in/,
 np.indie.indusind.bank.in,False,,False,False,,,,
 npciservices.pnb.bank.in,True,103.109.224.229,True,False,404,,https://npciservices.pnb.bank.in/,
 npciservices.tripuragramin.bank.in,False,,False,False,,,,
-npos.southindianbank.bank.in,True,103.212.28.170,False,False,0,,,URLError: <urlopen error timed out>
-nridigital.sbiuat.bank.in,True,103.209.97.114,False,False,0,,,URLError: <urlopen error timed out>
+npos.southindianbank.bank.in,True,103.212.28.170,False,False,,,,URLError: <urlopen error timed out>
+nridigital.sbiuat.bank.in,True,103.209.97.114,False,False,,,,URLError: <urlopen error timed out>
 nripisuat.axis.bank.in,False,,False,False,,,,
 nrivideochat.canarabank.bank.in,True,14.141.231.49,True,False,200,IIS Windows Server,https://nrivideochat.canarabank.bank.in/,
 ns1.tripuragramin.bank.in,True,111.118.189.169,True,False,200,,https://ns1.tripuragramin.bank.in/,
 ns2.tripuragramin.bank.in,True,49.50.122.31,True,False,404,,https://ns2.tripuragramin.bank.in/,
-ns5.pnbuat.bank.in,True,111.118.178.209,False,False,0,,,URLError: <urlopen error timed out>
-ns6.pnbuat.bank.in,True,111.118.178.210,False,False,0,,,URLError: <urlopen error timed out>
+ns5.pnbuat.bank.in,True,111.118.178.209,False,False,,,,URLError: <urlopen error timed out>
+ns6.pnbuat.bank.in,True,111.118.178.210,False,False,,,,URLError: <urlopen error timed out>
 nts.idfcfirst.bank.in,True,23.212.252.40,True,False,200,Newgen Trade System,https://nts.idfcfirst.bank.in/Portal_DashBoard/,
 nucleus-content.axis.bank.in,False,,False,False,,,,
-nucleus.api.axis.bank.in,True,192.157.73.96,False,False,0,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
+nucleus.api.axis.bank.in,True,192.157.73.96,False,False,,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
 nucleus.axis.bank.in,True,13.226.209.105,True,False,200,Axis Bank,https://nucleus.axis.bank.in/,
 nwas-uat.jpmorgan.bank.in,True,146.143.6.106,True,False,403,,https://nwas-uat.jpmorgan.bank.in/,
-oauth.api.staging.axis.bank.in,True,3.33.165.96,False,False,0,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
-oauth.canarabank.bank.in,True,103.122.53.72,False,False,0,,,URLError: <urlopen error [Errno 101] Network is unreachable>
-oauthuat.axis.bank.in,True,36.255.29.127,False,False,0,,,URLError: <urlopen error timed out>
+oauth.api.staging.axis.bank.in,True,3.33.165.96,False,False,,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
+oauth.canarabank.bank.in,True,103.122.53.72,False,False,,,,URLError: <urlopen error [Errno 101] Network is unreachable>
+oauthuat.axis.bank.in,True,36.255.29.127,False,False,,,,URLError: <urlopen error timed out>
 ocuat.sibuat.bank.in,True,52.85.61.19,True,False,403,,https://ocuat.sibuat.bank.in/,
 odr.au.bank.in,True,104.18.6.127,True,False,403,,https://odr.au.bank.in/,
 oemrecom.sbi.bank.in,True,103.209.97.180,True,False,200,OEM Portal,https://oemrecom.sbi.bank.in/,
 offshore.hdfcuat.bank.in,False,,False,False,,,,
 oil.cug.au.bank.in,False,,False,False,,,,
-okycuat.axis.bank.in,True,36.255.28.231,False,False,0,,,URLError: <urlopen error timed out>
+okycuat.axis.bank.in,True,36.255.28.231,False,False,,,,URLError: <urlopen error timed out>
 olive.api.staging.axis.bank.in,False,,False,False,,,,
 olive.staging.axis.bank.in,False,,False,False,,,,
 olive.upiuatv3.axis.bank.in,False,,False,False,,,,
 omni.csbuat.bank.in,True,103.204.51.22,True,False,200,,https://omni.csbuat.bank.in/,
 omnichannelretail.unionbankofindia.bank.in,False,,False,False,,,,
-omnicug.axis.bank.in,True,103.208.248.201,False,False,0,,,URLError: <urlopen error timed out>
+omnicug.axis.bank.in,True,103.208.248.201,False,False,,,,URLError: <urlopen error timed out>
 omnicug.csb.bank.in,True,103.204.51.165,True,False,200,,https://omnicug.csb.bank.in/,
 omnicugwss.axis.bank.in,True,103.208.248.82,True,False,404,,https://omnicugwss.axis.bank.in/,
 omnimb.csbuat.bank.in,True,103.204.51.168,True,False,200,,https://omnimb.csbuat.bank.in/,
@@ -1313,20 +1313,20 @@ omnimbcug.csb.bank.in,True,103.204.51.166,True,False,200,,https://omnimbcug.csb.
 omniuat.axisuat.bank.in,False,,False,False,,,,
 omniut.axis.bank.in,False,,False,False,,,,
 omniwss.axis.bank.in,False,,False,False,,,,
-omsdevatm.sbiuat.bank.in,True,45.121.44.208,False,False,0,,,URLError: <urlopen error timed out>
+omsdevatm.sbiuat.bank.in,True,45.121.44.208,False,False,,,,URLError: <urlopen error timed out>
 onboarding-ext-uat.idfcfirst.bank.in,True,23.212.252.33,True,False,500,,https://onboarding-ext-uat.idfcfirst.bank.in/,
 onecard.csb.bank.in,True,18.164.116.48,True,False,200,Bank Web-App,https://onecard.csb.bank.in/,
 oneviewprepaid.sbi.bank.in,False,,False,False,,,,
 oniuat.axis.bank.in,False,,False,False,,,,
 onlineapplication.axis.bank.in,False,,False,False,,,,
-onlineapply.sbiuat.bank.in,True,103.209.96.107,False,False,0,,,URLError: <urlopen error timed out>
+onlineapply.sbiuat.bank.in,True,103.209.96.107,False,False,,,,URLError: <urlopen error timed out>
 onlinebanking.cub.bank.in,True,14.141.123.9,True,False,200,Welcome to City Union Bank Net Banking,https://onlinebanking.cub.bank.in/,
 onlinecasa.bankofbaroda.bank.in,False,,False,False,,,,
 onlinempb.rbl.bank.in,False,,False,False,,,,
-onlinesbi.sbiuat.bank.in,True,103.68.221.56,False,False,0,,,URLError: <urlopen error [Errno 101] Network is unreachable>
+onlinesbi.sbiuat.bank.in,True,103.68.221.56,False,False,,,,URLError: <urlopen error [Errno 101] Network is unreachable>
 onlineservices.dcb.bank.in,True,14.142.147.103,True,False,404,,https://onlineservices.dcb.bank.in/,
 onlineuat.cubuat.bank.in,False,,False,False,,,,
-onlineuat.indianbankuat.bank.in,True,103.183.72.238,False,False,0,,,URLError: <urlopen error [Errno 101] Network is unreachable>
+onlineuat.indianbankuat.bank.in,True,103.183.72.238,False,False,,,,URLError: <urlopen error [Errno 101] Network is unreachable>
 openbanking.axis.bank.in,False,,False,False,,,,
 openbanking2.axis.bank.in,False,,False,False,,,,
 openbanking2uat.axis.bank.in,False,,False,False,,,,
@@ -1345,7 +1345,7 @@ outbound.upiuatv3.axis.bank.in,False,,False,False,,,,
 outremittancemto.yes.bank.in,False,,False,False,,,,
 outremittancemto.yesuat.bank.in,False,,False,False,,,,
 outwardremitmto.yes.bank.in,False,,False,False,,,,
-outwardremitmto.yesuat.bank.in,True,23.212.249.206,False,False,0,,,TimeoutError: The read operation timed out
+outwardremitmto.yesuat.bank.in,True,23.212.249.206,False,False,,,,TimeoutError: The read operation timed out
 p.p.ypassist.yesuat.bank.in,False,,False,False,,,,
 p.p.yphub.yesuat.bank.in,False,,False,False,,,,
 p.ypassist.yesuat.bank.in,True,13.33.67.117,True,False,403,,https://p.ypassist.yesuat.bank.in/,
@@ -1370,10 +1370,10 @@ paytax.southindianbank.bank.in,True,103.212.28.63,True,False,200,,https://paytax
 pe2.sbiauthenticator.sbi.bank.in,False,,False,False,,,,
 pe2.sbiauthenticator.sbiuat.bank.in,False,,False,False,,,,
 pensionpsa.sbi.bank.in,True,192.12.109.118,True,False,502,,https://pensionpsa.sbi.bank.in/,
-pensionseva.sbiuat.bank.in,True,192.12.109.232,False,False,0,,,URLError: <urlopen error timed out>
+pensionseva.sbiuat.bank.in,True,192.12.109.232,False,False,,,,URLError: <urlopen error timed out>
 persist-currentaccount.federal.bank.in,False,,False,False,,,,
 persist-quickapply.yes.bank.in,False,,False,False,,,,
-persist-sarathiuat.axis.bank.in,True,20.235.193.117,False,False,0,,,URLError: <urlopen error timed out>
+persist-sarathiuat.axis.bank.in,True,20.235.193.117,False,False,,,,URLError: <urlopen error timed out>
 persistcurrentaccount.federal.bank.in,False,,False,False,,,,
 personal-loan.axis.bank.in,True,13.207.140.40,True,False,200,,https://personal-loan.axis.bank.in/,
 personalloans.kotak.bank.in,True,3.146.43.227,True,False,200,Kotak Personal Loan,https://personalloans.kotak.bank.in/,
@@ -1381,44 +1381,44 @@ pfmsrrb.pnb.bank.in,True,103.109.224.220,True,False,200,ITD Server,https://pfmsr
 pg.payzapp.hdfc.bank.in,True,35.154.35.20,True,False,404,,https://pg.payzapp.hdfc.bank.in/,
 pg.payzapp.hdfcuat.bank.in,True,15.207.180.111,True,False,200,,https://pg.payzapp.hdfcuat.bank.in/,
 pingupi.axis.bank.in,True,121.243.50.159,True,False,200,,https://pingupi.axis.bank.in/,
-pms-sdk.southindianbank.bank.in,True,103.212.28.32,False,False,0,,,URLError: <urlopen error timed out>
+pms-sdk.southindianbank.bank.in,True,103.212.28.32,False,False,,,,URLError: <urlopen error timed out>
 pms.southindianbank.bank.in,False,,False,False,,,,
 pmsop.sbi.bank.in,True,103.209.97.58,True,False,200,Request Rejected,https://pmsop.sbi.bank.in/,
 pnbapi.pnb.bank.in,False,,False,False,,,,
 pnbapps.pnb.bank.in,True,103.109.224.236,True,False,200,Service Login Page,https://pnbapps.pnb.bank.in/,
-pnbtfr.pnbuat.bank.in,True,103.109.224.80,False,False,0,,,URLError: <urlopen error timed out>
+pnbtfr.pnbuat.bank.in,True,103.109.224.80,False,False,,,,URLError: <urlopen error timed out>
 pnbuniv.pnb.bank.in,True,103.109.224.132,True,False,200,Sign in to pnblive,https://pnbuniv.pnb.bank.in/auth/realms/pnblive/protocol/openid-connect/auth?client_id=admin-web&redirect_uri=https%3A%2F%2Fpnbuniv.pnb.bank.in%2FDefault.aspx&response_type=code&scope=openid%20profile%20offline_access&state=OpenIdConnect.AuthenticationProperties%3DLXdCsbp2nvjJCDGaMjvYRfe2w3280sXN8KFTDsPal0zGTGeDac9aHxZcWv5mxwb8N8PiBhN9Jfsi40_rQYUdwPdxoWOtOqYlqIJN3OpMzNN9XL2-gVpPTAbQSXqQfchIFzb-b_yCWunbXm6rEyzVrCbm39TAFX5ar-wtphW4z9xAB_m1VOmL_MfTAiu47xc2PwRYDBLOsXN3KqnW_JN4qEbWn8ru4MXlV4VhA3wQiXJXRoAirttbFnQqxjdKcw8E&response_mode=form_post&nonce=639165771297950665.MjZiMjA5Y2QtNTMxMS00MzhjLWFlNmMtMmM5ZTczZDMxOWQwZmUyNDBlMzItYzg5Yi00OGQ4LThlNTctODRmMDBiODBkMDZj&x-client-SKU=ID_NET472&x-client-ver=6.17.0.0,
 pnbvkyc.pnb.bank.in,True,4.187.129.133,True,False,200,GO,https://pnbvkyc.pnb.bank.in/,
 pop.inb.mrb.bank.in,True,103.14.121.178,True,False,200,,https://pop.inb.mrb.bank.in/,
 pop.mrb.bank.in,True,103.14.121.178,True,False,200,,https://pop.mrb.bank.in/,
-portal-staraks.beta.bankofindia.bank.in,True,103.109.134.239,False,False,0,,,URLError: <urlopen error timed out>
+portal-staraks.beta.bankofindia.bank.in,True,103.109.134.239,False,False,,,,URLError: <urlopen error timed out>
 portaluat.hdfcuat.bank.in,False,,False,False,,,,
 ppay.pnb.bank.in,False,,False,False,,,,
 pragathiapiuat.indusind.bank.in,True,159.60.131.186,True,False,200,Server Status Active,https://pragathiapiuat.indusind.bank.in/,
-pratham-mobile.sbi.bank.in,True,103.209.97.21,False,False,0,,,URLError: <urlopen error [Errno 111] Connection refused>
-pratham-mobile.sbiuat.bank.in,True,45.121.44.55,False,False,0,,,URLError: <urlopen error timed out>
-prathamagri.sbi.bank.in,True,103.209.97.21,False,False,0,,,URLError: <urlopen error [Errno 111] Connection refused>
-prathamagri.sbiuat.bank.in,True,45.121.44.55,False,False,0,,,URLError: <urlopen error timed out>
+pratham-mobile.sbi.bank.in,True,103.209.97.21,False,False,,,,URLError: <urlopen error [Errno 111] Connection refused>
+pratham-mobile.sbiuat.bank.in,True,45.121.44.55,False,False,,,,URLError: <urlopen error timed out>
+prathamagri.sbi.bank.in,True,103.209.97.21,False,False,,,,URLError: <urlopen error [Errno 111] Connection refused>
+prathamagri.sbiuat.bank.in,True,45.121.44.55,False,False,,,,URLError: <urlopen error timed out>
 prathamfi.sbi.bank.in,False,,False,False,,,,
-prathamfi.sbiuat.bank.in,True,45.121.44.55,False,False,0,,,URLError: <urlopen error timed out>
-prathamreh.sbi.bank.in,True,103.209.97.21,False,False,0,,,URLError: <urlopen error [Errno 111] Connection refused>
-prathamreh.sbiuat.bank.in,True,45.121.44.55,False,False,0,,,URLError: <urlopen error timed out>
-prathamsme.sbi.bank.in,True,103.209.97.21,False,False,0,,,URLError: <urlopen error [Errno 111] Connection refused>
-prathamsme.sbiuat.bank.in,True,45.121.44.55,False,False,0,,,URLError: <urlopen error timed out>
+prathamfi.sbiuat.bank.in,True,45.121.44.55,False,False,,,,URLError: <urlopen error timed out>
+prathamreh.sbi.bank.in,True,103.209.97.21,False,False,,,,URLError: <urlopen error [Errno 111] Connection refused>
+prathamreh.sbiuat.bank.in,True,45.121.44.55,False,False,,,,URLError: <urlopen error timed out>
+prathamsme.sbi.bank.in,True,103.209.97.21,False,False,,,,URLError: <urlopen error [Errno 111] Connection refused>
+prathamsme.sbiuat.bank.in,True,45.121.44.55,False,False,,,,URLError: <urlopen error timed out>
 prepaid-cards.axis.bank.in,True,104.18.36.144,True,False,403,,https://prepaid-cards.axis.bank.in/,
-prepaid.sbiuat.bank.in,True,45.121.44.65,False,False,0,,,URLError: <urlopen error timed out>
+prepaid.sbiuat.bank.in,True,45.121.44.65,False,False,,,,URLError: <urlopen error timed out>
 prepaidcards.hdfc.bank.in,True,3.7.224.187,True,False,401,,https://prepaidcards.hdfc.bank.in/,
-prepaidpp.sbiuat.bank.in,True,45.121.44.66,False,False,0,,,URLError: <urlopen error timed out>
+prepaidpp.sbiuat.bank.in,True,45.121.44.66,False,False,,,,URLError: <urlopen error timed out>
 prepaiduat.equitasuat.bank.in,False,,False,False,,,,
 preprod-ntb.idfcfirst.bank.in,True,23.212.252.105,True,False,200,IDFC FIRST Bank,https://preprod-ntb.idfcfirst.bank.in/,
 preprod.spark.sbiuat.bank.in,True,99.83.226.162,True,False,503,,https://preprod.spark.sbiuat.bank.in/,
-preprod.ybmobile.sbiuat.bank.in,True,103.68.221.107,False,False,0,,,URLError: <urlopen error timed out>
+preprod.ybmobile.sbiuat.bank.in,True,103.68.221.107,False,False,,,,URLError: <urlopen error timed out>
 presmarthubforpartners.hdfcuat.bank.in,True,175.100.163.34,True,False,200,Login,https://presmarthubforpartners.hdfcuat.bank.in/,
 presmarthubmobile.hdfcuat.bank.in,True,175.100.163.37,True,False,200,Download SmartHub MOB Commdel Mobile Application,https://presmarthubmobile.hdfcuat.bank.in/,
 presmarthubworld.hdfcuat.bank.in,True,175.100.163.5,True,False,200,HDFCMERCHANT,https://presmarthubworld.hdfcuat.bank.in/,
 primauatweb.hdfcuat.bank.in,True,159.60.128.212,True,False,403,,https://primauatweb.hdfcuat.bank.in/,
 procollect.indusind.bank.in,True,159.60.131.186,True,False,200,IIS Windows Server,https://procollect.indusind.bank.in/,
-procollect.ujjivansfb.bank.in,True,103.112.231.118,False,False,0,,,URLError: <urlopen error timed out>
+procollect.ujjivansfb.bank.in,True,103.112.231.118,False,False,,,,URLError: <urlopen error timed out>
 procollectuat.indusind.bank.in,False,,False,False,,,,
 proctering.spark.sbi.bank.in,False,,False,False,,,,
 proctering.spark.sbiuat.bank.in,False,,False,False,,,,
@@ -1446,21 +1446,21 @@ quantummsgdlr.sbiuat.bank.in,False,,False,False,,,,
 quickapp.sbiuat.bank.in,False,,False,False,,,,
 quickapplyassisted.yes.bank.in,False,,False,False,,,,
 quickapplymobile.yes.bank.in,False,,False,False,,,,
-raas.sbiuat.bank.in,True,103.209.97.185,False,False,0,,,URLError: <urlopen error timed out>
-raas1.sbiuat.bank.in,True,103.209.97.213,False,False,0,,,URLError: <urlopen error timed out>
+raas.sbiuat.bank.in,True,103.209.97.185,False,False,,,,URLError: <urlopen error timed out>
+raas1.sbiuat.bank.in,True,103.209.97.213,False,False,,,,URLError: <urlopen error timed out>
 radigiuat.axis.bank.in,False,,False,False,,,,
 rap.southindianbank.bank.in,True,103.212.29.35,True,False,200,THE SOUTH INDIAN BANK LTD,https://rap.southindianbank.bank.in/,
 ras.unionbankofindia.bank.in,False,,False,False,,,,
 rasp.hdfc.bank.in,True,159.60.128.212,True,False,200,HDFC Bank Security Alert,https://rasp.hdfc.bank.in/,
 rda.idfcfirst.bank.in,True,23.212.252.114,True,False,404,,https://rda.idfcfirst.bank.in/,
 recm.collection.indusind.bank.in,False,,False,False,,,,
-recm2.collection.indusind.bank.in,True,159.60.131.186,False,False,0,,,URLError: <urlopen error [Errno 104] Connection reset by peer>
+recm2.collection.indusind.bank.in,True,159.60.131.186,False,False,,,,URLError: <urlopen error [Errno 104] Connection reset by peer>
 recuatm.collection.indusind.bank.in,False,,False,False,,,,
 regulatoryindent.hdfc.bank.in,False,,False,False,,,,
 remitmoneyuat.canarauat.bank.in,False,,False,False,,,,
 remittancesolutions.hdfcuat.bank.in,False,,False,False,,,,
 remittrackuat.canarauat.bank.in,False,,False,False,,,,
-remote.indusind.bank.in,True,103.41.11.196,False,False,0,,,TimeoutError: The read operation timed out
+remote.indusind.bank.in,True,103.41.11.196,False,False,,,,TimeoutError: The read operation timed out
 repm.axis.bank.in,False,,False,False,,,,
 reports.s2b.sc.bank.in,False,,False,False,,,,
 res.custalerts.yes.bank.in,False,,False,False,,,,
@@ -1472,7 +1472,7 @@ retailnetbankinguat.icici.bank.in,True,103.87.42.141,True,False,200,ICICI Bank -
 retmbs.pnb.bank.in,True,103.109.224.171,True,False,200,Oracle HTTP Server 12c,https://retmbs.pnb.bank.in/,
 retmbs.pnbuat.bank.in,False,,False,False,,,,
 ribnp.unionbankofindia.bank.in,True,23.53.35.134,True,False,500,,https://ribnp.unionbankofindia.bank.in/,
-rims.appaccess.hdfc.bank.in,True,103.120.106.90,False,False,0,,,TimeoutError: The read operation timed out
+rims.appaccess.hdfc.bank.in,True,103.120.106.90,False,False,,,,TimeoutError: The read operation timed out
 rm-quickapply.yes.bank.in,False,,False,False,,,,
 rmb.unionbankofindia.bank.in,True,23.53.35.137,True,False,404,,https://rmb.unionbankofindia.bank.in/,
 rml.bankofindia.bank.in,False,,False,False,,,,
@@ -1490,15 +1490,15 @@ rtmt.bankofindia.bank.in,False,,False,False,,,,
 rupay3dsecure.yes.bank.in,True,103.19.217.151,True,False,404,,https://rupay3dsecure.yes.bank.in/,
 s2b.sc.bank.in,True,107.154.79.224,True,False,200,Straight2bank Login,https://s2b.sc.bank.in/unifiedlogin/login/index.html,
 s2bl.sc.bank.in,True,107.154.79.224,True,False,404,,https://s2bl.sc.bank.in/,
-s2fs.axis.bank.in,True,115.112.84.203,False,False,0,,,URLError: <urlopen error timed out>
+s2fs.axis.bank.in,True,115.112.84.203,False,False,,,,URLError: <urlopen error timed out>
 sachetuat.kotakuat.bank.in,False,,False,False,,,,
 sadigiuat.kotakuat.bank.in,False,,False,False,,,,
 saftnoc.sbi.bank.in,True,103.209.97.163,True,False,200,Request Rejected,https://saftnoc.sbi.bank.in/,
-saksham.axis.bank.in,True,103.208.248.147,False,False,0,,,URLError: <urlopen error [Errno 101] Network is unreachable>
-saksham2.axis.bank.in,True,103.208.248.185,False,False,0,,,URLError: <urlopen error [Errno 101] Network is unreachable>
-saksham3.axis.bank.in,True,103.84.185.36,False,False,0,,,SSLError: [SSL: DECRYPTION_FAILED_OR_BAD_RECORD_MAC] decryption failed or bad record mac (_ssl.c:2559)
+saksham.axis.bank.in,True,103.208.248.147,False,False,,,,URLError: <urlopen error [Errno 101] Network is unreachable>
+saksham2.axis.bank.in,True,103.208.248.185,False,False,,,,URLError: <urlopen error [Errno 101] Network is unreachable>
+saksham3.axis.bank.in,True,103.84.185.36,False,False,,,,SSLError: [SSL: DECRYPTION_FAILED_OR_BAD_RECORD_MAC] decryption failed or bad record mac (_ssl.c:2559)
 saksham4.axis.bank.in,True,103.84.184.27,True,False,200,Not Found!,https://saksham4.axis.bank.in/,
-saksham4s.axis.bank.in,True,203.200.32.30,False,False,0,,,SSLError: [SSL: DECRYPTION_FAILED_OR_BAD_RECORD_MAC] decryption failed or bad record mac (_ssl.c:2559)
+saksham4s.axis.bank.in,True,203.200.32.30,False,False,,,,SSLError: [SSL: DECRYPTION_FAILED_OR_BAD_RECORD_MAC] decryption failed or bad record mac (_ssl.c:2559)
 sakshamuat.axis.bank.in,False,,False,False,,,,
 sakshamuat2.axis.bank.in,False,,False,False,,,,
 sakshamuat3.axis.bank.in,False,,False,False,,,,
@@ -1517,7 +1517,7 @@ saweb.indie.indusind.bank.in,False,,False,False,,,,
 sawebcug.indie.indusind.bank.in,False,,False,False,,,,
 sbiacs.sbi.bank.in,False,,False,False,,,,
 sbiunipay.sbi.bank.in,False,,False,False,,,,
-sbiunipay.sbiuat.bank.in,True,103.68.221.125,False,False,0,,,URLError: <urlopen error timed out>
+sbiunipay.sbiuat.bank.in,True,103.68.221.125,False,False,,,,URLError: <urlopen error timed out>
 sbuat.bankofindia.bank.in,False,,False,False,,,,
 scf.jana.bank.in,False,,False,False,,,,
 scf.kotak.bank.in,False,,False,False,,,,
@@ -1557,10 +1557,10 @@ services.vkyc.hdfcuat.bank.in,True,13.232.155.26,True,False,200,Request Rejected
 servicescug.icici.bank.in,False,,False,False,,,,
 servicesfdc.au.bank.in,False,,False,False,,,,
 servicesuat.icici.bank.in,False,,False,False,,,,
-sfg.sbi.bank.in,True,103.209.96.231,False,False,0,,,URLError: <urlopen error timed out>
-sfg.sbiuat.bank.in,True,192.12.109.181,False,False,0,,,URLError: <urlopen error timed out>
-sfgmfa.sbi.bank.in,True,103.209.96.231,False,False,0,,,URLError: <urlopen error timed out>
-sfgmfa.sbiuat.bank.in,True,192.12.109.181,False,False,0,,,URLError: <urlopen error timed out>
+sfg.sbi.bank.in,True,103.209.96.231,False,False,,,,URLError: <urlopen error timed out>
+sfg.sbiuat.bank.in,True,192.12.109.181,False,False,,,,URLError: <urlopen error timed out>
+sfgmfa.sbi.bank.in,True,103.209.96.231,False,False,,,,URLError: <urlopen error timed out>
+sfgmfa.sbiuat.bank.in,True,192.12.109.181,False,False,,,,URLError: <urlopen error timed out>
 sfmuatnew.indusind.bank.in,False,,False,False,,,,
 share.pnb.bank.in,False,,False,False,,,,
 shmobilepg.hdfcuat.bank.in,True,103.120.106.216,True,False,200,Download SmartHub MOB Commdel Mobile Application,https://shmobilepg.hdfcuat.bank.in/,
@@ -1625,17 +1625,17 @@ sme.appaccess.hdfc.bank.in,True,103.120.106.90,True,False,200,Virtual Workspace,
 smedigiload.hdfcuat.bank.in,True,159.60.128.212,True,False,403,,https://smedigiload.hdfcuat.bank.in/,
 smedigital.axis.bank.in,True,36.255.28.244,True,False,404,,https://smedigital.axis.bank.in/,
 smelos.southindianbank.bank.in,True,103.212.28.125,True,False,403,,https://smelos.southindianbank.bank.in/,
-smsdlr.sbi.bank.in,True,103.209.96.154,False,False,0,,,URLError: <urlopen error timed out>
-smsdlr.sbiuat.bank.in,True,103.209.96.119,False,False,0,,,URLError: <urlopen error timed out>
-smsmw.axis.bank.in,True,115.112.85.96,False,False,0,,,URLError: <urlopen error timed out>
+smsdlr.sbi.bank.in,True,103.209.96.154,False,False,,,,URLError: <urlopen error timed out>
+smsdlr.sbiuat.bank.in,True,103.209.96.119,False,False,,,,URLError: <urlopen error timed out>
+smsmw.axis.bank.in,True,115.112.85.96,False,False,,,,URLError: <urlopen error timed out>
 smsuat.indusind.bank.in,False,,False,False,,,,
 smtp.inb.mrb.bank.in,True,103.14.121.178,True,False,200,,https://smtp.inb.mrb.bank.in/,
 smtp.mrb.bank.in,True,103.14.121.178,True,False,200,,https://smtp.mrb.bank.in/,
-snafdms.axis.bank.in,True,192.157.73.106,False,False,0,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
+snafdms.axis.bank.in,True,192.157.73.106,False,False,,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
 snafms.sbi.bank.in,True,103.68.221.230,True,False,200,SBI-CSS Login,https://snafms.sbi.bank.in/,
-snaotsuat.axis.bank.in,True,75.2.84.138,False,False,0,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
-soa.pnb.bank.in,True,103.109.224.95,False,False,0,,,URLError: <urlopen error timed out>
-soundboxweb.bankofindia.bank.in,True,103.109.135.87,False,False,0,,,URLError: <urlopen error timed out>
+snaotsuat.axis.bank.in,True,75.2.84.138,False,False,,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
+soa.pnb.bank.in,True,103.109.224.95,False,False,,,,URLError: <urlopen error timed out>
+soundboxweb.bankofindia.bank.in,True,103.109.135.87,False,False,,,,URLError: <urlopen error timed out>
 spark.sbiuat.bank.in,True,15.197.132.69,True,False,403,,https://spark.sbiuat.bank.in/,
 sparshcug.axis.bank.in,True,192.157.72.176,True,False,404,,https://sparshcug.axis.bank.in/,
 srportal.indusind.bank.in,True,159.60.131.186,True,False,403,,https://srportal.indusind.bank.in/,
@@ -1658,7 +1658,7 @@ staging.online.deutsche.bank.in,False,,False,False,,,,
 staging.tradeconnect.deutsche.bank.in,False,,False,False,,,,
 staraks.beta.bankofindia.bank.in,False,,False,False,,,,
 starfinsnap.bankofindia.bank.in,False,,False,False,,,,
-starsamparktest.bankofindia.bank.in,True,103.109.134.241,False,False,0,,,URLError: <urlopen error timed out>
+starsamparktest.bankofindia.bank.in,True,103.109.134.241,False,False,,,,URLError: <urlopen error timed out>
 statements.sib.bank.in,True,103.212.28.177,True,False,200,Request Rejected,https://statements.sib.bank.in/,
 static-content.au.bank.in,True,104.18.6.127,True,False,403,,https://static-content.au.bank.in/,
 static.tachyon.hdfc.bank.in,False,,False,False,,,,
@@ -1670,10 +1670,10 @@ strapi.indie.indusind.bank.in,False,,False,False,,,,
 submerchantuatcld.axis.bank.in,False,,False,False,,,,
 supernova-content.axis.bank.in,False,,False,False,,,,
 supernova.api.axis.bank.in,False,,False,False,,,,
-suryashakti.sbi.bank.in,True,103.209.96.247,False,False,0,,,URLError: <urlopen error [Errno 111] Connection refused>
+suryashakti.sbi.bank.in,True,103.209.96.247,False,False,,,,URLError: <urlopen error [Errno 111] Connection refused>
 svanidhi.dashboard.pnbuat.bank.in,False,,False,False,,,,
 svanidhi.pnbuat.bank.in,False,,False,False,,,,
-swayam.sbi.bank.in,True,103.209.96.106,False,False,0,,,URLError: <urlopen error [Errno 101] Network is unreachable>
+swayam.sbi.bank.in,True,103.209.96.106,False,False,,,,URLError: <urlopen error [Errno 101] Network is unreachable>
 syncdr.axis.bank.in,False,,False,False,,,,
 syncprod.axis.bank.in,False,,False,False,,,,
 t.custalerts.yes.bank.in,False,,False,False,,,,
@@ -1697,7 +1697,7 @@ test.epay.sbiuat.bank.in,False,,False,False,,,,
 test.pnbuat.bank.in,False,,False,False,,,,
 testca.hdfcuat.bank.in,False,,False,False,,,,
 testing.mrb.bank.in,False,,False,False,,,,
-testsibernet.sibuat.bank.in,True,103.212.29.21,False,False,0,,,URLError: <urlopen error timed out>
+testsibernet.sibuat.bank.in,True,103.212.29.21,False,False,,,,URLError: <urlopen error timed out>
 testupi.sibuat.bank.in,False,,False,False,,,,
 tf-app-corpcust-uat.bankofindia.bank.in,False,,False,False,,,,
 tf-app-fti-uat.bankofindia.bank.in,False,,False,False,,,,
@@ -1706,7 +1706,7 @@ tjsbsociety.tjsb.bank.in,False,,False,False,,,,
 tkonnectweb.dcbuat.bank.in,False,,False,False,,,,
 tlnemf.axis.bank.in,False,,False,False,,,,
 tls13.pnbuat.bank.in,False,,False,False,,,,
-tnagamt.indianbank.bank.in,True,103.183.72.28,False,False,0,,,URLError: <urlopen error timed out>
+tnagamt.indianbank.bank.in,True,103.183.72.28,False,False,,,,URLError: <urlopen error timed out>
 tnagamt.indianbankuat.bank.in,False,,False,False,,,,
 tncorpmbs.pnb.bank.in,False,,False,False,,,,
 tndrdpri.indianbank.bank.in,False,,False,False,,,,
@@ -1724,23 +1724,23 @@ tradeconnect.deutsche.bank.in,False,,False,False,,,,
 tradexpress.hdfc.bank.in,False,,False,False,,,,
 trainerportaluat1.hdfcuat.bank.in,False,,False,False,,,,
 transitapp.axis.bank.in,True,103.84.184.33,True,False,404,,https://transitapp.axis.bank.in/,
-transitappuat.axis.bank.in,True,36.255.29.146,False,False,0,,,URLError: <urlopen error timed out>
-transitprepaid.axis.bank.in,True,192.157.73.97,False,False,0,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
-transitprepaiduat.axis.bank.in,True,76.223.31.115,False,False,0,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
+transitappuat.axis.bank.in,True,36.255.29.146,False,False,,,,URLError: <urlopen error timed out>
+transitprepaid.axis.bank.in,True,192.157.73.97,False,False,,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
+transitprepaiduat.axis.bank.in,True,76.223.31.115,False,False,,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
 translation.hdfc.bank.in,True,3.168.102.124,True,False,403,,https://translation.hdfc.bank.in/,
-traveledgeuat.axis.bank.in,True,115.112.85.183,False,False,0,,,URLError: <urlopen error [Errno 101] Network is unreachable>
+traveledgeuat.axis.bank.in,True,115.112.85.183,False,False,,,,URLError: <urlopen error [Errno 101] Network is unreachable>
 trezo-application-naviprod.yes.bank.in,False,,False,False,,,,
 trezo-application.naviprod.yes.bank.in,False,,False,False,,,,
 trezo-naviprod.yes.bank.in,False,,False,False,,,,
 trezo-nexus-naviprod.yes.bank.in,False,,False,False,,,,
 trezo-nexus.naviprod.yes.bank.in,False,,False,False,,,,
 trezo.naviprod.yes.bank.in,False,,False,False,,,,
-trucell.ujjivansfb.bank.in,True,103.112.230.26,False,False,0,,,URLError: <urlopen error timed out>
+trucell.ujjivansfb.bank.in,True,103.112.230.26,False,False,,,,URLError: <urlopen error timed out>
 trugenieuat.hdfcuat.bank.in,True,159.60.128.212,True,False,403,,https://trugenieuat.hdfcuat.bank.in/,
-turn-1.vkyc.hdfcuat.bank.in,True,3.108.168.179,False,False,0,,,URLError: <urlopen error timed out>
-turn-2.vkyc.hdfcuat.bank.in,True,13.202.187.103,False,False,0,,,URLError: <urlopen error timed out>
-turn.axis.bank.in,True,192.157.72.36,False,False,0,,,RemoteDisconnected: Remote end closed connection without response
-turnuat.axis.bank.in,True,192.157.73.110,False,False,0,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
+turn-1.vkyc.hdfcuat.bank.in,True,3.108.168.179,False,False,,,,URLError: <urlopen error timed out>
+turn-2.vkyc.hdfcuat.bank.in,True,13.202.187.103,False,False,,,,URLError: <urlopen error timed out>
+turn.axis.bank.in,True,192.157.72.36,False,False,,,,RemoteDisconnected: Remote end closed connection without response
+turnuat.axis.bank.in,True,192.157.73.110,False,False,,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
 uaadminportal.bankofindia.bank.in,False,,False,False,,,,
 uaapibkg.bankofindia.bank.in,True,103.233.77.79,True,False,404,,https://uaapibkg.bankofindia.bank.in/,
 uaappiceuatapi.bankofindia.bank.in,False,,False,False,,,,
@@ -1786,13 +1786,13 @@ uat.vn.bankofindia.bank.in,True,34.110.202.119,True,False,403,,https://uat.vn.ba
 uat1.aib.hdfcuat.bank.in,False,,False,False,,,,
 uat4.csbuat.bank.in,True,115.114.71.39,True,False,403,,https://uat4.csbuat.bank.in/,
 uat8.csbuat.bank.in,False,,False,False,,,,
-uatapplication.axis.bank.in,True,121.243.50.155,False,False,0,,,URLError: <urlopen error timed out>
+uatapplication.axis.bank.in,True,121.243.50.155,False,False,,,,URLError: <urlopen error timed out>
 uatase15.crm365.icici.bank.in,True,4.224.117.51,True,False,401,,https://uatase15.crm365.icici.bank.in/,
-uataxshp.axis.bank.in,True,36.255.28.237,False,False,0,,,URLError: <urlopen error [Errno 101] Network is unreachable>
+uataxshp.axis.bank.in,True,36.255.28.237,False,False,,,,URLError: <urlopen error [Errno 101] Network is unreachable>
 uatb24.unionbankofindia.bank.in,False,,False,False,,,,
-uatboardmeeting.dcbuat.bank.in,True,121.244.107.43,False,False,0,,,URLError: <urlopen error [Errno 101] Network is unreachable>
+uatboardmeeting.dcbuat.bank.in,True,121.244.107.43,False,False,,,,URLError: <urlopen error [Errno 101] Network is unreachable>
 uatcfdlos.indusind.bank.in,False,,False,False,,,,
-uatcnbfc.csbuat.bank.in,True,103.204.51.172,False,False,0,,,URLError: <urlopen error timed out>
+uatcnbfc.csbuat.bank.in,True,103.204.51.172,False,False,,,,URLError: <urlopen error timed out>
 uatconnect.bankofindia.bank.in,False,,False,False,,,,
 uatdbone.deutsche.bank.in,False,,False,False,,,,
 uatdigicc.yesuat.bank.in,False,,False,False,,,,
@@ -1826,7 +1826,7 @@ uatscfconnect.axis.bank.in,False,,False,False,,,,
 uatvelocity.axis.bank.in,False,,False,False,,,,
 uatvideokyc.deutsche.bank.in,False,,False,False,,,,
 uauatcym.bankofindia.bank.in,True,103.233.77.73,True,False,403,,https://uauatcym.bankofindia.bank.in/,
-uayellowuat.bankofindia.bank.in,True,206.1.14.137,False,False,0,,,RemoteDisconnected: Remote end closed connection without response
+uayellowuat.bankofindia.bank.in,True,206.1.14.137,False,False,,,,RemoteDisconnected: Remote end closed connection without response
 ubidbpen.unionbankofindia.bank.in,False,,False,False,,,,
 ubisigner.unionbankofindia.bank.in,False,,False,False,,,,
 udaan.pnbuat.bank.in,False,,False,False,,,,
@@ -1857,7 +1857,7 @@ upinguat.bankofindia.bank.in,False,,False,False,,,,
 upinpciin.hdfc.bank.in,False,,False,False,,,,
 upiportals.sbi.bank.in,True,103.209.97.205,True,False,200,,https://upiportals.sbi.bank.in/,
 upipos.southindianbank.bank.in,True,103.212.29.91,True,False,200,,https://upipos.southindianbank.bank.in/,
-upiposuat.sibuat.bank.in,True,103.212.29.118,False,False,0,,,URLError: <urlopen error [Errno 101] Network is unreachable>
+upiposuat.sibuat.bank.in,True,103.212.29.118,False,False,,,,URLError: <urlopen error [Errno 101] Network is unreachable>
 upitest.hdfcuat.bank.in,True,175.100.163.191,True,False,200,,https://upitest.hdfcuat.bank.in/,
 upitestcert.hdfcuat.bank.in,False,,False,False,,,,
 upitestdev.hdfcuat.bank.in,False,,False,False,,,,
@@ -1877,34 +1877,34 @@ vcipbus.api.staging.axis.bank.in,False,,False,False,,,,
 vcipgateway.bankofbaroda.bank.in,False,,False,False,,,,
 vcipturnuat.kotak.bank.in,False,,False,False,,,,
 vcipuat.kotak.bank.in,False,,False,False,,,,
-videokyc.axis.bank.in,True,192.157.73.94,False,False,0,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
+videokyc.axis.bank.in,True,192.157.73.94,False,False,,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
 videokyc.bankofbaroda.bank.in,True,3.108.140.90,True,False,403,,https://videokyc.bankofbaroda.bank.in/,
 videokyc.deutsche.bank.in,True,23.73.207.7,True,False,404,,https://videokyc.deutsche.bank.in/,
-videokyc.southindianbank.bank.in,True,103.212.29.114,False,False,0,,,URLError: <urlopen error [Errno 101] Network is unreachable>
-videokyc.uat-internet-banking.dbs.bank.in,True,172.65.189.196,False,False,0,,,URLError: <urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] sslv3 alert handshake failure (_ssl.c:1000)>
-videokycuat.axis.bank.in,True,99.83.210.69,False,False,0,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
-videokycuat.indianbankuat.bank.in,True,103.55.74.115,False,False,0,,,URLError: <urlopen error timed out>
+videokyc.southindianbank.bank.in,True,103.212.29.114,False,False,,,,URLError: <urlopen error [Errno 101] Network is unreachable>
+videokyc.uat-internet-banking.dbs.bank.in,True,172.65.189.196,False,False,,,,URLError: <urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] sslv3 alert handshake failure (_ssl.c:1000)>
+videokycuat.axis.bank.in,True,99.83.210.69,False,False,,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
+videokycuat.indianbankuat.bank.in,True,103.55.74.115,False,False,,,,URLError: <urlopen error timed out>
 videopd.axis.bank.in,True,192.157.72.129,True,False,200,,https://videopd.axis.bank.in/,
-videopduat.axis.bank.in,True,15.197.200.183,False,False,0,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
-vision-bio.api.axis.bank.in,True,192.157.73.84,False,False,0,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
-vision-fmpoc.api.staging.axis.bank.in,True,192.157.72.151,False,False,0,,,URLError: <urlopen error timed out>
-vision-fmpoc.staging.axis.bank.in,True,192.157.72.151,False,False,0,,,URLError: <urlopen error timed out>
-vision-pis.api.axis.bank.in,True,192.157.72.131,False,False,0,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
-vision.api.axis.bank.in,True,192.157.72.174,False,False,0,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
-vision.api.staging.axis.bank.in,True,99.83.208.105,False,False,0,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
-vision.staging.axis.bank.in,True,76.223.24.125,False,False,0,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
+videopduat.axis.bank.in,True,15.197.200.183,False,False,,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
+vision-bio.api.axis.bank.in,True,192.157.73.84,False,False,,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
+vision-fmpoc.api.staging.axis.bank.in,True,192.157.72.151,False,False,,,,URLError: <urlopen error timed out>
+vision-fmpoc.staging.axis.bank.in,True,192.157.72.151,False,False,,,,URLError: <urlopen error timed out>
+vision-pis.api.axis.bank.in,True,192.157.72.131,False,False,,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
+vision.api.axis.bank.in,True,192.157.72.174,False,False,,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
+vision.api.staging.axis.bank.in,True,99.83.208.105,False,False,,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
+vision.staging.axis.bank.in,True,76.223.24.125,False,False,,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
 vkycuatvideo.indianbankuat.bank.in,False,,False,False,,,,
 vlc.sbi.bank.in,True,103.68.221.39,True,False,404,,https://vlc.sbi.bank.in/,
 vlcwh.sbi.bank.in,False,,False,False,,,,
 vms.indusind.bank.in,False,,False,False,,,,
-voicesearch.ujjivansfb.bank.in,True,103.112.230.23,False,False,0,,,URLError: <urlopen error timed out>
+voicesearch.ujjivansfb.bank.in,True,103.112.230.23,False,False,,,,URLError: <urlopen error timed out>
 vpuat.axis.bank.in,False,,False,False,,,,
 vrp.axis.bank.in,False,,False,False,,,,
 vrpuat.axis.bank.in,False,,False,False,,,,
 vscm.southindianbank.bank.in,True,20.41.222.229,True,False,404,,https://vscm.southindianbank.bank.in/,
 vvm.sbiuat.bank.in,False,,False,False,,,,
-vvvmobilebanking.ujjivansfb.bank.in,True,103.112.230.30,False,False,0,,,URLError: <urlopen error timed out>
-waba.bankofindia.bank.in,True,103.109.135.67,False,False,0,,,URLError: <urlopen error timed out>
+vvvmobilebanking.ujjivansfb.bank.in,True,103.112.230.30,False,False,,,,URLError: <urlopen error timed out>
+waba.bankofindia.bank.in,True,103.109.135.67,False,False,,,,URLError: <urlopen error timed out>
 wabauat.bankofindia.bank.in,False,,False,False,,,,
 wbgrips.hdfc.bank.in,False,,False,False,,,,
 wc.appaccess.hdfc.bank.in,False,,False,False,,,,
@@ -1982,8 +1982,8 @@ wfydomesticuat.hdfcuat.bank.in,True,159.60.128.212,True,False,403,,https://wfydo
 wfyouat.hdfcuat.bank.in,True,159.60.128.212,True,False,403,,https://wfyouat.hdfcuat.bank.in/,
 whatsapp.indianbankuat.bank.in,False,,False,False,,,,
 whatsapp.indusind.bank.in,True,159.60.131.186,True,False,200,,https://whatsapp.indusind.bank.in/,
-whatsapp.sbiuat.bank.in,True,103.209.97.150,False,False,0,,,URLError: <urlopen error timed out>
-whatsappmobility.sbi.bank.in,True,103.68.221.246,False,False,0,,,URLError: <urlopen error timed out>
+whatsapp.sbiuat.bank.in,True,103.209.97.150,False,False,,,,URLError: <urlopen error timed out>
+whatsappmobility.sbi.bank.in,True,103.68.221.246,False,False,,,,URLError: <urlopen error timed out>
 whatsappuat.indusind.bank.in,False,,False,False,,,,
 whm.meghalayaruralbank.bank.in,False,,False,False,,,,
 whm.server1.apgb.bank.in,False,,False,False,,,,
@@ -2013,7 +2013,7 @@ www.amrutkerala.indianbank.bank.in,False,,False,False,,,,
 www.apgb.bank.apgb.bank.in,False,,False,False,,,,
 www.api-nb-nextgen-uat.hdfcuat.bank.in,False,,False,False,,,,
 www.api-nb-nextgen-uat2.hdfcuat.bank.in,False,,False,False,,,,
-www.api.canarabank.bank.in,True,159.60.150.153,False,False,0,,,URLError: <urlopen error timed out>
+www.api.canarabank.bank.in,True,159.60.150.153,False,False,,,,URLError: <urlopen error timed out>
 www.api.sbiauthenticator.sbi.bank.in,False,,False,False,,,,
 www.api.sbiauthenticator.sbiuat.bank.in,False,,False,False,,,,
 www.api.tachyon.hdfc.bank.in,False,,False,False,,,,
@@ -2062,9 +2062,9 @@ www.attendance.jkb.bank.in,False,,False,False,,,,
 www.aucbakola.bank.in,True,103.159.239.24,True,False,200,"The Akola Urban Co-Operative Bank Ltd., Akola – Official Website",https://www.akolaurban.bank.in/,
 www.auto.icici.bank.in,False,,False,False,,,,
 www.bankappsweb.bankofbaroda.bank.in,False,,False,False,,,,
-www.bankofbaroda.bank.in,True,103.248.62.44,False,False,0,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
+www.bankofbaroda.bank.in,True,103.248.62.44,False,False,,,,URLError: <urlopen error _ssl.c:983: The handshake operation timed out>
 www.bankofindia.bank.in,True,162.159.142.14,True,False,403,,https://www.bankofindia.bank.in/,
-www.banksmart.bnpparibas.bank.in,True,23.212.249.215,False,False,0,,,URLError: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1000)>
+www.banksmart.bnpparibas.bank.in,True,23.212.249.215,False,False,,,,URLError: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1000)>
 www.banksmart.bnpparibasuat.bank.in,False,,False,False,,,,
 www.barodainsta.bankofbaroda.bank.in,False,,False,False,,,,
 www.bc01.ujjivansfb.bank.in,False,,False,False,,,,
@@ -2095,7 +2095,7 @@ www.business.uatsbiunipay.sbiuat.bank.in,False,,False,False,,,,
 www.bwb.bankofbaroda.bank.in,False,,False,False,,,,
 www.bwisolation.idbi.bank.in,False,,False,False,,,,
 www.ca.hdfc.bank.in,False,,False,False,,,,
-www.capitalsfbuat.bank.in,True,13.127.197.167,False,False,0,,,URLError: <urlopen error timed out>
+www.capitalsfbuat.bank.in,True,13.127.197.167,False,False,,,,URLError: <urlopen error timed out>
 www.capture.vkyc.hdfcuat.bank.in,False,,False,False,,,,
 www.cbdc.bankofindia.bank.in,False,,False,False,,,,
 www.cbdc.hdfc.bank.in,False,,False,False,,,,
@@ -2136,7 +2136,7 @@ www.cfs.sbi.bank.in,False,,False,False,,,,
 www.chatbotbanking.ujjivansfb.bank.in,False,,False,False,,,,
 www.cib.ujjivansfb.bank.in,False,,False,False,,,,
 www.cinbsfg.sbi.bank.in,False,,False,False,,,,
-www.cityunionbank.cubuat.bank.in,True,115.112.68.199,False,False,0,,,URLError: <urlopen error timed out>
+www.cityunionbank.cubuat.bank.in,True,115.112.68.199,False,False,,,,URLError: <urlopen error timed out>
 www.cmbk.idbi.bank.in,False,,False,False,,,,
 www.cmbkadmin.idbi.bank.in,False,,False,False,,,,
 www.cmp.sbi.bank.in,False,,False,False,,,,
@@ -2411,7 +2411,7 @@ www.kioskuatnew.sbiuat.bank.in,False,,False,False,,,,
 www.kisan.bankofbaroda.bank.in,False,,False,False,,,,
 www.knsbl.bank.in,False,,False,False,,,,
 www.kotakuat.bank.in,True,104.18.20.233,True,False,520,,https://www.kotakuat.bank.in/,
-www.ktc.bank.in,True,93.127.206.27,False,False,0,,,URLError: <urlopen error timed out>
+www.ktc.bank.in,True,93.127.206.27,False,False,,,,URLError: <urlopen error timed out>
 www.kvbuat.bank.in,True,223.31.176.29,True,False,404,,https://www.kvbuat.bank.in/,
 www.lastmilewebuat.hdfcuat.bank.in,False,,False,False,,,,
 www.lasuat.kotakuat.bank.in,False,,False,False,,,,
@@ -2466,7 +2466,7 @@ www.mtdstmbs.pnb.bank.in,False,,False,False,,,,
 www.mtdstmbs.pnbuat.bank.in,False,,False,False,,,,
 www.mybusiness.uatdigital.hdfcuat.bank.in,False,,False,False,,,,
 www.mycards.hdfc.bank.in,False,,False,False,,,,
-www.navsarjanind.bank.in,True,31.97.224.39,False,False,0,,,URLError: <urlopen error timed out>
+www.navsarjanind.bank.in,True,31.97.224.39,False,False,,,,URLError: <urlopen error timed out>
 www.nb-nextgen-uat.hdfcuat.bank.in,False,,False,False,,,,
 www.nb-nextgen-uat2.hdfcuat.bank.in,False,,False,False,,,,
 www.nbuat.kotakuat.bank.in,False,,False,False,,,,
@@ -2788,7 +2788,7 @@ www.yono2webuat1.sbiuat.bank.in,False,,False,False,,,,
 www.yono2webuat3.sbiuat.bank.in,False,,False,False,,,,
 www.yonobusiness.sbi.bank.in,False,,False,False,,,,
 xmm.indusind.bank.in,False,,False,False,,,,
-xmm.jkb.bank.in,True,172.30.16.101,False,False,0,,,URLError: <urlopen error timed out>
+xmm.jkb.bank.in,True,172.30.16.101,False,False,,,,URLError: <urlopen error timed out>
 yblnripd.yes.bank.in,False,,False,False,,,,
 yblturn.yes.bank.in,False,,False,False,,,,
 yblturn.yesuat.bank.in,False,,False,False,,,,
@@ -2823,13 +2823,13 @@ yono-yfei-dev.sbiuat.bank.in,False,,False,False,,,,
 yono-yfei-sit.sbiuat.bank.in,False,,False,False,,,,
 yono-yfei.sbi.bank.in,False,,False,False,,,,
 yono-yfei.sbiuat.bank.in,False,,False,False,,,,
-yono2webdev1.sbiuat.bank.in,True,103.209.97.115,False,False,0,,,URLError: <urlopen error timed out>
-yono2webpreprod1.sbiuat.bank.in,True,45.121.44.222,False,False,0,,,URLError: <urlopen error timed out>
-yono2webpt.sbiuat.bank.in,True,103.209.97.126,False,False,0,,,URLError: <urlopen error timed out>
-yono2websit1.sbiuat.bank.in,True,103.209.97.120,False,False,0,,,URLError: <urlopen error timed out>
-yono2websit2.sbiuat.bank.in,True,103.209.97.121,False,False,0,,,URLError: <urlopen error timed out>
-yono2webuat1.sbiuat.bank.in,True,103.209.97.122,False,False,0,,,URLError: <urlopen error timed out>
-yono2webuat3.sbiuat.bank.in,True,103.209.97.124,False,False,0,,,URLError: <urlopen error timed out>
+yono2webdev1.sbiuat.bank.in,True,103.209.97.115,False,False,,,,URLError: <urlopen error timed out>
+yono2webpreprod1.sbiuat.bank.in,True,45.121.44.222,False,False,,,,URLError: <urlopen error timed out>
+yono2webpt.sbiuat.bank.in,True,103.209.97.126,False,False,,,,URLError: <urlopen error timed out>
+yono2websit1.sbiuat.bank.in,True,103.209.97.120,False,False,,,,URLError: <urlopen error timed out>
+yono2websit2.sbiuat.bank.in,True,103.209.97.121,False,False,,,,URLError: <urlopen error timed out>
+yono2webuat1.sbiuat.bank.in,True,103.209.97.122,False,False,,,,URLError: <urlopen error timed out>
+yono2webuat3.sbiuat.bank.in,True,103.209.97.124,False,False,,,,URLError: <urlopen error timed out>
 ypassist.yes.bank.in,False,,False,False,,,,
 ypassist.yesuat.bank.in,False,,False,False,,,,
 yphub.yes.bank.in,False,,False,False,,,,

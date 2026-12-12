@@ -1,0 +1,27 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Project config for the OpenCode PR reviewer workflow
+  // (.github/workflows/opencode-review.yml). The default reviewer
+  // model tokenrouter/deepseek/deepseek-v4.1-flash-1017-free is a
+  // custom TokenRouter model: it is not in the stock models.dev
+  // catalog, so without this block a clean CI runner reports
+  // "Model unavailable" even with TOKENROUTER_API_KEY set.
+  // No default "model" is set here on purpose — this must not change
+  // the coding model for interactive sessions in this repo.
+  "providers": {
+    "tokenrouter": {
+      "name": "TokenRouter",
+      "env": ["TOKENROUTER_API_KEY"],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://api.tokenrouter.com/v1",
+        "apiKey": "{env:TOKENROUTER_API_KEY}"
+      },
+      "models": {
+        "deepseek/deepseek-v4.1-flash-1017-free": {
+          "name": "DeepSeek V4.1 Flash 1017 (free)"
+        }
+      }
+    }
+  }
+}
