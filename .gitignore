@@ -9,8 +9,7 @@ venv/
 .coverage
 .coveragerc
 
-# Test
-tests/
+# Test caches (tests/ itself is committed — see tests/)
 
 # Logs
 *.log

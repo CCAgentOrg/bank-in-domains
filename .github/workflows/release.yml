@@ -73,6 +73,9 @@ jobs:
       - name: Build release notes
         id: notes
         run: |
+          # Count CSV *rows* with the csv module, not wc -l: titles may
+          # contain embedded newlines, which inflated the counts.
+          csv_rows() { python3 -c 'import csv,sys; print(sum(1 for _ in csv.DictReader(open(sys.argv[1], newline=""))))' "$1"; }
           TAG="${{ steps.version.outputs.tag }}"
           YEAR=$(date -u +%Y)
           MONTH=$(date -u +%B)
@@ -97,8 +100,9 @@ jobs:
 
             # New subdomains delta
             if git show "$PREV:data/bank_domains_status.csv" &>/dev/null 2>/dev/null; then
-              OLD_COUNT=$(tail -n +2 <(git show "$PREV:data/bank_domains_status.csv") 2>/dev/null | wc -l)
-              NEW_COUNT=$(tail -n +2 data/bank_domains_status.csv 2>/dev/null | wc -l)
+              git show "$PREV:data/bank_domains_status.csv" > /tmp/prev_bank_domains_status.csv
+              OLD_COUNT=$(csv_rows /tmp/prev_bank_domains_status.csv)
+              NEW_COUNT=$(csv_rows data/bank_domains_status.csv)
               if [ "$NEW_COUNT" -ge "$OLD_COUNT" ] 2>/dev/null; then
                 DIFF=$((NEW_COUNT - OLD_COUNT))
                 NOTES+="- **Subdomains:** ${NEW_COUNT} total (+${DIFF} since ${PREV})\n"
@@ -123,12 +127,12 @@ jobs:
             # First release — full stats
             NOTES+="## Initial Release\n\n"
             if [ -f data/bank_domains_status.csv ]; then
-              COUNT=$(tail -n +2 data/bank_domains_status.csv | wc -l)
+              COUNT=$(csv_rows data/bank_domains_status.csv)
               NOTES+="- **Total subdomains tracked:** ${COUNT}\n"
             fi
             for f in data/*_status.csv; do
               NAME=$(basename "$f" _status.csv)
-              CNT=$(tail -n +2 "$f" 2>/dev/null | wc -l)
+              CNT=$(csv_rows "$f")
               NOTES+="  - \`${NAME}\`: ${CNT} domains\n"
             done
             if [ -f data/new_subdomains.txt ] && [ -s data/new_subdomains.txt ]; then
@@ -140,11 +144,11 @@ jobs:
           # Data summary
           NOTES+="\n## Current Data Summary\n\n"
           if [ -f data/bank_domains_status.csv ]; then
-            TOTAL=$(tail -n +2 data/bank_domains_status.csv | wc -l)
+            TOTAL=$(csv_rows data/bank_domains_status.csv)
             NOTES+="- **Total subdomains:** ${TOTAL}\n"
           fi
           if [ -f data/bank_domains_ct_expansion.csv ]; then
-            CT=$(tail -n +2 data/bank_domains_ct_expansion.csv | wc -l)
+            CT=$(csv_rows data/bank_domains_ct_expansion.csv)
             NOTES+="- **CT expansion entries:** ${CT}\n"
           fi
 
@@ -165,6 +169,17 @@ jobs:
           # Create a full snapshot tar.gz
           cd data
           tar czf /tmp/release-assets/bank-in-data-snapshot.tar.gz *.csv *.txt *.json 2>/dev/null || true
+
+      - name: Build dataset formats (CSV/JSONL/SQLite/Parquet)
+        run: |
+          # README promises all four formats (as in the manual 2026.06
+          # release); generate them from the master CSV.
+          pip install pyarrow
+          TAG="${{ steps.version.outputs.tag }}"
+          python3 scripts/build_release_formats.py \
+            --csv data/bank_domains_status.csv \
+            --out-dir /tmp/release-assets \
+            --stem "bank-domains-${TAG#v}"
 
       - name: Create Release
         uses: softprops/action-gh-release@v2
