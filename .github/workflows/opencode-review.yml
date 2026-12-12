@@ -114,6 +114,14 @@ jobs:
           rc=$?
           set -e
           cat opencode-review.log
+          # Sanity-check the output: a step-starved or markup-leaking
+          # model can exit 0 with garbage (observed with the free
+          # DeepSeek model: preamble + raw DSML tool-call text, no
+          # verdict). Treat that as a failed review, not a review.
+          if [ $rc -eq 0 ] && { grep -q "DSML" review.md || ! grep -q "^Verdict:" review.md; }; then
+            echo "Review output failed sanity check (no Verdict line or leaked tool markup); treating as failed."
+            rc=1
+          fi
           if [ $rc -ne 0 ] || [ ! -s review.md ]; then
             echo "review_failed=true" >> "$GITHUB_OUTPUT"
             {
