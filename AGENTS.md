@@ -61,6 +61,11 @@ error            — Error message if request failed
 
 The daily refresh pipeline now includes crt.sh CT logs and subfinder (20+ passive sources) alongside Wayback, urlscan, and HackerTarget.
 
+## PR Reviews (two independent reviewers)
+
+- **CodeRabbit** — `.coderabbit.yaml` (schema V2, validated): auto-review on PRs to `main`, `assertive` profile, bulk `data/**` excluded via `path_filters`, path instructions for `scripts/**/*.py`, workflows, and `tests/**`. **Requires the CodeRabbit GitHub App installed on CCAgentOrg** by an org owner: https://app.coderabbit.ai/login → Login with GitHub → select CCAgentOrg → Install & Authorize (public repos are free tier). Until installed, requesting `coderabbitai` as a reviewer silently does nothing. After install, comment `@coderabbitai review` on an open PR to trigger a manual review.
+- **OpenCode reviewer** — `.github/workflows/opencode-review.yml` runs `opencode run --agent reviewer` (`.opencode/agents/reviewer.md`, read-only: edit/shell/skill denied) on opened/synchronize/reopened/ready PRs from the same repo (not drafts/forks), and upserts one marked comment per PR. Default model is TokenRouter's free DeepSeek: `tokenrouter/deepseek/deepseek-v4.1-flash-1017-free` (also set in the agent file). Override per-repo with Actions variable `OPENCODE_REVIEW_MODEL` (`provider/model`) plus the matching provider secret (e.g. `TOKENROUTER_API_KEY` for the default). The workflow also passes `ANTHROPIC_API_KEY`/`OPENAI_API_KEY`/`GOOGLE_GENERATIVE_AI_API_KEY`/`OPENCODE_API_KEY` through if set.
+
 ## Zo-based Refresh (alternative to GitHub Actions)
 
 GitHub Actions has a 45-minute timeout and the pipeline routinely exceeds it.
