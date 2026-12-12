@@ -33,8 +33,9 @@ async def main() -> int:
     print(f"Probing {len(domains)} subdomains...", flush=True)
 
     executor = ThreadPoolExecutor(max_workers=max(1, args.concurrency))
+    sem = asyncio.Semaphore(max(1, args.concurrency))
     try:
-        tasks = [asyncio.ensure_future(probe_domain(d, executor)) for d in domains]
+        tasks = [asyncio.ensure_future(probe_domain(d, executor, sem)) for d in domains]
         results = []
         done = 0
         for fut in asyncio.as_completed(tasks):

@@ -56,8 +56,9 @@ async def main() -> int:
     prefixes = load_prefixes()
     print(f"Probing {len(prefixes)} prefixes under .bank")
     executor = ThreadPoolExecutor(max_workers=max(1, args.concurrency))
+    sem = asyncio.Semaphore(max(1, args.concurrency))
     try:
-        tasks = [asyncio.ensure_future(probe_domain(f"{p}.bank", executor))
+        tasks = [asyncio.ensure_future(probe_domain(f"{p}.bank", executor, sem))
                  for p in prefixes]
         results = []
         for i, fut in enumerate(asyncio.as_completed(tasks), 1):

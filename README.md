@@ -78,7 +78,7 @@ Grouped by the label immediately left of `.bank.in` (e.g. `axis` in `netbanking.
 | `data/insurance_in_domains_status.csv` | 376 | `*.insurance.in` — apex parked, no subdomains |
 | `data/nbfc_in_domains_status.csv` | 376 | `*.nbfc.in` — apex parked, 1 subdomain |
 | `data/npci_in_domains_status.csv` | 376 | `*.npci.in` — wildcard catch-all (no real signal) |
-| `data/new_subdomains.txt` | 17,062 | Flat list of all discovered subdomains (input to `scan_subdomains.py`) |
+| `data/new_subdomains.txt` | 17,062 | Discovered-subdomain union from the latest daily run (overwritten each run; input list for `scan_subdomains.py`) |
 
 ### Schema
 

@@ -56,11 +56,12 @@ async def main() -> int:
     args.out_dir.mkdir(parents=True, exist_ok=True)
 
     executor = ThreadPoolExecutor(max_workers=max(1, args.concurrency))
+    sem = asyncio.Semaphore(max(1, args.concurrency))
     try:
         for tld in args.tlds:
             out_path = args.out_dir / f"{tld.replace('.', '_')}_domains_status.csv"
             domains = [f"{p}.{tld}" for p in prefixes]
-            tasks = [asyncio.ensure_future(probe_domain(d, executor)) for d in domains]
+            tasks = [asyncio.ensure_future(probe_domain(d, executor, sem)) for d in domains]
             results = []
             for i, fut in enumerate(asyncio.as_completed(tasks), 1):
                 results.append(await fut)

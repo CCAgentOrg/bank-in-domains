@@ -20,9 +20,9 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 
 # (label for README, filename, suffix) — "master" row has extra https stat.
 FILES = [
-    ("*.bank.in` (master)", "bank_domains_status.csv"),
-    ("*.bank.in` (CT expansion)", "bank_domains_ct_expansion.csv"),
-    ("*.bank` (global fTLD)", "bank_tld_domains_status.csv"),
+    ("*.bank.in (master)", "bank_domains_status.csv"),
+    ("*.bank.in (CT expansion)", "bank_domains_ct_expansion.csv"),
+    ("*.bank (global fTLD)", "bank_tld_domains_status.csv"),
     ("*.fin.in", "fin_in_domains_status.csv"),
     ("*.insurance.in", "insurance_in_domains_status.csv"),
     ("*.nbfc.in", "nbfc_in_domains_status.csv"),
@@ -88,7 +88,7 @@ def main() -> int:
     txt = args.data_dir / "new_subdomains.txt"
     if txt.exists():
         lines = sum(1 for l in txt.read_text().splitlines() if l.strip())
-        print(f"| `data/new_subdomains.txt` | {lines:,} | Flat list of all discovered subdomains (input to `scan_subdomains.py`) |")
+        print(f"| `data/new_subdomains.txt` | {lines:,} | Discovered-subdomain union from the latest daily run (overwritten each run; input list for `scan_subdomains.py`) |")
     print()
 
     # Top institutions: label immediately left of .bank.in.

@@ -13,6 +13,12 @@ Behaviour:
     that domain. (Previously merge was append-only, so a domain's
     recorded status never changed after first discovery.)
     Pass --append-only to restore the old behaviour.
+  - Anti-regression guard: a dead probe (does not resolve and no
+    HTTP status) never replaces a live stored row (resolves or has
+    a status). Nothing in the daily pipeline re-probes existing
+    master rows, so without this guard one transient timeout would
+    permanently erase a known-live domain. Dead→alive and
+    alive→alive upserts are unaffected.
   - Only the master schema columns are kept; extra input columns
     (e.g. ct_* metadata from merge_ct_results.py) are dropped instead
     of crashing DictWriter.
@@ -50,11 +56,20 @@ def normalise(rows: list[dict]) -> list[dict]:
     return out
 
 
+def _is_alive(row: dict) -> bool:
+    return row.get("dns_resolves") == "True" or bool(row.get("status_code"))
+
+
 def dedupe_merge(existing: list[dict], new_rows: list[dict],
                  fieldnames: list[str], append_only: bool = False) -> list[dict]:
     by_domain = {r["domain"]: r for r in existing}
     for r in new_rows:
         if append_only and r["domain"] in by_domain:
+            continue
+        stored = by_domain.get(r["domain"])
+        if stored is not None and _is_alive(stored) and not _is_alive(r):
+            # One transient failed probe must not erase a live row;
+            # existing rows are never re-probed by the daily job.
             continue
         by_domain[r["domain"]] = r
     merged = [{k: row.get(k, "") for k in fieldnames}

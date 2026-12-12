@@ -54,6 +54,30 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      - name: Restore trusted reviewer config from base (not PR head)
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          # The reviewer agent (.opencode/agents/reviewer.md) and the
+          # provider config (opencode.jsonc) are the trust root for a
+          # run that holds provider API keys in env. Taking them from
+          # the PR head would let a PR grant itself shell access or
+          # repoint baseURL at a hostile host. When the base branch
+          # already has these files, restore the base versions; the
+          # PR's changes to them are still visible in the diff. (For
+          # the PR that *introduces* them the base has none, so the
+          # head versions are used — a one-time gap that closes once
+          # merged.)
+          if git cat-file -e "$BASE_SHA:opencode.jsonc" 2>/dev/null; then
+            git show "$BASE_SHA:opencode.jsonc" > opencode.jsonc
+            echo "Restored opencode.jsonc from base $BASE_SHA"
+          fi
+          if [ -n "$(git ls-tree "$BASE_SHA" .opencode 2>/dev/null)" ]; then
+            rm -rf .opencode
+            git archive "$BASE_SHA" .opencode | tar -x
+            echo "Restored .opencode/ from base $BASE_SHA"
+          fi
+
       - name: Install OpenCode (pinned v2 — agent files use the V2 format)
         run: |
           # The curl installer currently installs only 1.x and refuses
@@ -62,9 +86,14 @@ jobs:
           # Bump both together. GITHUB_PATH does not affect the current
           # step, hence the explicit export.
           mkdir -p "$RUNNER_TEMP/opencode-bin"
+          TARBALL="$RUNNER_TEMP/opencode.tar.gz"
           curl -fsSL \
             "https://github.com/anomalyco/opencode/releases/download/v2.5.1/opencode-linux-x64.tar.gz" \
-            | tar xz -C "$RUNNER_TEMP/opencode-bin"
+            -o "$TARBALL"
+          # sha256 of the v2.5.1 linux-x64 asset (release digest);
+          # this binary receives provider API keys below.
+          echo "44fb9fb3de611c98ea42a1f5b5fc016952044f69afafd392b86f867b64291def  $TARBALL" | sha256sum -c -
+          tar xz -C "$RUNNER_TEMP/opencode-bin" -f "$TARBALL"
           export PATH="$RUNNER_TEMP/opencode-bin:$PATH"
           echo "$RUNNER_TEMP/opencode-bin" >> "$GITHUB_PATH"
           opencode --version

@@ -61,12 +61,18 @@ def extract_title(body: bytes) -> str:
 
 
 async def check_dns(domain: str) -> Optional[str]:
-    """First A record for domain, or None if it does not resolve."""
+    """First A record for domain, or None if it does not resolve.
+
+    Broad except on purpose: a resolver-level failure (socket/FD
+    exhaustion, timeouts surfacing as OSError in dnspython) must
+    degrade to a per-domain "does not resolve" row, never abort a
+    multi-thousand-domain scan.
+    """
     try:
         ans = await RESOLVER.resolve(domain, "A")
         for r in ans.rrset:
             return r.to_text()
-    except dns.exception.DNSException:
+    except Exception:
         return None
     return None
 
@@ -107,7 +113,9 @@ def probe_http_sync(domain: str) -> tuple[bool, bool, str, str, str, str]:
         f"http://{domain}/", HTTP_FALLBACK_TIMEOUT)
     if http_ok:
         return False, True, str(code2), title2, final2, ""
-    return False, False, "", title2, final2, error or error2
+    # Nothing responded: final_url is the redirect destination, so
+    # it stays empty rather than echoing the attempted URL.
+    return False, False, "", "", "", error or error2
 
 
 def empty_row(domain: str) -> dict:
@@ -116,15 +124,29 @@ def empty_row(domain: str) -> dict:
             "title": "", "final_url": "", "error": ""}
 
 
-async def probe_domain(domain: str, executor: ThreadPoolExecutor) -> dict:
-    """Full probe for one domain: DNS, then (in a thread) HTTP."""
-    loop = asyncio.get_running_loop()
-    ip = await check_dns(domain)
-    if not ip:
-        return empty_row(domain)
-    https_works, http_works, status_code, title, final_url, error = \
-        await loop.run_in_executor(executor, probe_http_sync, domain)
-    return {"domain": domain, "dns_resolves": "True", "ip_address": ip,
-            "https_works": str(https_works), "http_works": str(http_works),
-            "status_code": status_code, "title": title,
-            "final_url": final_url, "error": error}
+async def probe_domain(domain: str, executor: ThreadPoolExecutor,
+                       semaphore: Optional[asyncio.Semaphore] = None) -> dict:
+    """Full probe for one domain: DNS, then (in a thread) HTTP.
+
+    `semaphore` bounds the whole probe including DNS. Without it,
+    creating one task per domain lets every DNS lookup fire at once
+    (thousands of sockets to 1.1.1.1/8.8.8.8 → rate-limit false
+    negatives or FD exhaustion); callers should always pass one
+    sized by their --concurrency.
+    """
+    async def _run() -> dict:
+        loop = asyncio.get_running_loop()
+        ip = await check_dns(domain)
+        if not ip:
+            return empty_row(domain)
+        https_works, http_works, status_code, title, final_url, error = \
+            await loop.run_in_executor(executor, probe_http_sync, domain)
+        return {"domain": domain, "dns_resolves": "True", "ip_address": ip,
+                "https_works": str(https_works), "http_works": str(http_works),
+                "status_code": status_code, "title": title,
+                "final_url": final_url, "error": error}
+
+    if semaphore is None:
+        return await _run()
+    async with semaphore:
+        return await _run()

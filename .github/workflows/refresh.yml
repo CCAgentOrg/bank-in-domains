@@ -202,9 +202,16 @@ jobs:
             git add data/
             git commit -m "chore: refresh bank.in audit ($(date -u +%F))"
             # Rebase-retry: ct-refresh / the Zo bot may have pushed meanwhile.
+            # The concurrency group only serialises Actions runs; the Zo
+            # bot is outside it, so this rebase path is load-bearing.
+            pushed=false
             for attempt in 1 2 3; do
-              git push && break
+              if git push; then pushed=true; break; fi
               echo "push rejected (attempt $attempt), rebasing..."
               git pull --rebase origin main
             done
+            if [ "$pushed" != "true" ]; then
+              echo "::error::git push failed after 3 attempts; data commit NOT published"
+              exit 1
+            fi
           fi

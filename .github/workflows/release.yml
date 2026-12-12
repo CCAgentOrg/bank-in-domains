@@ -174,7 +174,7 @@ jobs:
         run: |
           # README promises all four formats (as in the manual 2026.06
           # release); generate them from the master CSV.
-          pip install pyarrow
+          pip install "pyarrow==26.0.1"  # pinned: tested version, bump deliberately
           TAG="${{ steps.version.outputs.tag }}"
           python3 scripts/build_release_formats.py \
             --csv data/bank_domains_status.csv \

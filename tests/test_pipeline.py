@@ -2,15 +2,47 @@
 """Offline tests for the audit pipeline scripts.
 
 Run:  python3 -m unittest discover -s tests -v
-No network: DNS/HTTP are stubbed or served from localhost.
+(after: pip install -r requirements.txt — probe.py imports dnspython)
+No network: DNS/HTTP are stubbed or served from localhost. If
+dnspython is absent, a minimal stub stands in so import-only tests
+still run.
 """
 import csv
 import json
 import sys
 import tempfile
+import types
 import unittest
 from pathlib import Path
 from unittest import mock
+
+try:
+    import dns as _dns_present  # noqa: F401
+    _ = _dns_present
+except ImportError:  # stub just enough for probe.py's import-time Resolver
+    _dns = types.ModuleType("dns")
+    _asyncresolver = types.ModuleType("dns.asyncresolver")
+    _exception = types.ModuleType("dns.exception")
+
+    class _StubResolver:
+        def __init__(self):
+            self.nameservers = []
+            self.timeout = None
+            self.lifetime = None
+
+        async def resolve(self, *a, **kw):
+            raise _exception.DNSException("stub")
+
+    class _DNSException(Exception):
+        pass
+
+    _exception.DNSException = _DNSException
+    _asyncresolver.Resolver = _StubResolver
+    _dns.asyncresolver = _asyncresolver
+    _dns.exception = _exception
+    sys.modules.setdefault("dns", _dns)
+    sys.modules.setdefault("dns.asyncresolver", _asyncresolver)
+    sys.modules.setdefault("dns.exception", _exception)
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
@@ -116,11 +148,25 @@ class TestMergeMaster(unittest.TestCase):
             merged = mm.dedupe_merge(existing, new_rows, F)
             by = {r["domain"]: r for r in merged}
             self.assertEqual(set(by), {"a.bank.in", "b.bank.in"})
-            self.assertEqual(by["a.bank.in"]["dns_resolves"], "False")  # upserted
+            # dead probe must not erase the live stored row (guard)
+            self.assertEqual(by["a.bank.in"]["dns_resolves"], "True")
+            self.assertEqual(by["a.bank.in"]["title"], "Old")
             self.assertNotIn("ct_issuer_name", by["b.bank.in"])  # projected
             # write_master with the same fieldnames must not raise
             mm.write_master(merged, F, td / "out.csv")
             self.assertEqual(len(read_csv(td / "out.csv")), 2)
+
+    def test_upsert_never_erases_live_row_with_dead_probe(self):
+        alive = row("a.bank.in", dns_resolves="True", status_code="200")
+        dead = row("a.bank.in")
+        merged = mm.dedupe_merge([alive], [dead], F)
+        self.assertEqual(merged[0]["status_code"], "200")  # kept
+        # dead -> alive still replaces, alive -> alive replaces
+        merged = mm.dedupe_merge([dead], [alive], F)
+        self.assertEqual(merged[0]["status_code"], "200")
+        newer = row("a.bank.in", dns_resolves="True", status_code="403")
+        merged = mm.dedupe_merge([alive], [newer], F)
+        self.assertEqual(merged[0]["status_code"], "403")
 
     def test_append_only_keeps_stored_row(self):
         merged = mm.dedupe_merge([row("a.bank.in", title="Old")],
@@ -131,6 +177,31 @@ class TestMergeMaster(unittest.TestCase):
     def test_normalise_lowercases_and_drops_blanks(self):
         rows = mm.normalise([row("  A.BANK.IN "), row("")])
         self.assertEqual([r["domain"] for r in rows], ["a.bank.in"])
+
+
+class TestProbeFailureShapes(unittest.TestCase):
+    def test_both_http_failures_yield_empty_status_and_final_url(self):
+        fail = [
+            (False, 0, "", "https://x.bank.in/", "TimeoutError: t"),
+            (False, 0, "", "http://x.bank.in/", "TimeoutError: t2"),
+        ]
+        with mock.patch("probe._fetch", side_effect=fail):
+            result = probe.probe_http_sync("x.bank.in")
+        self.assertEqual(result, (False, False, "", "", "", "TimeoutError: t"))
+
+
+class TestGenerateStats(unittest.TestCase):
+    def test_labels_have_no_embedded_backticks(self):
+        import generate_stats as gs
+        for label, _name in gs.FILES:
+            self.assertNotIn("`", label)
+
+    def test_stats_counts(self):
+        import generate_stats as gs
+        rows = [row("a.bank.in", dns_resolves="True", status_code="200",
+                    https_works="True"),
+                row("b.bank.in")]
+        self.assertEqual(gs.stats(rows), (2, 1, 1, 1))
 
 
 class TestMergeCT(unittest.TestCase):
