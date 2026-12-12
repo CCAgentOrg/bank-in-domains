@@ -8,20 +8,28 @@ Daily-audited inventory of Indian financial TLD subdomains (`.bank.in`, `.fin.in
 
 | File | Role |
 |---|---|
-| `data/bank_domains_status.csv` | **Master** — all known `*.bank.in` subdomains with probe results (4199 entries) |
-| `data/bank_domains_ct_expansion.csv` | New subdomains discovered via crt.sh CT logs (2839 entries) |
+| `data/bank_domains_status.csv` | **Master** — all known `*.bank.in` subdomains with probe results (17,774 entries at 2026-12-12; regenerate counts with `scripts/generate_stats.py`) |
+| `data/bank_domains_ct_expansion.csv` | Subdomains discovered via crt.sh CT logs, with probe results (2,839 entries, June 2026 scan; all also in master) |
 | `data/bank_tld_domains_status.csv` | Global `*.bank` (fTLD) probes |
 | `data/fin_in_domains_status.csv` | `*.fin.in` audit |
 | `data/insurance_in_domains_status.csv` | `*.insurance.in` audit |
 | `data/nbfc_in_domains_status.csv` | `*.nbfc.in` audit |
 | `data/npci_in_domains_status.csv` | `*.npci.in` audit |
 | `data/new_subdomains.txt` | Flat list of all discovered subdomains (input to `scan_subdomains.py`) |
-| `scripts/scan_subdomains.py` | Probe a list of domains (DNS + HTTPS) → status CSV |
-| `scripts/audit_financial_tlds.py` | Multi-TLD sweep |
+| `scripts/probe.py` | Shared DNS/HTTP probing + 9-column schema (used by scanners below) |
+| `scripts/scan_subdomains.py` | Probe a list of domains (DNS + HTTPS, HTTP fallback) → status CSV |
+| `scripts/audit_financial_tlds.py` | Multi-TLD sweep → `data/<tld>_domains_status.csv` |
 | `scripts/scan_domains.py` | Prefix-brute-force across a root TLD |
 | `scripts/scan_global_bank.py` | Global `.bank` gTLD probe |
-| `scripts/build_subdomain_list.py` | Merge discovery sources (Wayback, urlscan, HackerTarget) |
+| `scripts/fetch_ct_subdomains.py` | crt.sh CT discovery → `data/ct_new_subdomains.csv` (+ `ct_seen.json` cache) |
+| `scripts/merge_ct_results.py` | Extract CT domains / merge CT metadata with probe results |
+| `scripts/merge_master_csv.py` | Upsert probe results into master CSV by domain (`--append-only` for old behaviour) |
+| `scripts/build_new_subdomains.py` | Diff discovered domains against master CSV |
+| `scripts/build_subdomain_list.py` | Legacy/manual: merge host dumps from /tmp (Wayback, urlscan, HackerTarget) |
+| `scripts/generate_stats.py` | Recompute README tables from `data/*.csv` |
+| `scripts/build_release_formats.py` | Build CSV/JSONL/SQLite/Parquet release assets |
 | `scripts/institutions.txt` | Curated Indian financial institution prefixes |
+| `tests/test_pipeline.py` | Offline unittest suite (`python3 -m unittest discover -s tests`) |
 
 ## Data Sources
 
@@ -38,9 +46,9 @@ All CSVs share this schema:
 domain           — Fully-qualified subdomain (e.g. netbanking.axis.bank.in)
 dns_resolves     — True/False, whether A record resolves
 ip_address       — Resolved IPv4 address (first A record)
-https_works      — True/False, whether HTTPS request succeeded
-http_works       — True/False, whether HTTP request succeeded
-status_code      — HTTP status code if available
+https_works      — True/False, whether HTTPS request returned a response
+http_works       — True/False, whether the plain-HTTP fallback returned a response
+status_code      — HTTP status code; empty when no server responded
 title            — Page <title> content (truncated to 200 chars)
 final_url        — Final redirect destination URL
 error            — Error message if request failed
@@ -66,7 +74,7 @@ A **Zo agent** runs the full pipeline on Zo and pushes to GitHub instead.
 ### How to run manually
 
 ```bash
-bash /home/workspace/Projects/bank-in-domains/scripts/zo_refresh.sh
+bash scripts/zo_refresh.sh   # repo dir auto-detected; override with BANK_IN_REPO_DIR
 ```
 
 The script writes step-done markers to `/tmp/bank-in-refresh/*.done` and
@@ -115,11 +123,22 @@ All active probe CSVs follow `{namespace}_domains_status.csv`. Expansion/discove
 
 ```
 scripts/
-├── zo_refresh.sh           # Zo-based daily pipeline entrypoint
+├── zo_refresh.sh            # Zo-based daily pipeline entrypoint
+├── probe.py                 # Shared DNS/HTTP probing + schema
 ├── fetch_ct_subdomains.py   # crt.sh certificate log fetching
-├── build_subdomain_list.py  # CT+archival source merging
+├── build_subdomain_list.py  # Legacy/manual archival-source merging
+├── build_new_subdomains.py  # Diff discovered vs master
 ├── scan_subdomains.py       # Probe discovered domains
-└── turso_client.py          # Turso/LibSQL database client
+├── scan_domains.py          # Prefix sweep across a TLD
+├── audit_financial_tlds.py  # Parallel-TLD audit sweep
+├── scan_global_bank.py      # Global .bank gTLD probe
+├── merge_ct_results.py      # CT metadata <-> probe results
+├── merge_master_csv.py      # Upsert into master CSV
+├── generate_stats.py        # README tables from data/*.csv
+└── build_release_formats.py # CSV/JSONL/SQLite/Parquet release assets
+
+tests/
+└── test_pipeline.py         # Offline unit tests (stdlib unittest)
 
 data/
 ├── bank_domains_status.csv       # Master inventory (committed)

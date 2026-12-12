@@ -1,6 +1,6 @@
 # bank-in-domains
 
-![Built with Zo](https://img.shields.io/badge/Built_with-Zo-7c3aed?style=flat-square) ![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey?style=flat-square) ![Updated Daily](https://img.shields.io/badge/Updated-Daily-2ea44f?style=flat-square) ![Entries](https://img.shields.io/badge/Entries-4%2C199-2563eb?style=flat-square) ![CSV JSONL Parquet SQLite](https://img.shields.io/badge/Formats-CSV%20JSONL%20Parquet%20SQLite-8b5cf6?style=flat-square)
+![Built with Zo](https://img.shields.io/badge/Built_with-Zo-7c3aed?style=flat-square) ![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey?style=flat-square) ![Updated Daily](https://img.shields.io/badge/Updated-Daily-2ea44f?style=flat-square) ![Entries](https://img.shields.io/badge/Entries-17%2C774-2563eb?style=flat-square) ![CSV JSONL Parquet SQLite](https://img.shields.io/badge/Formats-CSV%20JSONL%20Parquet%20SQLite-8b5cf6?style=flat-square)
 
 **Audit of Indian financial namespace TLDs**. Daily probes of `.bank.in`, `.fin.in`, `.insurance.in`, `.nbfc.in`, `.npci.in`, and the global `.bank` gTLD — DNS resolution, HTTPS reachability, status codes, page titles, and final URLs.
 
@@ -12,30 +12,46 @@
 
 | Namespace | Probed | Resolves | HTTP 200 | HTTPS Works |
 |---|---|---|---|---|
-| `*.bank.in` (master) | **4,199** | **1,680** (40.0%) | **941** (22.4%) | **1,308** (31.2%) |
-| `*.bank.in` (CT expansion) | 2,839 | 647 (22.8%) | 181 (6.4%) | — |
-| `*.bank` (global fTLD) | 268 | 12 | 9 | — |
-| `*.fin.in` | 376 | 0 | 0 | — |
-| `*.insurance.in` | 376 | 0 | 0 | — |
-| `*.nbfc.in` | 376 | 1 | 0 | — |
-| `*.npci.in` | 376 | 352 (wildcard) | 352 (parked) | — |
+| `*.bank.in` (master) | **17,774** | **4,495** (25.3%) | **2,273** (12.8%) | **3,518** (19.8%) |
+| `*.bank.in` (CT expansion) | 2,839 | 647 | 181 | 374 |
+| `*.bank` (global fTLD) | 268 | 12 | 9 | 11 |
+| `*.fin.in` | 376 | 0 | 0 | 0 |
+| `*.insurance.in` | 376 | 0 | 0 | 0 |
+| `*.nbfc.in` | 376 | 1 | 0 | 0 |
+| `*.npci.in` | 376 | 352 (wildcard) | 352 (parked) | 352 |
 
-## Top 20 Banks by Subdomain Count
+> Regenerate these tables from the CSVs with `python3 scripts/generate_stats.py` (the previous hand-copied numbers here had rotted at 4,199 rows).
 
-| Bank | Subdomains | Live | Bank | Subdomains | Live |
-|---|---|---|---|---|---|
-| Axis | 421 | 125 | SBI | 291 | 71 |
-| SBI (UAT) | 256 | 64 | HDFC (UAT) | 242 | 61 |
-| IndusInd | 223 | 67 | HDFC | 169 | 60 |
-| PNB | 151 | 50 | Bank of India | 145 | 46 |
-| Indian Bank (UAT) | 83 | 15 | Yes Bank | 82 | 37 |
-| PNB (UAT) | 70 | 18 | IDFC First | 65 | 34 |
-| Yes Bank (UAT) | 60 | 40 | Bank of Baroda | 60 | 12 |
-| ICICI | 58 | 32 | Kotak | 57 | 25 |
-| South Indian Bank | 53 | 31 | Federal Bank | 47 | 24 |
-| RBL | 45 | 28 | Ujjivan SFB | 44 | 18 |
+## Top 20 Institutions by Subdomain Count
 
-## Certificate Issuers (from CT logs)
+Grouped by the label immediately left of `.bank.in` (e.g. `axis` in `netbanking.axis.bank.in`); Live = HTTP 200. Regenerate with `python3 scripts/generate_stats.py`.
+
+| Institution | Subdomains | Live (HTTP 200) |
+|---|---|---|
+| icici | 1,063 | 136 |
+| hdfc | 678 | 56 |
+| axis | 657 | 79 |
+| hdfcuat | 628 | 29 |
+| indusind | 526 | 54 |
+| sbi | 405 | 43 |
+| idfcfirst | 392 | 66 |
+| federal | 371 | 27 |
+| bankofindia | 342 | 6 |
+| idbi | 341 | 26 |
+| sbiuat | 326 | 6 |
+| kotak | 273 | 22 |
+| au | 266 | 5 |
+| centralbank | 256 | 9 |
+| pnb | 249 | 37 |
+| deutsche | 181 | 31 |
+| cub | 162 | 9 |
+| yes | 159 | 6 |
+| suryoday | 156 | 7 |
+| indianbank | 156 | 13 |
+
+## Certificate Issuers (from CT logs, June 2026 scan)
+
+> Issuer fields (`ct_issuer_name`, …) are captured by `fetch_ct_subdomains.py` but are not retained in the published 9-column CSVs, so this table cannot be recomputed from the committed data; it reflects the original June 2026 CT scan.
 
 | Issuer | Certificates |
 |---|---|
@@ -55,14 +71,14 @@
 
 | File | Rows | Description |
 |---|---|---|
-| `data/bank_domains_status.csv` | 4,199 | **Master** — all known `*.bank.in` subdomains with full probe results |
-| `data/bank_domains_ct_expansion.csv` | 2,839 | New subdomains from crt.sh CT logs (not in original audit sources) |
+| `data/bank_domains_status.csv` | 17,774 | **Master** — all known `*.bank.in` subdomains with full probe results |
+| `data/bank_domains_ct_expansion.csv` | 2,839 | Subdomains from crt.sh CT logs, with probe results (June 2026 scan; all are also in the master) |
 | `data/bank_tld_domains_status.csv` | 268 | Global `*.bank` (fTLD) probe results |
 | `data/fin_in_domains_status.csv` | 376 | `*.fin.in` — TLD exists, zero real subdomains |
 | `data/insurance_in_domains_status.csv` | 376 | `*.insurance.in` — apex parked, no subdomains |
 | `data/nbfc_in_domains_status.csv` | 376 | `*.nbfc.in` — apex parked, 1 subdomain |
 | `data/npci_in_domains_status.csv` | 376 | `*.npci.in` — wildcard catch-all (no real signal) |
-| `data/new_subdomains.txt` | 3,376 | Flat subdomain list (input to `scan_subdomains.py`) |
+| `data/new_subdomains.txt` | 17,062 | Flat list of all discovered subdomains (input to `scan_subdomains.py`) |
 
 ### Schema
 
@@ -73,8 +89,8 @@ domain           — Fully-qualified subdomain (e.g. netbanking.axis.bank.in)
 dns_resolves     — True/False, whether A/AAAA record resolves
 ip_address       — Resolved IPv4 address (first A record)
 https_works      — True/False, whether HTTPS request returned a response
-http_works       — True/False, whether plain HTTP request returned a response
-status_code      — HTTP status code (200, 301, 403, 503, etc.)
+http_works       — True/False, whether the plain-HTTP fallback returned a response (only probed when HTTPS produced no response)
+status_code      — HTTP status code (200, 301, 403, 503, etc.); empty when no server responded
 title            — Page `<title>` content (truncated to 200 characters)
 final_url        — Final redirect destination if applicable
 error            — Error message on probe failure (timeout, DNS failure, etc.)
@@ -105,9 +121,9 @@ Each discovered subdomain is probed in two phases:
 
 1. **DNS resolution** — Asynchronous A-record lookup via `dnspython` against Cloudflare (`1.1.1.1`) and Google (`8.8.8.8`) resolvers with a 4-second lifetime. If no A record resolves, the domain is marked as non-resolving and skipped for HTTP probing.
 
-2. **HTTPS check** — HTTP GET to `https://<domain>/` with a standard browser User-Agent, 8-second timeout, and certificate verification disabled (we're checking reachability, not security). Records status code, page title (via regex on `<title>`), and final redirect URL. Falls back gracefully on timeout or connection error.
+2. **HTTPS check** — HTTP GET to `https://<domain>/` with a standard browser User-Agent, 8-second timeout, and certificate verification disabled (we're checking reachability, not security). Records status code, page title (HTML-unescaped, whitespace-collapsed), and final redirect URL — including titles returned with error statuses (403/404…). If HTTPS produces no response at all, plain HTTP is tried as a fallback (`http_works`).
 
-Concurrency: 100 parallel probes (configurable via `--concurrency`). Full audit completes in approximately 5–10 minutes.
+Concurrency: blocking HTTP probes run in a thread pool sized by `--concurrency` (default 200). DNS is async via dnspython against Cloudflare (`1.1.1.1`) and Google (`8.8.8.8`).
 
 ### Limitations
 
@@ -130,7 +146,8 @@ Concurrency: 100 parallel probes (configurable via `--concurrency`). Full audit 
 
 | Script | Purpose |
 |---|---|
-| `scripts/scan_subdomains.py` | Probe a domain list (DNS + HTTPS), output status CSV. Async, configurable concurrency. |
+| `scripts/probe.py` | Shared DNS/HTTPS/HTTP probing used by the scanners (schema + probe semantics documented in its docstring). |
+| `scripts/scan_subdomains.py` | Probe a domain list (DNS + HTTPS, HTTP fallback), output status CSV. Configurable concurrency. |
 | `scripts/scan_domains.py` | Cross-probe every institution prefix across a given TLD. |
 | `scripts/audit_financial_tlds.py` | Full multi-TLD audit sweep in one pass. |
 | `scripts/scan_global_bank.py` | Probe global `.bank` (fTLD) with `.bank.in` prefixes. |
@@ -139,22 +156,27 @@ Concurrency: 100 parallel probes (configurable via `--concurrency`). Full audit 
 | `scripts/build_subdomain_list.py` | Legacy: merge discovery outputs from Wayback, urlscan, HackerTarget. |
 | `scripts/fetch_ct_subdomains.py` | Async crt.sh CT log fetcher with expiry filtering, identity + dNSName search. |
 | `scripts/merge_ct_results.py` | Merge CT cert metadata with probe results. |
+| `scripts/generate_stats.py` | Recompute the README tables (Quick Stats / Data Files / Top institutions) from `data/*.csv`. |
+| `scripts/build_release_formats.py` | Build CSV/JSONL/SQLite/Parquet release assets from the master CSV (used by `release.yml`). |
 
 ## Reproduce
 
 ```bash
-pip install dnspython
+pip install -r requirements.txt
 
 # Probe a list of subdomains
 python3 scripts/scan_subdomains.py \
   --in-list data/new_subdomains.txt \
   --out-csv out.csv --concurrency 50
 
-# Full audit (all TLDs)
+# Full audit (all TLDs) — writes to data/ by default
 python3 scripts/audit_financial_tlds.py
 
-# CT discovery (requires node or manual crt.sh export)
-# curl -s 'https://crt.sh/?q=%.bank.in&output=csv' > ct_dump.csv
+# Refresh the tables at the top of this README from the CSVs
+python3 scripts/generate_stats.py
+
+# Tests (offline, stdlib unittest)
+python3 -m unittest discover -s tests -v
 ```
 
 ---
@@ -170,7 +192,7 @@ Tagged versions of the full dataset are published in multiple formats:
 | SQLite | `bank-domains-2026.06.sqlite` | SQL queries, DuckDB |
 | Parquet | `bank-domains-2026.06.parquet` | Analytical workloads, Pandas |
 
-Latest release: **[2026.06](https://github.com/CCAgentOrg/bank-in-domains/releases/tag/2026.06)**
+Weekly releases are tagged `v{year}.{month}.{n}` (see [Releases](https://github.com/CCAgentOrg/bank-in-domains/releases)); the original manual multi-format release was [2026.06](https://github.com/CCAgentOrg/bank-in-domains/releases/tag/2026.06). Since Dec 2026 the weekly workflow generates all four formats (`scripts/build_release_formats.py`) — before that it attached CSVs only.
 
 Direct download (zo.pub):
 - https://zo.pub/cashlessconsumer/bank-domains-status
@@ -187,7 +209,9 @@ Browse individual files, view as tables, or fetch raw CSVs for pipelines.
 
 ## CI / CD
 
-- `.github/workflows/refresh.yml` — Daily at 02:30 UTC (08:00 IST): discovers new subdomains from Wayback/urlscan/HackerTarget/CT/subfinder, probes them, merges into master CSV, commits and pushes changes.
+- `.github/workflows/refresh.yml` — Daily at 02:30 UTC (08:00 IST): discovers new subdomains from Wayback/urlscan/HackerTarget/CT/subfinder, probes them, merges into master CSV (upsert by domain), commits and pushes changes.
+- `.github/workflows/ct-refresh.yml` — Every 6 hours: crt.sh CT discovery only, probe + merge. Serialized with the daily refresh via a shared concurrency group so pushes cannot race.
+- `.github/workflows/release.yml` — Weekly: tagged dataset release with CSV/JSONL/SQLite/Parquet assets.
 - `.github/workflows/flat-data.yml` — Daily at 03:00 UTC: syncs `data/` to a `flat-data` branch for flatgithub.com.
 
 ---
