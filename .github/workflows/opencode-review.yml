@@ -54,10 +54,19 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Install OpenCode
+      - name: Install OpenCode (pinned v2 — agent files use the V2 format)
         run: |
-          curl -fsSL https://opencode.ai/install | bash -s -- --no-modify-path
-          echo "$HOME/.opencode/bin" >> "$GITHUB_PATH"
+          # The curl installer currently installs only 1.x and refuses
+          # 2.x, and .opencode/agents/reviewer.md uses V2 fields, so
+          # download the pinned v2.5.1 release tarball directly.
+          # Bump both together. GITHUB_PATH does not affect the current
+          # step, hence the explicit export.
+          mkdir -p "$RUNNER_TEMP/opencode-bin"
+          curl -fsSL \
+            "https://github.com/anomalyco/opencode/releases/download/v2.5.1/opencode-linux-x64.tar.gz" \
+            | tar xz -C "$RUNNER_TEMP/opencode-bin"
+          export PATH="$RUNNER_TEMP/opencode-bin:$PATH"
+          echo "$RUNNER_TEMP/opencode-bin" >> "$GITHUB_PATH"
           opencode --version
 
       - name: Build review context (diff + PR text)
