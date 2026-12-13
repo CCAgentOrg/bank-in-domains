@@ -348,7 +348,6 @@ airtel.bank.in
 airtelpayments.bank.in
 airtelpaymentsuat.bank.in
 aivoice.iob.bank.in
-ajack.bank.in
 ajhc.bank.in
 ajmerccb.bank.in
 ajms.bank.in
@@ -733,6 +732,7 @@ app.deogiri.bank.in
 app.indie.indusind.bank.in
 app.kotak.bank.in
 app.my.idfcfirst.bank.in
+app.np.bcma.indusind.bank.in
 app.ntb.idfcfirst.bank.in
 app.partnerportal-uat.idfcfirst.bank.in
 app.partnerportal.idfcfirst.bank.in
@@ -1225,6 +1225,7 @@ axisnbbluat.axis.bank.in
 axispaypp.axis.bank.in
 axistrade360.api.axis.bank.in
 axistrade360.axis.bank.in
+axisuat.bank.in
 axisuatpay.axis.bank.in
 axisupi.axis.bank.in
 axisupimerchportal.axis.bank.in
@@ -2521,6 +2522,7 @@ corporate.axis.bank.in
 corporate.bandhan.bank.in
 corporate.ctbcbank.bank.in
 corporate.hdfc.bank.in
+corporate.hdfcuat.bank.in
 corporate.uat-slice.bank.in
 corporate.yes.bank.in
 corporate360view.icici.bank.in
@@ -3110,6 +3112,7 @@ cx-insights.ktkuat.bank.in
 cx-survey.ktk.bank.in
 cx-survey.ktkuat.bank.in
 cx.federal.bank.in
+cxm.hdfc.bank.in
 cxuat-dashboard.rbl.bank.in
 cybercrime.darussalam.bank.in
 cybersafe.airtelpayments.bank.in
@@ -4104,7 +4107,6 @@ emailers.hdfc.bank.in
 emailers.idfcfirst.bank.in
 emailersut.hdfc.bank.in
 emailersut.hdfcuat.bank.in
-emailg.bank.in
 emails.idfcfirst.bank.in
 emailserver.palusbank.bank.in
 eman.au.bank.in
@@ -5879,6 +5881,7 @@ indusnet-np.indusind.bank.in
 indusnet.indusind.bank.in
 indusnetuatfin.indusind.bank.in
 indusone.indusind.bank.in
+indusoneimfs.indusind.bank.in
 indusoneuat.indusind.bank.in
 indussmart.indusind.bank.in
 indusspeedremit.indusind.bank.in
@@ -6830,13 +6833,11 @@ mail.abhinav.bank.in
 mail.absbl.bank.in
 mail.acab.bank.in
 mail.accbank.bank.in
-mail.adinath.bank.in
 mail.ajmerccb.bank.in
 mail.alavi.bank.in
 mail.alerts.federal.bank.in
 mail.alpyurban.bank.in
 mail.amco.bank.in
-mail.ammapetucb.bank.in
 mail.anjaneya.bank.in
 mail.ansb.bank.in
 mail.apcob.bank.in
@@ -6855,10 +6856,8 @@ mail.bandhan.bank.in
 mail.bankofindia.bank.in
 mail.barabankidcb.bank.in
 mail.barodacity.bank.in
-mail.basava.bank.in
 mail.basaveshwarsindgi.bank.in
 mail.batlagunducoopurban.bank.in
-mail.bbccb.bank.in
 mail.bbkindia.bank.in
 mail.bcb.bank.in
 mail.bccb.bank.in
@@ -6924,7 +6923,6 @@ mail.dcb.bank.in
 mail.dcbayodhya.bank.in
 mail.dcbbanda.bank.in
 mail.dcbdeoria.bank.in
-mail.dcbfarrukhabad.bank.in
 mail.dcbfatehpur.bank.in
 mail.dcbgkp.bank.in
 mail.dcbharidwar.bank.in
@@ -6932,7 +6930,6 @@ mail.dcbmathura.bank.in
 mail.dcbmirzapur.bank.in
 mail.dcbpithoragarh.bank.in
 mail.dcbsaharanpur.bank.in
-mail.dcbunnao.bank.in
 mail.dcbvaranasi.bank.in
 mail.dccbalwar.bank.in
 mail.dccbdewas.bank.in
@@ -6968,7 +6965,6 @@ mail.duc.bank.in
 mail.eenadu.bank.in
 mail.emc.ca.karurvysya.bank.in
 mail.erecb.bank.in
-mail.etawahdcb.bank.in
 mail.faridabaddccb.bank.in
 mail.fatehabaddccb.bank.in
 mail.federal.bank.in
@@ -7033,7 +7029,6 @@ mail.jskbmorena.bank.in
 mail.jskbraipur.bank.in
 mail.jskbshivpuri.bank.in
 mail.jskbsidhi.bank.in
-mail.jskbtikamgarh.bank.in
 mail.kakinadatown.bank.in
 mail.karnatakaapex.bank.in
 mail.kbsbank.bank.in
@@ -7051,7 +7046,6 @@ mail.kpmccb.bank.in
 mail.kucb.bank.in
 mail.kumaridccb.bank.in
 mail.lakhimpurucb.bank.in
-mail.laxmi.bank.in
 mail.liccobanktvm.bank.in
 mail.limbasi.bank.in
 mail.limdiurban.bank.in
@@ -7187,7 +7181,6 @@ mail.sivagangaidccb.bank.in
 mail.smbank.bank.in
 mail.smbt.bank.in
 mail.smcbl.bank.in
-mail.snagarcub.bank.in
 mail.solapurdccb.bank.in
 mail.sonali.bank.in
 mail.sonepatdccb.bank.in
@@ -8232,6 +8225,7 @@ nhai.indusind.bank.in
 nhailmsuat.axis.bank.in
 nhidcl.indusind.bank.in
 nhl-nonprod-tmprl.hdfc.bank.in
+nicholsontown.bank.in
 nieccbsl.bank.in
 nilamburcub.bank.in
 nileshwarurban.bank.in
@@ -8338,6 +8332,7 @@ nrivideochat.canarabank.bank.in
 nrpcb.bank.in
 nrvideoconnect.kotak.bank.in
 nrvideoconnect.kotakuat.bank.in
+ns-279.canarauat.bank.in
 ns.aucbakola.bank.in
 ns1.cdcc.bank.in
 ns1.ilkal.bank.in
@@ -8345,7 +8340,9 @@ ns1.jivan.bank.in
 ns1.muco.bank.in
 ns1.pioneer.bank.in
 ns1.tripuragramin.bank.in
+ns1.universal.bank.in
 ns1.urbanbankshikaripur.bank.in
+ns2.axisuat.bank.in
 ns2.cdcc.bank.in
 ns2.ilkal.bank.in
 ns2.jivan.bank.in
@@ -9316,7 +9313,6 @@ quickmobil.nkgsb.bank.in
 quickpay.partnerportal-uat.idfcfirst.bank.in
 quickpay.partnerportal.idfcfirst.bank.in
 quilon.bank.in
-quiz.pgb.bank.in
 qwww.americanexpress.bank.in
 r-yabot-api.ktk.bank.in
 r-yabot-api.ktkuat.bank.in
@@ -11251,7 +11247,6 @@ uatdigicc.yesuat.bank.in
 uatdigifms.centralbank.bank.in
 uatdigiforex.idfcfirst.bank.in
 uatdigiremit.idfcfirst.bank.in
-uatdigital.hdfcuat.bank.in
 uatdirectremit.axis.bank.in
 uatdpip.canarabank.bank.in
 uatdwaar.punjabandsind.bank.in
@@ -11739,7 +11734,6 @@ vkyc.equitas.bank.in
 vkyc.federal.bank.in
 vkyc.fino.bank.in
 vkyc.ggb.bank.in
-vkyc.hdfcuat.bank.in
 vkyc.icici.bank.in
 vkyc.idbi.bank.in
 vkyc.idfcfirst.bank.in
@@ -12170,7 +12164,6 @@ webmail.dcbtehri.bank.in
 webmail.dcbvaranasi.bank.in
 webmail.dccbmunger.bank.in
 webmail.dccbrohika.bank.in
-webmail.dccbsitamarhi.bank.in
 webmail.deendayal.bank.in
 webmail.dhakuriacoop.bank.in
 webmail.dharmaj.bank.in
@@ -12705,7 +12698,6 @@ www.apiuat.hdfcuat.bank.in
 www.apiuatgw.cboi.bank.in
 www.apiuatgwytrust.southindianbank.bank.in
 www.apiyl.sbiuat.bank.in
-www.apmahesh.bank.in
 www.apmtraces.centralbank.bank.in
 www.apmuattraces.centralbank.bank.in
 www.apna.bank.in
@@ -12752,7 +12744,6 @@ www.appsecomni.cboi.bank.in
 www.appsecomniuat.cboi.bank.in
 www.appstackweb.bankofbaroda.bank.in
 www.aprb.bank.in
-www.aprs.bank.in
 www.aps.icici.bank.in
 www.apsuat.icici.bank.in
 www.apswebreports.icici.bank.in
@@ -12837,7 +12828,6 @@ www.bancassuranceapi.indusind.bank.in
 www.bancassuranceapiuat.indusind.bank.in
 www.bancassuranceuat.indusind.bank.in
 www.bandaurban.bank.in
-www.bank.in
 www.bankapp.airtelpayments.bank.in
 www.bankapp.airtelpaymentsuat.bank.in
 www.bankappsit.airtelpaymentsuat.bank.in
@@ -13648,6 +13638,7 @@ www.digicx.icici.bank.in
 www.digicxuat.icici.bank.in
 www.digifms.centralbank.bank.in
 www.digiforexuat.indusind.bank.in
+www.digigold.pnbuat.bank.in
 www.digilendinguat.idfcfirst.bank.in
 www.digilocker.bankofindia.bank.in
 www.digilocker.jkb.bank.in
@@ -14381,7 +14372,6 @@ www.hrms.jkb.bank.in
 www.hrms.manipurrural.bank.in
 www.hrms.ocub.bank.in
 www.hrms.pnb.bank.in
-www.hrms.pnbuat.bank.in
 www.hrms.sbi.bank.in
 www.hrms.sbiuat.bank.in
 www.hrms.tripuragramin.bank.in
@@ -14608,6 +14598,7 @@ www.indusind.bank.in
 www.indusmeeting.indusind.bank.in
 www.indusms.indusind.bank.in
 www.indusone.indusind.bank.in
+www.indusoneimfs.indusind.bank.in
 www.indusoneuat.indusind.bank.in
 www.indussmart.indusind.bank.in
 www.indusspeedremit.indusind.bank.in
@@ -15024,7 +15015,6 @@ www.mail.sanmati.bank.in
 www.mail.shriveershaivmail.bank.in
 www.mail.smcbl.bank.in
 www.mail.therajlaxmi.bank.in
-www.mail.tjsbuat.bank.in
 www.mail.udyam.bank.in
 www.mail.urbanbanktaliparamba.bank.in
 www.mail.yavatmaldcc.bank.in
@@ -15430,6 +15420,7 @@ www.nhai-dashboard.kotak.bank.in
 www.nhai.indusind.bank.in
 www.nhidcl.indusind.bank.in
 www.nhl-nonprod-tmprl.hdfc.bank.in
+www.nicholsontown.bank.in
 www.nilamburcub.bank.in
 www.nilgirisccb.bank.in
 www.nim.sbi.bank.in
@@ -15471,7 +15462,8 @@ www.nridigital.sbi.bank.in
 www.nridigital.sbiuat.bank.in
 www.nrvideoconnect.kotak.bank.in
 www.nrvideoconnect.kotakuat.bank.in
-www.ns3.hdfcuat.bank.in
+www.ns1.axisuat.bank.in
+www.ns4.axis.bank.in
 www.nsbgwalior.bank.in
 www.nsbjdp.bank.in
 www.nsbl.bank.in
@@ -15641,7 +15633,6 @@ www.payments.qnb.bank.in
 www.paymentscug.icici.bank.in
 www.paymentsuat.icici.bank.in
 www.paymentxml.rbl.bank.in
-www.payout.bank.in
 www.pays.cboi.bank.in
 www.paysys.tmbdigital.bank.in
 www.paysysuat.tmbdigital.bank.in
@@ -16545,6 +16536,7 @@ www.uatfi.mpgb.bank.in
 www.uatfinapps.indianbankuat.bank.in
 www.uaticrm.crm365.icici.bank.in
 www.uatilms.bandhan.bank.in
+www.uatindie.indusind.bank.in
 www.uatinduseasycredit.indusind.bank.in
 www.uatindusloans.indusind.bank.in
 www.uatisuapi.nsdlpayments.bank.in
@@ -16982,7 +16974,6 @@ yblvbcsuat.yesuat.bank.in
 yblvky.yesuat.bank.in
 yblvkyc.yes.bank.in
 yblvkyc.yesuat.bank.in
-ybmobile.sbi.bank.in
 ycolors.yes.bank.in
 ycolors.yesuat.bank.in
 ycolorsuatolypd.yesuat.bank.in
