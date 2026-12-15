@@ -8,7 +8,7 @@ Daily-audited inventory of Indian financial TLD subdomains (`.bank.in`, `.fin.in
 
 | File | Role |
 |---|---|
-| `data/bank_domains_status.csv` | **Master** — all known `*.bank.in` subdomains with probe results (4199 entries) |
+| `data/bank_domains_status.csv` | **Master** — all known `*.bank.in` subdomains with probe results (17822 entries) |
 | `data/bank_domains_ct_expansion.csv` | New subdomains discovered via crt.sh CT logs (2839 entries) |
 | `data/bank_tld_domains_status.csv` | Global `*.bank` (fTLD) probes |
 | `data/fin_in_domains_status.csv` | `*.fin.in` audit |
