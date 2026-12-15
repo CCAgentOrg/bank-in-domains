@@ -21,6 +21,7 @@ Daily-audited inventory of Indian financial TLD subdomains (`.bank.in`, `.fin.in
 | `scripts/scan_domains.py` | Prefix-brute-force across a root TLD |
 | `scripts/scan_global_bank.py` | Global `.bank` gTLD probe |
 | `scripts/build_subdomain_list.py` | Merge discovery sources (Wayback, urlscan, HackerTarget) |
+| `scripts/fetch_captn3m0.py` | Fetch hostnames/domains from captn3m0/bank.in raw URLs → `out/captn3m0*.txt` |
 | `scripts/institutions.txt` | Curated Indian financial institution prefixes |
 
 ## Data Sources
@@ -30,6 +31,7 @@ Daily-audited inventory of Indian financial TLD subdomains (`.bank.in`, `.fin.in
 - **urlscan.io** — recent scan results (100-result free-tier cap)
 - **HackerTarget hostsearch** — DNS-based discovery (50-result cap)
 - **RBI website** — initial institution prefix list
+- **captn3m0/bank.in** (github.com/captn3m0/bank.in) — daily git-scraped `bank.in` inventory; consumed as a raw-URL source via `scripts/fetch_captn3m0.py`. Provides `hostnames.txt` (17,448 ever-seen hostnames, CT+subfinder passive), `hostnames-live.txt` (resolving subset), `domains.txt` (1,570 registered `X.bank.in` via WHOIS/delegation — a registry-grade signal no other source gives us), and `domains.csv` (per-domain `first_seen`/`delegated`/`registered`/`created`/`signed`/`registrant`/`nameservers`).
 
 ## Schema
 
@@ -51,7 +53,7 @@ error            — Error message if request failed
 - `.github/workflows/refresh.yml` — Daily: discover new subdomains from Wayback/urlscan/HackerTarget/CT/subfinder → probe → merge → commit
 - `.github/workflows/flat-data.yml` — Syncs `data/` to a `flat-data` branch for flatgithub.com consumption
 
-The daily refresh pipeline now includes crt.sh CT logs and subfinder (20+ passive sources) alongside Wayback, urlscan, and HackerTarget.
+The daily refresh pipeline now includes crt.sh CT logs and subfinder (20+ passive sources) alongside Wayback, urlscan, and HackerTarget.It also consumes captn3m0/bank.in (`scripts/fetch_captn3m0.py` → step 5b in `zo_refresh.sh`), whose hostnames/domains flow into the same merge → probe path.
 
 ## Zo-based Refresh (alternative to GitHub Actions)
 
@@ -118,6 +120,7 @@ scripts/
 ├── zo_refresh.sh           # Zo-based daily pipeline entrypoint
 ├── fetch_ct_subdomains.py   # crt.sh certificate log fetching
 ├── build_subdomain_list.py  # CT+archival source merging
+├── fetch_captn3m0.py        # captn3m0/bank.in source fetcher
 ├── scan_subdomains.py       # Probe discovered domains
 └── turso_client.py          # Turso/LibSQL database client
 

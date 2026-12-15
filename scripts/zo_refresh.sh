@@ -92,10 +92,17 @@ log "=== subfinder ==="
 subfinder -d bank.in -all -silent -o out/subfinder.txt 2>/dev/null || touch out/subfinder.txt
 log "subfinder: $(wc -l < out/subfinder.txt) hosts"
 step_done "subfinder"
+# --- 5b. captn3m0/bank.in git-scraped inventory ---
+log "=== captn3m0/bank.in ==="
+python3 scripts/fetch_captn3m0.py || log "WARNING: captn3m0 fetch failed"
+log "captn3m0: $(wc -l < out/captn3m0.txt) hosts"
+step_done "captn3m0"
+
 
 # --- 6. Merge all sources ---
 log "=== Merge discovered ==="
 cat out/wayback.txt out/urlscan.txt out/hackertarget.txt out/ct.txt out/subfinder.txt \
+  out/captn3m0.txt \
   | sort -u > out/discovered.txt
 LOG_TOTAL=$(wc -l < out/discovered.txt)
 log "Total discovered: $LOG_TOTAL"
