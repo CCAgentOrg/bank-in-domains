@@ -185,6 +185,15 @@ else
 fi
 
 step_done "push"
+
+# --- 14. Rebuild the public bank.in registry site (bank-registry) ---
+log "=== Refresh bank-registry site ==="
+if [ -x /home/workspace/Projects/bank-registry/scripts/refresh.sh ]; then
+  bash /home/workspace/Projects/bank-registry/scripts/refresh.sh >> "$MARKER_DIR/registry.log" 2>&1 || log "WARNING: bank-registry refresh failed"
+else
+  log "bank-registry refresh.sh not found"
+fi
+step_done "registry"
 step_done "complete"
 log "=== Done ==="
 echo "Complete" >> "$MARKER_DIR/result.txt"
