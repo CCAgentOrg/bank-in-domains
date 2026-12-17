@@ -1,0 +1,209 @@
+name: OpenCode PR review
+
+# Independent PR review by OpenCode running a *different* model than
+# the one used to write the code.
+#
+# Default reviewer model: TokenRouter's free DeepSeek
+# (tokenrouter/deepseek/deepseek-v4.1-flash-1017-free). It is free of
+# per-token charge but TokenRouter auth is still required in CI:
+#
+#   gh secret set TOKENROUTER_API_KEY --repo CCAgentOrg/bank-in-domains
+#
+# Override the model per-repo with a Actions variable, e.g.:
+#
+#   gh variable set OPENCODE_REVIEW_MODEL --repo CCAgentOrg/bank-in-domains \
+#     --body "anthropic/claude-sonnet-5-5"
+#   gh secret set ANTHROPIC_API_KEY          # secret matching the provider
+#
+# Any provider works: pass the matching secret (TOKENROUTER_API_KEY,
+# ANTHROPIC_API_KEY, OPENAI_API_KEY, GOOGLE_GENERATIVE_AI_API_KEY,
+# OPENCODE_API_KEY for OpenCode Zen / Go, ...). Only the variable +
+# its provider's secret are required; unset secrets are empty strings.
+#
+# Scope/safety: same-repository PRs only (fork PRs get no secrets and
+# their code is untrusted). The reviewer agent (.opencode/agents/
+# reviewer.md) is read-only: edit/shell/skill tools are denied, so it
+# can read the checkout and the provided diff but cannot modify
+# anything or run commands. It posts ONE comment per PR, updated in
+# place on every push (look for the opencode-review marker).
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: opencode-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out PR head
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Restore trusted reviewer config from base (not PR head)
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          # The reviewer agent (.opencode/agents/reviewer.md) and the
+          # provider config (opencode.jsonc) are the trust root for a
+          # run that holds provider API keys in env. Taking them from
+          # the PR head would let a PR grant itself shell access or
+          # repoint baseURL at a hostile host. When the base branch
+          # already has these files, restore the base versions; the
+          # PR's changes to them are still visible in the diff. (For
+          # the PR that *introduces* them the base has none, so the
+          # head versions are used — a one-time gap that closes once
+          # merged.)
+          if git cat-file -e "$BASE_SHA:opencode.jsonc" 2>/dev/null; then
+            git show "$BASE_SHA:opencode.jsonc" > opencode.jsonc
+            echo "Restored opencode.jsonc from base $BASE_SHA"
+          fi
+          if [ -n "$(git ls-tree "$BASE_SHA" .opencode 2>/dev/null)" ]; then
+            rm -rf .opencode
+            git archive "$BASE_SHA" .opencode | tar -x
+            echo "Restored .opencode/ from base $BASE_SHA"
+          fi
+
+      - name: Install OpenCode (pinned v2 — agent files use the V2 format)
+        run: |
+          # The curl installer currently installs only 1.x and refuses
+          # 2.x, and .opencode/agents/reviewer.md uses V2 fields, so
+          # download the pinned v2.5.1 release tarball directly.
+          # Bump both together. GITHUB_PATH does not affect the current
+          # step, hence the explicit export.
+          mkdir -p "$RUNNER_TEMP/opencode-bin"
+          TARBALL="$RUNNER_TEMP/opencode.tar.gz"
+          curl -fsSL \
+            "https://github.com/anomalyco/opencode/releases/download/v2.5.1/opencode-linux-x64.tar.gz" \
+            -o "$TARBALL"
+          # sha256 of the v2.5.1 linux-x64 asset (release digest);
+          # this binary receives provider API keys below.
+          echo "44fb9fb3de611c98ea42a1f5b5fc016952044f69afafd392b86f867b64291def  $TARBALL" | sha256sum -c -
+          tar xz -C "$RUNNER_TEMP/opencode-bin" -f "$TARBALL"
+          export PATH="$RUNNER_TEMP/opencode-bin:$PATH"
+          echo "$RUNNER_TEMP/opencode-bin" >> "$GITHUB_PATH"
+          opencode --version
+
+      - name: Build review context (diff + PR text)
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          mkdir -p review-context
+          # Generated bulk data excluded; capped so a huge data-only
+          # diff cannot exhaust the reviewer's context.
+          git diff "$BASE_SHA...$HEAD_SHA" -- . \
+            ':(exclude)data/*.csv' ':(exclude)data/*.txt' ':(exclude)data/*.json' \
+            | head -c 300000 > review-context/pr.diff || true
+          git diff --stat "$BASE_SHA...$HEAD_SHA" | head -100 \
+            > review-context/pr-stat.txt || true
+          {
+            echo "# PR #$PR_NUMBER: $PR_TITLE"
+            echo
+            echo "Base: $BASE_SHA"
+            echo "Head: $HEAD_SHA"
+            echo
+            echo "$PR_BODY"
+          } > review-context/pr.md
+          wc -c review-context/pr.diff review-context/pr-stat.txt
+
+      - name: Review with OpenCode (reviewer agent, configured model)
+        id: review
+        env:
+          OPENCODE_REVIEW_MODEL: ${{ vars.OPENCODE_REVIEW_MODEL || 'tokenrouter/deepseek/deepseek-v4.1-flash-1017-free' }}
+          TOKENROUTER_API_KEY: ${{ secrets.TOKENROUTER_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GOOGLE_GENERATIVE_AI_API_KEY: ${{ secrets.GOOGLE_GENERATIVE_AI_API_KEY }}
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+        run: |
+          set +e
+          opencode run --standalone --agent reviewer \
+            --model "$OPENCODE_REVIEW_MODEL" \
+            --title "PR review" \
+            "Review this pull request. Read review-context/pr.md, review-context/pr-stat.txt and review-context/pr.diff first, then read any surrounding source in the checkout that you need. Follow your system-prompt instructions exactly; your reply is posted verbatim as the review comment." \
+            > review.md 2> opencode-review.log
+          rc=$?
+          set -e
+          cat opencode-review.log
+          # Sanity-check the output: a step-starved or markup-leaking
+          # model can exit 0 with garbage (observed with the free
+          # DeepSeek model: preamble + raw DSML tool-call text, no
+          # verdict). Treat that as a failed review, not a review.
+          if [ $rc -eq 0 ] && { grep -q "DSML" review.md || ! grep -q "^Verdict:" review.md; }; then
+            echo "Review output failed sanity check (no Verdict line or leaked tool markup); treating as failed."
+            rc=1
+          fi
+          if [ $rc -ne 0 ] || [ ! -s review.md ]; then
+            echo "review_failed=true" >> "$GITHUB_OUTPUT"
+            {
+              echo "OpenCode review failed to run (model: \`$OPENCODE_REVIEW_MODEL\`, exit code $rc)."
+              echo "Check that repo variable \`OPENCODE_REVIEW_MODEL\` names a valid \`provider/model\` and that the matching provider API-key secret is set. See the workflow log for details."
+            } > review.md
+          fi
+
+      - name: Post or update the review comment
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          OPENCODE_REVIEW_MODEL: ${{ vars.OPENCODE_REVIEW_MODEL || 'tokenrouter/deepseek/deepseek-v4.1-flash-1017-free' }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, pathlib
+
+          marker = "<!-- opencode-review:bot -->"
+          body_text = pathlib.Path("review.md").read_text().strip() or "_(empty review)_"
+          header = (
+              f"{marker}\n## OpenCode review\n\n"
+              f"Model: `{os.environ['OPENCODE_REVIEW_MODEL']}` "
+              f"(reviewer agent: `.opencode/agents/reviewer.md`, read-only; "
+              f"may differ from the coding model by design)\n\n"
+              f"Head: `{os.environ['HEAD_SHA'][:12]}`\n\n---\n\n"
+          )
+          footer = (
+              "\n\n---\n_OpenCode review workflow — updated in place on every push. "
+              "Findings are advisory; verify before acting._"
+          )
+          comment_body = header + body_text + footer
+          pr = os.environ["PR_NUMBER"]
+          repo = os.environ["GITHUB_REPOSITORY"]
+
+          def gh(*args, input_text=None):
+              r = subprocess.run(["gh", "api", *args], input=input_text,
+                                 capture_output=True, text=True)
+              if r.returncode != 0:
+                  raise SystemExit(f"gh api {' '.join(args)} failed:\n{r.stderr}")
+              return r.stdout
+
+          comments = json.loads(gh(
+              f"repos/{repo}/issues/{pr}/comments?per_page=100"))
+          existing = next((c for c in comments
+                           if marker in (c.get("body") or "")), None)
+          payload = json.dumps({"body": comment_body})
+          if existing:
+              gh(f"repos/{repo}/issues/comments/{existing['id']}",
+                 "-X", "PATCH", "--input", "-", input_text=payload)
+              print(f"Updated comment {existing['id']}")
+          else:
+              gh(f"repos/{repo}/issues/{pr}/comments",
+                 "-X", "POST", "--input", "-", input_text=payload)
+              print("Created review comment")
+          PY

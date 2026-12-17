@@ -5,9 +5,24 @@
 # Writes status markers to /tmp/ so agents can monitor progress.
 set -uo pipefail
 
-REPO_DIR="/home/workspace/Projects/bank-in-domains"
-GIT_REMOTE="https://oauth2:${CC_ORG_GH_TOKEN}@github.com/CCAgentOrg/bank-in-domains.git"
+# Repo location: $BANK_IN_REPO_DIR, else relative to this script
+# (scripts/zo_refresh.sh -> repo root). The old hard-coded Zo path
+# (/home/workspace/Projects/...) only worked on that one machine.
+REPO_DIR="${BANK_IN_REPO_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+GIT_REMOTE="https://github.com/CCAgentOrg/bank-in-domains.git"
 MARKER_DIR="/tmp/bank-in-refresh"
+
+# Auth without persisting the token in .git/config: pass it to
+# git fetch/push via environment config instead of embedding it in
+# the remote URL (the previous `git remote set-url` stored the raw
+# token in .git/config indefinitely).
+if [ -n "${CC_ORG_GH_TOKEN:-}" ]; then
+  _gh_auth="$(printf 'x-access-token:%s' "$CC_ORG_GH_TOKEN" | base64 | tr -d '\n')"
+  export GIT_CONFIG_COUNT=1
+  export GIT_CONFIG_KEY_0="http.https://github.com/.extraHeader"
+  export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic ${_gh_auth}"
+  unset _gh_auth
+fi
 
 mkdir -p "$MARKER_DIR"
 rm -f "$MARKER_DIR"/*.done "$MARKER_DIR"/*.fail

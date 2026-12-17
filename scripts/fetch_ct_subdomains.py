@@ -17,12 +17,12 @@ import argparse
 import asyncio
 import csv
 import json
+import sys
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
-from typing import Optional
 
 HERE = Path(__file__).parent
 DATA_DIR = HERE.parent / "data"
@@ -139,8 +139,19 @@ def save_expired(expired: set) -> None:
     EXPIRED_DB.write_text(json.dumps(sorted(expired)))
 
 
-def fetch_with_retry(url: str, max_retries: int = 3, base_delay: float = 10.0) -> list:
-    """Fetch JSON from crt.sh with exponential backoff retry."""
+# Query outcome accounting: crt.sh outages used to be indistinguishable
+# from "no new certificates" (both produced an empty result). main()
+# now fails loudly when *every* query failed.
+QUERY_STATS = {"attempted": 0, "failed": 0}
+
+
+def fetch_with_retry(url: str, max_retries: int = 3, base_delay: float = 2.0):
+    """Fetch JSON from crt.sh with exponential backoff retry.
+
+    Returns the decoded list on success, or None if all retries failed
+    (as opposed to [] for a successful-but-empty response).
+    """
+    QUERY_STATS["attempted"] += 1
     for attempt in range(max_retries):
         try:
             req = urllib.request.Request(
@@ -149,26 +160,27 @@ def fetch_with_retry(url: str, max_retries: int = 3, base_delay: float = 10.0) -
             )
             with urllib.request.urlopen(req, timeout=60) as resp:
                 data = json.loads(resp.read().decode())
-                if isinstance(data, list):
-                    return data
-                return []
+                return data if isinstance(data, list) else []
         except (urllib.error.URLError, json.JSONDecodeError, TimeoutError) as e:
             if attempt == max_retries - 1:
                 print(f"  Failed after {max_retries} retries: {e}")
-                return []
+                QUERY_STATS["failed"] += 1
+                return None
             delay = base_delay * (2 ** attempt)
             print(f"  Attempt {attempt + 1} failed: {e}. Retrying in {delay:.0f}s...")
             time.sleep(delay)
-    return []
+    return None
 
 
 def extract_subdomains(ct_data: list, search_type: str) -> list:
-    """Extract enriched subdomain records from crt.sh JSON."""
+    """Extract enriched subdomain records from crt.sh JSON (None = failed query)."""
     subs = []
-    for row in ct_data:
+    for row in ct_data or []:
         name_value = row.get("name_value", "")
         for name in name_value.split("\n"):
-            name = name.strip().lower().lstrip("*.")
+            name = name.strip().lower().rstrip(".")
+            if name.startswith("*."):
+                name = name[2:]
             if name.endswith(".bank.in"):
                 subs.append({
                     "domain": name,
@@ -190,7 +202,7 @@ async def fetch_global_wildcard(seen: set) -> list:
     for search_type, param in SEARCH_TYPES:
         url = build_url("%.bank.in", param)
         print(f"Fetching global %.bank.in [{search_type}]...")
-        data = fetch_with_retry(url)
+        data = await asyncio.to_thread(fetch_with_retry, url)
         for sub in extract_subdomains(data, search_type):
             key = f"{sub['domain']}|{sub['ct_id']}"
             if key not in seen:
@@ -208,7 +220,7 @@ async def fetch_per_bank(seen: set) -> list:
         url = build_url(query)
         print(f"Fetching {query}...")
         try:
-            data = fetch_with_retry(url)
+            data = await asyncio.to_thread(fetch_with_retry, url)
             for sub in extract_subdomains(data, "Identity"):
                 key = f"{sub['domain']}|{sub['ct_id']}"
                 if key not in seen:
@@ -228,7 +240,7 @@ async def fetch_org_search(seen: set) -> list:
         url = build_url(query, "&searchtype=O")
         print(f"Fetching Organization: {org}...")
         try:
-            data = fetch_with_retry(url)
+            data = await asyncio.to_thread(fetch_with_retry, url)
             for sub in extract_subdomains(data, "Organization"):
                 key = f"{sub['domain']}|{sub['ct_id']}"
                 if key not in seen:
@@ -248,7 +260,7 @@ async def fetch_ca_search(seen: set) -> list:
         url = build_url(query, "&searchtype=CAID")
         print(f"Fetching CA ID: {ca_id}...")
         try:
-            data = fetch_with_retry(url)
+            data = await asyncio.to_thread(fetch_with_retry, url)
             for sub in extract_subdomains(data, "CAID"):
                 key = f"{sub['domain']}|{sub['ct_id']}"
                 if key not in seen:
@@ -260,13 +272,13 @@ async def fetch_ca_search(seen: set) -> list:
     return all_new
 
 
-async def fetch_expired_certs(seen: set, expired_seen: set) -> list:
+async def fetch_expired_certs(expired_seen: set) -> list:
     """Fetch expired certificates for historical tracking (without excludeExpired)."""
     all_expired = []
     for search_type, param in SEARCH_TYPES:
         url = build_url("%.bank.in", param, exclude_expired=False)
         print(f"Fetching EXPIRED %.bank.in [{search_type}]...")
-        data = fetch_with_retry(url)
+        data = await asyncio.to_thread(fetch_with_retry, url)
         for sub in extract_subdomains(data, search_type + "-expired"):
             key = f"{sub['domain']}|{sub['ct_id']}"
             if key not in expired_seen:
@@ -316,7 +328,7 @@ async def main() -> int:
     if args.include_expired:
         expired_seen = load_expired()
         print(f"Loaded {len(expired_seen)} previously seen expired certificates")
-        all_expired = await fetch_expired_certs(seen, expired_seen)
+        all_expired = await fetch_expired_certs(expired_seen)
         if all_expired:
             out_file = DATA_DIR / "ct_expired_subdomains.csv"
             fieldnames = list(all_expired[0].keys())
@@ -345,6 +357,15 @@ async def main() -> int:
 
     save_seen(seen)
     print(f"Saved {len(seen)} total seen certificates to {SEEN_DB}")
+    attempted, failed = QUERY_STATS["attempted"], QUERY_STATS["failed"]
+    print(f"crt.sh queries: {attempted} attempted, {failed} failed")
+    if attempted and failed == attempted:
+        # Total outage (e.g. crt.sh 502ing every query): say so with a
+        # non-zero exit instead of a misleading "no new subdomains".
+        # Callers that treat CT as one source among many (refresh.yml,
+        # zo_refresh.sh) already downgrade this to a warning.
+        print("ERROR: every crt.sh query failed", file=sys.stderr)
+        return 1
     return 0
 
 

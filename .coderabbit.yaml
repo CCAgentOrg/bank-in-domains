@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=https://www.coderabbit.ai/integrations/schema.v2.json
+# CodeRabbit review configuration for bank-in-domains.
+# Requires the CodeRabbit GitHub App installed on CCAgentOrg
+# (https://app.coderabbit.ai/login -> Login with GitHub -> select org).
+# "!wip" / draft / bot handling below keeps automated data-refresh
+# commits from triggering reviews; human PRs to main are reviewed.
+language: "en-US"
+early_access: false
+reviews:
+  profile: "assertive"
+  high_level_summary: true
+  poem: false
+  review_status: true
+  collapse_walkthrough: false
+  changed_files_summary: true
+  # data/ CSVs are generated bulk data (MB-scale diffs); reviewing the
+  # generator scripts and workflows that produce them is far more
+  # valuable than reviewing the generated rows line by line.
+  path_filters:
+    - "!data/**"
+  auto_review:
+    enabled: true
+    drafts: false
+    auto_incremental_review: true
+    base_branches:
+      - "^main$"
+    ignore_title_keywords:
+      - "WIP"
+    ignore_usernames:
+      - "github-actions[bot]"
+      - "dependabot[bot]"
+  path_instructions:
+    - path: "scripts/**/*.py"
+      instructions: |
+        This is a data-pipeline codebase (DNS/HTTP probing -> CSVs).
+        Prioritise: correctness of probe/merge semantics, CSV schema
+        stability (the 9-column schema in scripts/probe.py), error
+        handling that cannot silently publish empty/partial data,
+        path handling that works from any CWD, and offline tests for
+        new behaviour. Network calls in tests are a red flag.
+    - path: ".github/workflows/**"
+      instructions: |
+        Check least-privilege permissions (contents/pull-requests
+        write only where needed), push race conditions between the
+        refresh workflows, unpinned external actions/tools, and that
+        no secret or token is persisted in git config or logs.
+    - path: "tests/**"
+      instructions: |
+        Tests must run offline with the stdlib only. Flag tests that
+        depend on live DNS/HTTP/crt.sh or on the contents/order of
+        the committed data/ files.
+chat:
+  auto_reply: true

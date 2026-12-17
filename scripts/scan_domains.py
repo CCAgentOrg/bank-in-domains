@@ -11,8 +11,7 @@ import ssl
 import sys
 import urllib.error
 import urllib.request
-from pathlib import Path
-from typing import Optional, Tuple
+from typing import Tuple
 
 USER_AGENT = "Mozilla/5.0 (compatible; CashlessConsumer-DomainAudit/1.0)"
 TIMEOUT_DNS = 3
@@ -101,13 +100,17 @@ async def main():
     p.add_argument("--concurrency", type=int, default=20)
     args = p.parse_args()
 
-    # Read prefixes from existing bank.in CSV (always strip .bank.in)
+    # Read institution prefixes from existing bank.in CSV: the single
+    # label immediately left of .bank.in (e.g. "axis" from
+    # netbanking.axis.bank.in), not the full multi-label left part.
     prefixes = set()
     with open(args.in_csv, newline="") as f:
         for row in csv.DictReader(f):
-            d = row["domain"]
+            d = row["domain"].strip().lower()
             if d.endswith(".bank.in"):
-                prefixes.add(d[: -len(".bank.in")])
+                label = d[: -len(".bank.in")].rsplit(".", 1)[-1]
+                if label:
+                    prefixes.add(label)
     if args.extra_prefixes:
         for x in args.extra_prefixes.split(","):
             x = x.strip().lower()

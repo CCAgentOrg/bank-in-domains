@@ -9,6 +9,12 @@ on:
 permissions:
   contents: write
 
+# Serialize with the daily refresh so the two pushers cannot race
+# each other's commits to main.
+concurrency:
+  group: bank-in-refresh
+  cancel-in-progress: false
+
 jobs:
   ct-refresh:
     runs-on: ubuntu-latest
@@ -27,7 +33,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install dnspython
+          pip install -r requirements.txt
 
       - name: Fetch CT logs (default mode - active certs only)
         run: |
@@ -35,6 +41,9 @@ jobs:
 
       - name: Probe CT-discovered subdomains
         run: |
+          # out/ is gitignored and absent in a fresh checkout; without
+          # this mkdir the redirects below fail and every run was red.
+          mkdir -p out
           if [ -f data/ct_new_subdomains.csv ] && [ -s data/ct_new_subdomains.csv ]; then
             python3 scripts/merge_ct_results.py --extract-domains \
               --ct-csv data/ct_new_subdomains.csv > out/ct_domains_to_probe.txt
@@ -66,5 +75,15 @@ jobs:
           else
             git add data/
             git commit -m "chore: CT refresh $(date -u +%F_%H:%M)"
-            git push
+            # Rebase-retry: the Zo daily bot may have pushed meanwhile.
+            pushed=false
+            for attempt in 1 2 3; do
+              if git push; then pushed=true; break; fi
+              echo "push rejected (attempt $attempt), rebasing..."
+              git pull --rebase origin main
+            done
+            if [ "$pushed" != "true" ]; then
+              echo "::error::git push failed after 3 attempts; data commit NOT published"
+              exit 1
+            fi
           fi

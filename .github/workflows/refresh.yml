@@ -14,6 +14,12 @@ on:
 permissions:
   contents: write
 
+# Serialize with ct-refresh.yml so the two pushers cannot race
+# each other's commits to main.
+concurrency:
+  group: bank-in-refresh
+  cancel-in-progress: false
+
 jobs:
   refresh:
     runs-on: ubuntu-latest
@@ -32,7 +38,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install dnspython
+          pip install -r requirements.txt
 
       - name: Install subfinder
         run: |
@@ -92,8 +98,11 @@ jobs:
           echo "HackerTarget: $(wc -l < out/hackertarget.txt) hosts"
 
           # crt.sh Certificate Transparency logs
+          # CT is one source among many: a total crt.sh outage exits
+          # non-zero (see fetch_ct_subdomains.py) — warn, don't abort
+          # the whole daily refresh.
           echo "=== crt.sh CT Logs ==="
-          python3 scripts/fetch_ct_subdomains.py
+          python3 scripts/fetch_ct_subdomains.py || echo "::warning::CT fetch failed; continuing with other sources"
           if [ -f data/ct_new_subdomains.csv ]; then
             python3 scripts/merge_ct_results.py --extract-domains \
               --ct-csv data/ct_new_subdomains.csv | sort -u > out/ct.txt
@@ -192,5 +201,17 @@ jobs:
           else
             git add data/
             git commit -m "chore: refresh bank.in audit ($(date -u +%F))"
-            git push
+            # Rebase-retry: ct-refresh / the Zo bot may have pushed meanwhile.
+            # The concurrency group only serialises Actions runs; the Zo
+            # bot is outside it, so this rebase path is load-bearing.
+            pushed=false
+            for attempt in 1 2 3; do
+              if git push; then pushed=true; break; fi
+              echo "push rejected (attempt $attempt), rebasing..."
+              git pull --rebase origin main
+            done
+            if [ "$pushed" != "true" ]; then
+              echo "::error::git push failed after 3 attempts; data commit NOT published"
+              exit 1
+            fi
           fi

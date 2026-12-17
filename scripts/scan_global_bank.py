@@ -1,11 +1,21 @@
 #!/usr/bin/env python3
-"""Scan the global `.bank` gTLD for Indian bank deployments."""
+"""Scan the global `.bank` gTLD for Indian bank deployments.
+
+Prefixes are the single-label institution names found under .bank.in
+in the master CSV plus a curated list. Output defaults to
+<repo>/data/bank_tld_domains_status.csv (override with --out).
+"""
+import argparse
 import asyncio
 import csv
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from audit_financial_tlds import check_dns, check_http
+sys.path.insert(0, str(Path(__file__).parent))
+from probe import FIELDS, probe_domain  # noqa: E402
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
 
 CURATED_BANKS = [
     "sbi", "hdfc", "icici", "axis", "kotak", "bob", "boi", "pnb", "canara",
@@ -22,49 +32,56 @@ CURATED_BANKS = [
 ]
 
 
-def load_prefixes() -> list[str]:
-    """Combine existing bank.in prefixes with the curated list."""
-    seen = set()
-    bank_csv = Path("/home/workspace/bank-in-research/bank_domains_status.csv")
+def load_prefixes(bank_csv: Path = REPO_ROOT / "data" / "bank_domains_status.csv") -> list[str]:
+    """Single-label institution prefixes from the master CSV + curated list."""
+    seen = set(CURATED_BANKS)
     if bank_csv.exists():
-        with bank_csv.open() as f:
+        with bank_csv.open(newline="") as f:
             for row in csv.DictReader(f):
-                d = row["domain"]
+                d = (row.get("domain") or "").strip().lower()
                 if d.endswith(".bank.in"):
-                    seen.add(d[: -len(".bank.in")])
-    for p in CURATED_BANKS:
-        seen.add(p)
+                    label = d[: -len(".bank.in")].rsplit(".", 1)[-1]
+                    if label:
+                        seen.add(label)
     return sorted(seen)
 
 
-async def main() -> None:
+async def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path,
+                        default=REPO_ROOT / "data" / "bank_tld_domains_status.csv")
+    parser.add_argument("--concurrency", type=int, default=30)
+    args = parser.parse_args()
+
     prefixes = load_prefixes()
     print(f"Probing {len(prefixes)} prefixes under .bank")
-    rows = [["domain", "dns_resolves", "ip_address", "https_works", "http_works",
-             "status_code", "title", "final_url", "error"]]
-    live = 0
-    for i, p in enumerate(prefixes, 1):
-        domain = f"{p}.bank"
-        ip = await check_dns(domain)
-        if ip:
-            live += 1
-            https_ok, http_ok, code, title, final, err = check_http(domain)
-            rows.append([domain, "True", ip, str(https_ok), str(http_ok),
-                         str(code) if code else "", title, final, err])
-        else:
-            rows.append([domain, "False", "", "False", "False", "", "", "",
-                         "DNS NXDOMAIN"])
-        if i % 25 == 0 or i == len(prefixes):
-            print(f"  .bank: {i}/{len(prefixes)}  (live: {live})")
+    executor = ThreadPoolExecutor(max_workers=max(1, args.concurrency))
+    sem = asyncio.Semaphore(max(1, args.concurrency))
+    try:
+        tasks = [asyncio.ensure_future(probe_domain(f"{p}.bank", executor, sem))
+                 for p in prefixes]
+        results = []
+        for i, fut in enumerate(asyncio.as_completed(tasks), 1):
+            results.append(await fut)
+            if i % 25 == 0 or i == len(tasks):
+                live = sum(1 for r in results if r["dns_resolves"] == "True")
+                print(f"  .bank: {i}/{len(tasks)}  (live: {live})")
+    finally:
+        executor.shutdown(wait=False)
 
-    out = Path("/home/workspace/bank-in-research/bank_tld_domains_status.csv")
-    with out.open("w", newline="") as f:
-        csv.writer(f).writerows(rows)
-    print(f"  .bank: probed {len(rows) - 1}, resolves: {live}, -> {out}")
+    results.sort(key=lambda x: x["domain"])
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    with open(args.out, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=FIELDS)
+        w.writeheader()
+        w.writerows(results)
+    live = sum(1 for r in results if r["dns_resolves"] == "True")
+    print(f"  .bank: probed {len(results)}, resolves: {live}, -> {args.out}")
+    return 0
 
 
 if __name__ == "__main__":
     try:
-        asyncio.run(main())
+        sys.exit(asyncio.run(main()))
     except KeyboardInterrupt:
         sys.exit(1)
