@@ -5065,6 +5065,7 @@ genai.dccbpurnea.bank.in,True,115.124.102.210,False,False,,,,URLError: <urlopen 
 genai.dccbrohika.bank.in,False,,False,False,,,,
 genai.dccbsiwan.bank.in,False,,False,False,,,,
 genai.patliputradccb.bank.in,False,,False,False,,,,
+genai.vaishalidccb.bank.in,True,115.124.102.210,False,False,,,,URLError: <urlopen error timed out>
 generatepdf.yes.bank.in,False,,False,False,,,,
 generatepdf.yesuat.bank.in,False,,False,False,,,,
 generic.ipay2corp.icici.bank.in,False,,False,False,,,,
@@ -7889,12 +7890,14 @@ mf.kvbuat.bank.in,True,45.223.136.53,True,False,403,,https://mf.kvbuat.bank.in/,
 mf.unity.bank.in,True,159.60.141.112,True,False,403,,https://mf.unity.bank.in/,
 mfa.axis.bank.in,True,35.207.218.143,True,False,404,,https://mfa.axis.bank.in/,
 mfaauth.patliputradccb.bank.in,True,115.124.102.231,False,False,,,,URLError: <urlopen error timed out>
+mfaauth.vaishalidccb.bank.in,True,115.124.102.231,False,False,,,,URLError: <urlopen error timed out>
 mfadmin.canarabank.bank.in,False,,False,False,,,,
 mfadmin.cherry.kotak.bank.in,False,,False,False,,,,
 mfadmin.cherry.kotakuat.bank.in,False,,False,False,,,,
 mfadmin.dcbuat.bank.in,False,,False,False,,,,
 mfapi.unity.bank.in,False,,False,False,,,,
 mfapns.pnb.bank.in,False,,False,False,,,,
+mfaportal.vaishalidccb.bank.in,True,66.116.244.253,True,False,403,Softaculous Webuzo | Default Website Page,https://mfaportal.vaishalidccb.bank.in/,
 mfiapi.au.bank.in,False,,False,False,,,,
 mfiapn.rbl.bank.in,True,23.53.11.164,True,False,200,,https://mfiapn.rbl.bank.in/,
 mficollecthhd.axis.bank.in,True,36.255.29.99,True,False,503,,https://mficollecthhd.axis.bank.in/,
