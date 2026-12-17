@@ -8,7 +8,7 @@ Daily-audited inventory of Indian financial TLD subdomains (`.bank.in`, `.fin.in
 
 | File | Role |
 |---|---|
-| `data/bank_domains_status.csv` | **Master** — all known `*.bank.in` subdomains with probe results (17,774 entries at 2026-12-12; regenerate counts with `scripts/generate_stats.py`) |
+| `data/bank_domains_status.csv` | **Master** — all known `*.bank.in` subdomains with probe results (17,915 entries at 2026-12-17; regenerate counts with `scripts/generate_stats.py`) |
 | `data/bank_domains_ct_expansion.csv` | Subdomains discovered via crt.sh CT logs, with probe results (2,839 entries, June 2026 scan; all also in master) |
 | `data/bank_tld_domains_status.csv` | Global `*.bank` (fTLD) probes |
 | `data/fin_in_domains_status.csv` | `*.fin.in` audit |
@@ -22,6 +22,7 @@ Daily-audited inventory of Indian financial TLD subdomains (`.bank.in`, `.fin.in
 | `scripts/scan_domains.py` | Prefix-brute-force across a root TLD |
 | `scripts/scan_global_bank.py` | Global `.bank` gTLD probe |
 | `scripts/fetch_ct_subdomains.py` | crt.sh CT discovery → `data/ct_new_subdomains.csv` (+ `ct_seen.json` cache) |
+| `scripts/fetch_captn3m0.py` | Fetch captn3m0/bank.in hostnames/domains inventories → `out/captn3m0*.txt` |
 | `scripts/merge_ct_results.py` | Extract CT domains / merge CT metadata with probe results |
 | `scripts/merge_master_csv.py` | Upsert probe results into master CSV by domain (`--append-only` for old behaviour) |
 | `scripts/build_new_subdomains.py` | Diff discovered domains against master CSV |
@@ -38,6 +39,7 @@ Daily-audited inventory of Indian financial TLD subdomains (`.bank.in`, `.fin.in
 - **urlscan.io** — recent scan results (100-result free-tier cap)
 - **HackerTarget hostsearch** — DNS-based discovery (50-result cap)
 - **RBI website** — initial institution prefix list
+- **captn3m0/bank.in** — daily git-scraped `bank.in` inventory; consumed via `scripts/fetch_captn3m0.py` (step 5b in `zo_refresh.sh`). Provides `hostnames.txt` (ever-seen CT+subfinder), `hostnames-live.txt`, `domains.txt` (registered `X.bank.in` via WHOIS/delegation) and `domains.csv` (first_seen/delegated/registered/created/signed/registrant/nameservers).
 
 ## Schema
 
@@ -131,6 +133,7 @@ scripts/
 ├── zo_refresh.sh            # Zo-based daily pipeline entrypoint
 ├── probe.py                 # Shared DNS/HTTP probing + schema
 ├── fetch_ct_subdomains.py   # crt.sh certificate log fetching
+├── fetch_captn3m0.py        # captn3m0/bank.in source fetcher
 ├── build_subdomain_list.py  # Legacy/manual archival-source merging
 ├── build_new_subdomains.py  # Diff discovered vs master
 ├── scan_subdomains.py       # Probe discovered domains

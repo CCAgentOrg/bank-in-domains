@@ -1,6 +1,6 @@
 # bank-in-domains
 
-![Built with Zo](https://img.shields.io/badge/Built_with-Zo-7c3aed?style=flat-square) ![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey?style=flat-square) ![Updated Daily](https://img.shields.io/badge/Updated-Daily-2ea44f?style=flat-square) ![Entries](https://img.shields.io/badge/Entries-17%2C774-2563eb?style=flat-square) ![CSV JSONL Parquet SQLite](https://img.shields.io/badge/Formats-CSV%20JSONL%20Parquet%20SQLite-8b5cf6?style=flat-square)
+![Built with Zo](https://img.shields.io/badge/Built_with-Zo-7c3aed?style=flat-square) ![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey?style=flat-square) ![Updated Daily](https://img.shields.io/badge/Updated-Daily-2ea44f?style=flat-square) ![Entries](https://img.shields.io/badge/Entries-17%2C915-2563eb?style=flat-square) ![CSV JSONL Parquet SQLite](https://img.shields.io/badge/Formats-CSV%20JSONL%20Parquet%20SQLite-8b5cf6?style=flat-square)
 
 **Audit of Indian financial namespace TLDs**. Daily probes of `.bank.in`, `.fin.in`, `.insurance.in`, `.nbfc.in`, `.npci.in`, and the global `.bank` gTLD — DNS resolution, HTTPS reachability, status codes, page titles, and final URLs.
 
@@ -12,15 +12,13 @@
 
 | Namespace | Probed | Resolves | HTTP 200 | HTTPS Works |
 |---|---|---|---|---|
-| `*.bank.in` (master) | **17,774** | **4,495** (25.3%) | **2,273** (12.8%) | **3,518** (19.8%) |
-| `*.bank.in` (CT expansion) | 2,839 | 647 | 181 | 374 |
-| `*.bank` (global fTLD) | 268 | 12 | 9 | 11 |
+| `*.bank.in (master)` | **17,915** | **4,529** (25.3%) | **2,293** (12.8%) | **3,543** (19.8%) |
+| `*.bank.in (CT expansion)` | 2,839 | 647 | 181 | 374 |
+| `*.bank (global fTLD)` | 268 | 12 | 9 | 11 |
 | `*.fin.in` | 376 | 0 | 0 | 0 |
 | `*.insurance.in` | 376 | 0 | 0 | 0 |
 | `*.nbfc.in` | 376 | 1 | 0 | 0 |
 | `*.npci.in` | 376 | 352 (wildcard) | 352 (parked) | 352 |
-
-> Regenerate these tables from the CSVs with `python3 scripts/generate_stats.py` (the previous hand-copied numbers here had rotted at 4,199 rows).
 
 ## Top 20 Institutions by Subdomain Count
 
@@ -28,26 +26,28 @@ Grouped by the label immediately left of `.bank.in` (e.g. `axis` in `netbanking.
 
 | Institution | Subdomains | Live (HTTP 200) |
 |---|---|---|
-| icici | 1,063 | 136 |
-| hdfc | 678 | 56 |
-| axis | 657 | 79 |
+| icici | 1,067 | 136 |
+| hdfc | 680 | 56 |
+| axis | 659 | 79 |
 | hdfcuat | 628 | 29 |
-| indusind | 526 | 54 |
-| sbi | 405 | 43 |
+| indusind | 534 | 54 |
+| sbi | 408 | 43 |
 | idfcfirst | 392 | 66 |
-| federal | 371 | 27 |
+| federal | 377 | 27 |
+| idbi | 346 | 26 |
 | bankofindia | 342 | 6 |
-| idbi | 341 | 26 |
 | sbiuat | 326 | 6 |
-| kotak | 273 | 22 |
+| kotak | 282 | 22 |
 | au | 266 | 5 |
 | centralbank | 256 | 9 |
 | pnb | 249 | 37 |
 | deutsche | 181 | 31 |
-| cub | 162 | 9 |
+| cub | 164 | 9 |
+| suryoday | 162 | 7 |
 | yes | 159 | 6 |
-| suryoday | 156 | 7 |
 | indianbank | 156 | 13 |
+
+Master total: 17,915 rows.
 
 ## Certificate Issuers (from CT logs, June 2026 scan)
 
@@ -71,14 +71,14 @@ Grouped by the label immediately left of `.bank.in` (e.g. `axis` in `netbanking.
 
 | File | Rows | Description |
 |---|---|---|
-| `data/bank_domains_status.csv` | 17,774 | **Master** — all known `*.bank.in` subdomains with full probe results |
-| `data/bank_domains_ct_expansion.csv` | 2,839 | Subdomains from crt.sh CT logs, with probe results (June 2026 scan; all are also in the master) |
+| `data/bank_domains_status.csv` | 17,915 | **Master** — all known `*.bank.in` subdomains with full probe results |
+| `data/bank_domains_ct_expansion.csv` | 2,839 | Subdomains from crt.sh CT logs, with probe results |
 | `data/bank_tld_domains_status.csv` | 268 | Global `*.bank` (fTLD) probe results |
 | `data/fin_in_domains_status.csv` | 376 | `*.fin.in` — TLD exists, zero real subdomains |
 | `data/insurance_in_domains_status.csv` | 376 | `*.insurance.in` — apex parked, no subdomains |
-| `data/nbfc_in_domains_status.csv` | 376 | `*.nbfc.in` — apex parked, 1 subdomain |
+| `data/nbfc_in_domains_status.csv` | 376 | `*.nbfc.in` — apex parked |
 | `data/npci_in_domains_status.csv` | 376 | `*.npci.in` — wildcard catch-all (no real signal) |
-| `data/new_subdomains.txt` | 17,062 | Discovered-subdomain union from the latest daily run (overwritten each run; input list for `scan_subdomains.py`) |
+| `data/new_subdomains.txt` | 17,050 | Discovered-subdomain union from the latest daily run (overwritten each run; input list for `scan_subdomains.py`) |
 
 ### Schema
 
@@ -113,7 +113,8 @@ Subdomains are gathered from multiple independent sources to maximise coverage:
 4. **HackerTarget hostsearch** — DNS-based discovery. Queries `api.hackertarget.com/hostsearch/?q=bank.in`. Recency varies; capped at ~50 results on free tier.
 
 5. **RBI website** — Initial curated list of institution prefixes used as seed data.
-6. **subfinder** — Aggregated passive reconnaissance from 20+ sources (AlienVault OTX, AnubisDB, Archive.is, BinaryEdge, BufferOver, Censys, CertSpotter, Chaos, CommonCrawl, DNSDumpster, Digitorus, FullHunt, GitHub, IntelX, LeakIX, Netlas, PassiveTotal, Pulsedive, Quake, Rapiddns, RocketBlock, SecurityTrails, Shodan, Sitedossier, ThreatBook, VirusTotal, WhoisXML, ZoomEye). Caps the gap of sources that don't have public free APIs.
+6. **captn3m0/bank.in** — Daily git-scraped `bank.in` inventory (`hostnames.txt`, `hostnames-live.txt`, `domains.txt`, `domains.csv`) fetched by `scripts/fetch_captn3m0.py`; also supplies registry-grade signals (delegated/registered/signed/registrant). Wired into `zo_refresh.sh` (step 5b) and merged into the same probe path.
+7. **subfinder** — Aggregated passive reconnaissance from 20+ sources (AlienVault OTX, AnubisDB, Archive.is, BinaryEdge, BufferOver, Censys, CertSpotter, Chaos, CommonCrawl, DNSDumpster, Digitorus, FullHunt, GitHub, IntelX, LeakIX, Netlas, PassiveTotal, Pulsedive, Quake, Rapiddns, RocketBlock, SecurityTrails, Shodan, Sitedossier, ThreatBook, VirusTotal, WhoisXML, ZoomEye). Caps the gap of sources that don't have public free APIs.
 
 ### Probing
 
@@ -155,6 +156,7 @@ Concurrency: blocking HTTP probes run in a thread pool sized by `--concurrency` 
 | `scripts/merge_master_csv.py` | Merge new probe results into the master `bank_domains_status.csv`. |
 | `scripts/build_subdomain_list.py` | Legacy: merge discovery outputs from Wayback, urlscan, HackerTarget. |
 | `scripts/fetch_ct_subdomains.py` | Async crt.sh CT log fetcher with expiry filtering, identity + dNSName search. |
+| `scripts/fetch_captn3m0.py` | Fetch captn3m0/bank.in hostnames/domains inventories → `out/captn3m0*.txt`. |
 | `scripts/merge_ct_results.py` | Merge CT cert metadata with probe results. |
 | `scripts/generate_stats.py` | Recompute the README tables (Quick Stats / Data Files / Top institutions) from `data/*.csv`. |
 | `scripts/build_release_formats.py` | Build CSV/JSONL/SQLite/Parquet release assets from the master CSV (used by `release.yml`). |
@@ -232,6 +234,7 @@ This dataset is dedicated to the public domain. No copyright asserted. No restri
 - **Wayback Machine CDX API** — Internet Archive's web crawl index
 - **urlscan.io** — Website scanner and domain intelligence
 - **HackerTarget hostsearch API** — DNS enumeration service
+- **captn3m0/bank.in** — Daily git-scraped `bank.in` inventory (hostnames, live hostnames, delegated domains)
 - **subfinder** — Subdomain discovery toolkit (projectdiscovery/subfinder) — 20+ passive sources
 - **RBI website** — Initial institution prefix list
 
