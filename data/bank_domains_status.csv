@@ -8789,6 +8789,7 @@ ns3.meghalayaruralbank.bank.in,False,,False,False,,,,
 ns3.tjsbuat.bank.in,False,,False,False,,,,
 ns4.axis.bank.in,False,,False,False,,,,
 ns4.axisuat.bank.in,True,103.208.248.10,False,False,,,,URLError: <urlopen error timed out>
+ns4.tjsbuat.bank.in,False,,False,False,,,,
 ns5.pnbuat.bank.in,True,111.118.178.209,False,False,,,,URLError: <urlopen error timed out>
 ns6.pnbuat.bank.in,True,111.118.178.210,False,False,,,,URLError: <urlopen error timed out>
 nsbankbhiwandi.bank.in,True,187.127.136.3,True,False,200,Nagarik Sahakari Bank Ltd. Bhiwandi,https://nsbankbhiwandi.bank.in/,
